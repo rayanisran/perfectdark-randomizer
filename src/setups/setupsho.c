@@ -3689,6 +3689,10 @@ u8 unregistered_function2[] = {
 };
 
 u8 func1024_check_grenades_wasted[] = {
+	// Randomizer: running out of Devastator grenades never fails the mission.
+	// The Shrine wall still needs an explosion (rockets, Phoenix, mines, grenades...),
+	// and the randomizer logic makes sure you can bring one.
+	set_ailist(CHR_SELF, GAILIST_IDLE)
 	beginloop(0x04)
 		if_ammo_quantity_lt(CHR_BOND, AMMOTYPE_DEVASTATOR, 1, /*goto*/ 0x2d)
 		reloop(0x04)

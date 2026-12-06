@@ -792,6 +792,23 @@ static inline s32 inputAxisScale(s32 x, const s32 deadzone, const f32 scale)
 	}
 }
 
+// Randomizer mirror mode: the world is drawn flipped, so left and right are
+// flipped too while playing (turn, strafe, aim), and left still goes left on screen.
+extern s32 randoMirrorInputOn(void);
+
+static void inputMirror(s32 idx, OSContPad *npad)
+{
+	if (idx != 0 || !randoMirrorInputOn()) {
+		return;
+	}
+	npad->stick_x = npad->stick_x == -128 ? 127 : -npad->stick_x;
+	npad->rstick_x = npad->rstick_x == -128 ? 127 : -npad->rstick_x;
+	const u16 lr = npad->button & (L_CBUTTONS | R_CBUTTONS);
+	if (lr == L_CBUTTONS || lr == R_CBUTTONS) {
+		npad->button ^= L_CBUTTONS | R_CBUTTONS;
+	}
+}
+
 s32 inputReadController(s32 idx, OSContPad *npad)
 {
 	if (idx < 0 || idx >= INPUT_MAX_CONTROLLERS  || !npad) {
@@ -872,6 +889,8 @@ s32 inputReadController(s32 idx, OSContPad *npad)
 			npad->rstick_y = (rStickY == 128) ? 127 : rStickY;
 		}
 	}
+
+	inputMirror(idx, npad);
 
 	return 0;
 }
@@ -1259,6 +1278,9 @@ void inputMouseGetScaledDelta(f32* dx, f32* dy)
 	if (mouseLocked) {
 		mdx = mouseDX * (0.022f / 3.5f) * mouseSensX;
 		mdy = mouseDY * (0.022f / 3.5f) * mouseSensY;
+		if (randoMirrorInputOn()) {
+			mdx = -mdx;   // mirror mode
+		}
 	}
 	if (dx) *dx = mdx;
 	if (dy) *dy = mdy;
@@ -1270,6 +1292,9 @@ void inputMouseGetAbsScaledDelta(f32* dx, f32* dy)
 	if (mouseLocked) {
 		mdx = mouseDX * (0.022f / 3.5f) * fabsf(mouseSensX);
 		mdy = mouseDY * (0.022f / 3.5f) * fabsf(mouseSensY);
+		if (randoMirrorInputOn()) {
+			mdx = -mdx;   // mirror mode
+		}
 	}
 	if (dx) *dx = mdx;
 	if (dy) *dy = mdy;

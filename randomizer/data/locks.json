@@ -1,0 +1,1465 @@
+{
+ "ame": {
+  "doors": [
+   {
+    "idx": 44,
+    "sibling": null,
+    "room": 44
+   },
+   {
+    "idx": 49,
+    "sibling": null,
+    "room": 122
+   },
+   {
+    "idx": 50,
+    "sibling": null,
+    "room": 153
+   },
+   {
+    "idx": 52,
+    "sibling": 53,
+    "room": 148
+   },
+   {
+    "idx": 54,
+    "sibling": null,
+    "room": 144
+   },
+   {
+    "idx": 55,
+    "sibling": null,
+    "room": 138
+   },
+   {
+    "idx": 56,
+    "sibling": null,
+    "room": 136
+   },
+   {
+    "idx": 57,
+    "sibling": 58,
+    "room": 158
+   },
+   {
+    "idx": 59,
+    "sibling": null,
+    "room": 106
+   },
+   {
+    "idx": 60,
+    "sibling": 61,
+    "room": 118
+   },
+   {
+    "idx": 62,
+    "sibling": null,
+    "room": 112
+   },
+   {
+    "idx": 63,
+    "sibling": null,
+    "room": 108
+   },
+   {
+    "idx": 64,
+    "sibling": 65,
+    "room": 115
+   },
+   {
+    "idx": 66,
+    "sibling": 67,
+    "room": 125
+   },
+   {
+    "idx": 72,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 73,
+    "sibling": null,
+    "room": 80
+   },
+   {
+    "idx": 74,
+    "sibling": null,
+    "room": 75
+   },
+   {
+    "idx": 75,
+    "sibling": null,
+    "room": 74
+   },
+   {
+    "idx": 78,
+    "sibling": null,
+    "room": 57
+   },
+   {
+    "idx": 79,
+    "sibling": null,
+    "room": 59
+   },
+   {
+    "idx": 80,
+    "sibling": null,
+    "room": 58
+   }
+  ],
+  "used_bits": 2147483878
+ },
+ "ear": {
+  "doors": [
+   {
+    "idx": 34,
+    "sibling": 33,
+    "room": 92
+   },
+   {
+    "idx": 36,
+    "sibling": 35,
+    "room": 92
+   },
+   {
+    "idx": 39,
+    "sibling": null,
+    "room": 7
+   },
+   {
+    "idx": 40,
+    "sibling": null,
+    "room": 13
+   },
+   {
+    "idx": 41,
+    "sibling": null,
+    "room": 16
+   },
+   {
+    "idx": 48,
+    "sibling": null,
+    "room": 42
+   },
+   {
+    "idx": 51,
+    "sibling": null,
+    "room": 51
+   },
+   {
+    "idx": 54,
+    "sibling": null,
+    "room": 61
+   },
+   {
+    "idx": 61,
+    "sibling": 62,
+    "room": 68
+   },
+   {
+    "idx": 63,
+    "sibling": 64,
+    "room": 68
+   },
+   {
+    "idx": 64,
+    "sibling": 65,
+    "room": 68
+   },
+   {
+    "idx": 65,
+    "sibling": 66,
+    "room": 68
+   },
+   {
+    "idx": 67,
+    "sibling": 68,
+    "room": 44
+   },
+   {
+    "idx": 69,
+    "sibling": 70,
+    "room": 19
+   },
+   {
+    "idx": 71,
+    "sibling": 72,
+    "room": 18
+   },
+   {
+    "idx": 76,
+    "sibling": 77,
+    "room": 44
+   },
+   {
+    "idx": 78,
+    "sibling": 79,
+    "room": 71
+   },
+   {
+    "idx": 80,
+    "sibling": 81,
+    "room": 73
+   },
+   {
+    "idx": 87,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 88,
+    "sibling": null,
+    "room": 82
+   },
+   {
+    "idx": 89,
+    "sibling": null,
+    "room": 82
+   },
+   {
+    "idx": 92,
+    "sibling": null,
+    "room": 85
+   },
+   {
+    "idx": 99,
+    "sibling": 100,
+    "room": 105
+   },
+   {
+    "idx": 101,
+    "sibling": 102,
+    "room": 88
+   }
+  ],
+  "used_bits": 2147483726
+ },
+ "ark": {
+  "doors": [
+   {
+    "idx": 35,
+    "sibling": null,
+    "room": 44
+   },
+   {
+    "idx": 38,
+    "sibling": null,
+    "room": 49
+   },
+   {
+    "idx": 39,
+    "sibling": null,
+    "room": 122
+   },
+   {
+    "idx": 40,
+    "sibling": null,
+    "room": 153
+   },
+   {
+    "idx": 44,
+    "sibling": null,
+    "room": 144
+   },
+   {
+    "idx": 46,
+    "sibling": null,
+    "room": 136
+   },
+   {
+    "idx": 47,
+    "sibling": 48,
+    "room": 158
+   },
+   {
+    "idx": 49,
+    "sibling": null,
+    "room": 106
+   },
+   {
+    "idx": 50,
+    "sibling": 51,
+    "room": 118
+   },
+   {
+    "idx": 52,
+    "sibling": null,
+    "room": 112
+   },
+   {
+    "idx": 53,
+    "sibling": null,
+    "room": 108
+   },
+   {
+    "idx": 60,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 66,
+    "sibling": null,
+    "room": 135
+   },
+   {
+    "idx": 69,
+    "sibling": null,
+    "room": 59
+   },
+   {
+    "idx": 70,
+    "sibling": null,
+    "room": 58
+   }
+  ],
+  "used_bits": 2147483846
+ },
+ "eld": {
+  "doors": [
+   {
+    "idx": 207,
+    "sibling": 208,
+    "room": 3
+   },
+   {
+    "idx": 213,
+    "sibling": 214,
+    "room": 38
+   },
+   {
+    "idx": 221,
+    "sibling": 222,
+    "room": 8
+   },
+   {
+    "idx": 231,
+    "sibling": 232,
+    "room": 35
+   },
+   {
+    "idx": 532,
+    "sibling": 533,
+    "room": 121
+   },
+   {
+    "idx": 540,
+    "sibling": 541,
+    "room": 137
+   }
+  ],
+  "used_bits": 2147483842
+ },
+ "pete": {
+  "doors": [
+   {
+    "idx": 146,
+    "sibling": null,
+    "room": 91
+   },
+   {
+    "idx": 151,
+    "sibling": null,
+    "room": 14
+   },
+   {
+    "idx": 152,
+    "sibling": null,
+    "room": 13
+   },
+   {
+    "idx": 182,
+    "sibling": null,
+    "room": 81
+   },
+   {
+    "idx": 183,
+    "sibling": null,
+    "room": 50
+   },
+   {
+    "idx": 184,
+    "sibling": null,
+    "room": 46
+   }
+  ],
+  "used_bits": 2147483781
+ },
+ "depo": {
+  "doors": [
+   {
+    "idx": 101,
+    "sibling": 102,
+    "room": 39
+   },
+   {
+    "idx": 103,
+    "sibling": 104,
+    "room": 29
+   },
+   {
+    "idx": 107,
+    "sibling": 108,
+    "room": 71
+   },
+   {
+    "idx": 109,
+    "sibling": 110,
+    "room": 80
+   },
+   {
+    "idx": 113,
+    "sibling": 114,
+    "room": 69
+   }
+  ],
+  "used_bits": 2147483892
+ },
+ "lue": {
+  "doors": [
+   {
+    "idx": 170,
+    "sibling": 171,
+    "room": 91
+   },
+   {
+    "idx": 172,
+    "sibling": 173,
+    "room": 63
+   },
+   {
+    "idx": 174,
+    "sibling": 175,
+    "room": 121
+   },
+   {
+    "idx": 189,
+    "sibling": null,
+    "room": 220
+   },
+   {
+    "idx": 190,
+    "sibling": null,
+    "room": 210
+   },
+   {
+    "idx": 192,
+    "sibling": null,
+    "room": 10
+   }
+  ],
+  "used_bits": 2147483742
+ },
+ "lip": {
+  "doors": [
+   {
+    "idx": 210,
+    "sibling": 211,
+    "room": 63
+   },
+   {
+    "idx": 212,
+    "sibling": 213,
+    "room": 121
+   },
+   {
+    "idx": 258,
+    "sibling": null,
+    "room": 125
+   },
+   {
+    "idx": 260,
+    "sibling": null,
+    "room": 39
+   },
+   {
+    "idx": 262,
+    "sibling": 263,
+    "room": 268
+   },
+   {
+    "idx": 264,
+    "sibling": 265,
+    "room": 269
+   },
+   {
+    "idx": 268,
+    "sibling": 269,
+    "room": 129
+   },
+   {
+    "idx": 274,
+    "sibling": 275,
+    "room": 136
+   },
+   {
+    "idx": 276,
+    "sibling": 277,
+    "room": 145
+   },
+   {
+    "idx": 286,
+    "sibling": null,
+    "room": 220
+   },
+   {
+    "idx": 287,
+    "sibling": null,
+    "room": 210
+   },
+   {
+    "idx": 289,
+    "sibling": null,
+    "room": 138
+   },
+   {
+    "idx": 292,
+    "sibling": null,
+    "room": 35
+   },
+   {
+    "idx": 357,
+    "sibling": 358,
+    "room": 83
+   },
+   {
+    "idx": 504,
+    "sibling": null,
+    "room": 169
+   },
+   {
+    "idx": 505,
+    "sibling": null,
+    "room": 169
+   }
+  ],
+  "used_bits": 2147483903
+ },
+ "tra": {
+  "doors": [
+   {
+    "idx": 135,
+    "sibling": 136,
+    "room": 91
+   },
+   {
+    "idx": 137,
+    "sibling": 138,
+    "room": 63
+   },
+   {
+    "idx": 139,
+    "sibling": 140,
+    "room": 121
+   },
+   {
+    "idx": 177,
+    "sibling": null,
+    "room": 125
+   },
+   {
+    "idx": 186,
+    "sibling": 187,
+    "room": 268
+   },
+   {
+    "idx": 188,
+    "sibling": 189,
+    "room": 269
+   },
+   {
+    "idx": 192,
+    "sibling": 193,
+    "room": 129
+   },
+   {
+    "idx": 196,
+    "sibling": 197,
+    "room": 136
+   },
+   {
+    "idx": 208,
+    "sibling": null,
+    "room": 220
+   },
+   {
+    "idx": 209,
+    "sibling": null,
+    "room": 210
+   },
+   {
+    "idx": 210,
+    "sibling": null,
+    "room": 138
+   },
+   {
+    "idx": 257,
+    "sibling": 258,
+    "room": 83
+   }
+  ],
+  "used_bits": 2147483902
+ },
+ "cave": {
+  "doors": [
+   {
+    "idx": 280,
+    "sibling": 279,
+    "room": 116
+   },
+   {
+    "idx": 323,
+    "sibling": null,
+    "room": 127
+   },
+   {
+    "idx": 334,
+    "sibling": null,
+    "room": 77
+   },
+   {
+    "idx": 337,
+    "sibling": null,
+    "room": 79
+   }
+  ],
+  "used_bits": 2147483778
+ },
+ "rit": {
+  "doors": [
+   {
+    "idx": 98,
+    "sibling": null,
+    "room": 9
+   },
+   {
+    "idx": 99,
+    "sibling": null,
+    "room": 8
+   },
+   {
+    "idx": 100,
+    "sibling": null,
+    "room": 10
+   },
+   {
+    "idx": 101,
+    "sibling": null,
+    "room": 10
+   },
+   {
+    "idx": 102,
+    "sibling": null,
+    "room": 13
+   },
+   {
+    "idx": 103,
+    "sibling": null,
+    "room": 13
+   },
+   {
+    "idx": 104,
+    "sibling": null,
+    "room": 14
+   },
+   {
+    "idx": 105,
+    "sibling": null,
+    "room": 16
+   },
+   {
+    "idx": 106,
+    "sibling": null,
+    "room": 15
+   },
+   {
+    "idx": 107,
+    "sibling": null,
+    "room": 21
+   },
+   {
+    "idx": 108,
+    "sibling": null,
+    "room": 22
+   },
+   {
+    "idx": 109,
+    "sibling": 110,
+    "room": 31
+   },
+   {
+    "idx": 111,
+    "sibling": null,
+    "room": 36
+   },
+   {
+    "idx": 112,
+    "sibling": null,
+    "room": 35
+   },
+   {
+    "idx": 113,
+    "sibling": null,
+    "room": 35
+   },
+   {
+    "idx": 114,
+    "sibling": null,
+    "room": 36
+   },
+   {
+    "idx": 126,
+    "sibling": null,
+    "room": 47
+   },
+   {
+    "idx": 127,
+    "sibling": null,
+    "room": 51
+   },
+   {
+    "idx": 128,
+    "sibling": null,
+    "room": 51
+   },
+   {
+    "idx": 129,
+    "sibling": null,
+    "room": 53
+   },
+   {
+    "idx": 130,
+    "sibling": null,
+    "room": 55
+   },
+   {
+    "idx": 131,
+    "sibling": null,
+    "room": 54
+   },
+   {
+    "idx": 132,
+    "sibling": null,
+    "room": 67
+   },
+   {
+    "idx": 133,
+    "sibling": null,
+    "room": 67
+   },
+   {
+    "idx": 134,
+    "sibling": null,
+    "room": 64
+   },
+   {
+    "idx": 137,
+    "sibling": null,
+    "room": 70
+   },
+   {
+    "idx": 140,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 141,
+    "sibling": null,
+    "room": 76
+   },
+   {
+    "idx": 142,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 143,
+    "sibling": null,
+    "room": 85
+   },
+   {
+    "idx": 146,
+    "sibling": null,
+    "room": 91
+   },
+   {
+    "idx": 147,
+    "sibling": null,
+    "room": 93
+   },
+   {
+    "idx": 148,
+    "sibling": null,
+    "room": 94
+   },
+   {
+    "idx": 149,
+    "sibling": null,
+    "room": 95
+   },
+   {
+    "idx": 150,
+    "sibling": null,
+    "room": 77
+   },
+   {
+    "idx": 151,
+    "sibling": null,
+    "room": 83
+   },
+   {
+    "idx": 282,
+    "sibling": null,
+    "room": 50
+   }
+  ],
+  "used_bits": 2147483774
+ },
+ "azt": {
+  "doors": [],
+  "used_bits": 2147483648
+ },
+ "dam": {
+  "doors": [
+   {
+    "idx": 205,
+    "sibling": null,
+    "room": 95
+   },
+   {
+    "idx": 206,
+    "sibling": null,
+    "room": 94
+   },
+   {
+    "idx": 207,
+    "sibling": null,
+    "room": 127
+   },
+   {
+    "idx": 208,
+    "sibling": null,
+    "room": 128
+   },
+   {
+    "idx": 209,
+    "sibling": null,
+    "room": 48
+   },
+   {
+    "idx": 210,
+    "sibling": null,
+    "room": 39
+   },
+   {
+    "idx": 211,
+    "sibling": null,
+    "room": 18
+   },
+   {
+    "idx": 212,
+    "sibling": null,
+    "room": 34
+   },
+   {
+    "idx": 213,
+    "sibling": null,
+    "room": 1
+   },
+   {
+    "idx": 214,
+    "sibling": null,
+    "room": 8
+   },
+   {
+    "idx": 215,
+    "sibling": null,
+    "room": 9
+   },
+   {
+    "idx": 226,
+    "sibling": null,
+    "room": 117
+   },
+   {
+    "idx": 227,
+    "sibling": null,
+    "room": 118
+   },
+   {
+    "idx": 228,
+    "sibling": null,
+    "room": 105
+   },
+   {
+    "idx": 234,
+    "sibling": null,
+    "room": 120
+   },
+   {
+    "idx": 235,
+    "sibling": null,
+    "room": 117
+   },
+   {
+    "idx": 236,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 237,
+    "sibling": null,
+    "room": 81
+   },
+   {
+    "idx": 238,
+    "sibling": null,
+    "room": 73
+   },
+   {
+    "idx": 239,
+    "sibling": null,
+    "room": 74
+   },
+   {
+    "idx": 240,
+    "sibling": null,
+    "room": 63
+   },
+   {
+    "idx": 241,
+    "sibling": null,
+    "room": 60
+   },
+   {
+    "idx": 242,
+    "sibling": null,
+    "room": 66
+   },
+   {
+    "idx": 243,
+    "sibling": null,
+    "room": 57
+   },
+   {
+    "idx": 244,
+    "sibling": null,
+    "room": 46
+   },
+   {
+    "idx": 245,
+    "sibling": null,
+    "room": 51
+   },
+   {
+    "idx": 246,
+    "sibling": null,
+    "room": 50
+   },
+   {
+    "idx": 247,
+    "sibling": null,
+    "room": 14
+   },
+   {
+    "idx": 248,
+    "sibling": null,
+    "room": 38
+   },
+   {
+    "idx": 249,
+    "sibling": null,
+    "room": 16
+   },
+   {
+    "idx": 250,
+    "sibling": null,
+    "room": 36
+   },
+   {
+    "idx": 251,
+    "sibling": null,
+    "room": 31
+   },
+   {
+    "idx": 252,
+    "sibling": null,
+    "room": 20
+   },
+   {
+    "idx": 253,
+    "sibling": null,
+    "room": 23
+   },
+   {
+    "idx": 254,
+    "sibling": null,
+    "room": 29
+   },
+   {
+    "idx": 255,
+    "sibling": null,
+    "room": 24
+   },
+   {
+    "idx": 256,
+    "sibling": null,
+    "room": 27
+   }
+  ],
+  "used_bits": 2147483778
+ },
+ "pam": {
+  "doors": [
+   {
+    "idx": 132,
+    "sibling": null,
+    "room": 29
+   },
+   {
+    "idx": 141,
+    "sibling": 142,
+    "room": 7
+   },
+   {
+    "idx": 143,
+    "sibling": 144,
+    "room": 3
+   }
+  ],
+  "used_bits": 2147483651
+ },
+ "imp": {
+  "doors": [
+   {
+    "idx": 35,
+    "sibling": null,
+    "room": 11
+   },
+   {
+    "idx": 36,
+    "sibling": null,
+    "room": 14
+   },
+   {
+    "idx": 259,
+    "sibling": 260,
+    "room": 136
+   },
+   {
+    "idx": 261,
+    "sibling": 262,
+    "room": 133
+   },
+   {
+    "idx": 263,
+    "sibling": 264,
+    "room": 128
+   },
+   {
+    "idx": 265,
+    "sibling": 266,
+    "room": 123
+   },
+   {
+    "idx": 267,
+    "sibling": 268,
+    "room": 113
+   },
+   {
+    "idx": 269,
+    "sibling": 270,
+    "room": 111
+   },
+   {
+    "idx": 271,
+    "sibling": 272,
+    "room": 110
+   },
+   {
+    "idx": 273,
+    "sibling": 274,
+    "room": 96
+   },
+   {
+    "idx": 275,
+    "sibling": 276,
+    "room": 98
+   },
+   {
+    "idx": 277,
+    "sibling": 278,
+    "room": 92
+   },
+   {
+    "idx": 279,
+    "sibling": 280,
+    "room": 114
+   },
+   {
+    "idx": 281,
+    "sibling": 282,
+    "room": 106
+   },
+   {
+    "idx": 285,
+    "sibling": 286,
+    "room": 83
+   }
+  ],
+  "used_bits": 2147483756
+ },
+ "lee": {
+  "doors": [
+   {
+    "idx": 146,
+    "sibling": 147,
+    "room": 93
+   },
+   {
+    "idx": 148,
+    "sibling": 149,
+    "room": 97
+   },
+   {
+    "idx": 151,
+    "sibling": 150,
+    "room": 94
+   },
+   {
+    "idx": 152,
+    "sibling": 153,
+    "room": 101
+   },
+   {
+    "idx": 158,
+    "sibling": 159,
+    "room": 107
+   },
+   {
+    "idx": 160,
+    "sibling": 161,
+    "room": 108
+   },
+   {
+    "idx": 174,
+    "sibling": 175,
+    "room": 41
+   },
+   {
+    "idx": 176,
+    "sibling": 177,
+    "room": 45
+   },
+   {
+    "idx": 178,
+    "sibling": 179,
+    "room": 49
+   },
+   {
+    "idx": 180,
+    "sibling": 181,
+    "room": 90
+   },
+   {
+    "idx": 182,
+    "sibling": 183,
+    "room": 35
+   },
+   {
+    "idx": 184,
+    "sibling": 185,
+    "room": 43
+   },
+   {
+    "idx": 186,
+    "sibling": 187,
+    "room": 36
+   },
+   {
+    "idx": 188,
+    "sibling": 189,
+    "room": 44
+   },
+   {
+    "idx": 190,
+    "sibling": 191,
+    "room": 62
+   },
+   {
+    "idx": 192,
+    "sibling": 193,
+    "room": 62
+   },
+   {
+    "idx": 194,
+    "sibling": 195,
+    "room": 65
+   },
+   {
+    "idx": 196,
+    "sibling": 197,
+    "room": 64
+   },
+   {
+    "idx": 198,
+    "sibling": 199,
+    "room": 67
+   },
+   {
+    "idx": 200,
+    "sibling": 201,
+    "room": 38
+   },
+   {
+    "idx": 212,
+    "sibling": 213,
+    "room": 63
+   }
+  ],
+  "used_bits": 2147483854
+ },
+ "sho": {
+  "doors": [
+   {
+    "idx": 187,
+    "sibling": 188,
+    "room": 91
+   },
+   {
+    "idx": 189,
+    "sibling": 190,
+    "room": 112
+   },
+   {
+    "idx": 191,
+    "sibling": 192,
+    "room": 118
+   }
+  ],
+  "used_bits": 2147483776
+ },
+ "wax": {
+  "doors": [
+   {
+    "idx": 26,
+    "sibling": null,
+    "room": 50
+   },
+   {
+    "idx": 27,
+    "sibling": null,
+    "room": 44
+   },
+   {
+    "idx": 38,
+    "sibling": null,
+    "room": 122
+   },
+   {
+    "idx": 39,
+    "sibling": null,
+    "room": 153
+   },
+   {
+    "idx": 41,
+    "sibling": 42,
+    "room": 148
+   },
+   {
+    "idx": 43,
+    "sibling": null,
+    "room": 144
+   },
+   {
+    "idx": 44,
+    "sibling": null,
+    "room": 138
+   },
+   {
+    "idx": 45,
+    "sibling": null,
+    "room": 136
+   },
+   {
+    "idx": 46,
+    "sibling": 47,
+    "room": 158
+   },
+   {
+    "idx": 48,
+    "sibling": null,
+    "room": 106
+   },
+   {
+    "idx": 49,
+    "sibling": 50,
+    "room": 118
+   },
+   {
+    "idx": 51,
+    "sibling": null,
+    "room": 112
+   },
+   {
+    "idx": 52,
+    "sibling": null,
+    "room": 108
+   },
+   {
+    "idx": 53,
+    "sibling": 54,
+    "room": 115
+   },
+   {
+    "idx": 55,
+    "sibling": 56,
+    "room": 125
+   },
+   {
+    "idx": 61,
+    "sibling": null,
+    "room": 78
+   },
+   {
+    "idx": 62,
+    "sibling": null,
+    "room": 80
+   },
+   {
+    "idx": 64,
+    "sibling": null,
+    "room": 74
+   },
+   {
+    "idx": 67,
+    "sibling": null,
+    "room": 57
+   },
+   {
+    "idx": 68,
+    "sibling": null,
+    "room": 59
+   },
+   {
+    "idx": 69,
+    "sibling": null,
+    "room": 58
+   }
+  ],
+  "used_bits": 2147483878
+ },
+ "sev": {
+  "doors": [
+   {
+    "idx": 191,
+    "sibling": 192,
+    "room": 91
+   },
+   {
+    "idx": 193,
+    "sibling": 194,
+    "room": 63
+   },
+   {
+    "idx": 195,
+    "sibling": 196,
+    "room": 121
+   },
+   {
+    "idx": 239,
+    "sibling": null,
+    "room": 125
+   },
+   {
+    "idx": 240,
+    "sibling": null,
+    "room": 140
+   },
+   {
+    "idx": 243,
+    "sibling": 244,
+    "room": 268
+   },
+   {
+    "idx": 245,
+    "sibling": 246,
+    "room": 269
+   },
+   {
+    "idx": 247,
+    "sibling": 248,
+    "room": 129
+   },
+   {
+    "idx": 252,
+    "sibling": 253,
+    "room": 136
+   },
+   {
+    "idx": 254,
+    "sibling": 255,
+    "room": 145
+   },
+   {
+    "idx": 264,
+    "sibling": null,
+    "room": 220
+   },
+   {
+    "idx": 267,
+    "sibling": null,
+    "room": 138
+   },
+   {
+    "idx": 270,
+    "sibling": null,
+    "room": 35
+   },
+   {
+    "idx": 271,
+    "sibling": 272,
+    "room": 55
+   },
+   {
+    "idx": 335,
+    "sibling": 336,
+    "room": 83
+   },
+   {
+    "idx": 491,
+    "sibling": null,
+    "room": 169
+   },
+   {
+    "idx": 492,
+    "sibling": null,
+    "room": 169
+   }
+  ],
+  "used_bits": 2147483899
+ },
+ "stat": {
+  "doors": [
+   {
+    "idx": 89,
+    "sibling": 90,
+    "room": 91
+   },
+   {
+    "idx": 91,
+    "sibling": 92,
+    "room": 112
+   },
+   {
+    "idx": 105,
+    "sibling": 106,
+    "room": 132
+   }
+  ],
+  "used_bits": 2147483840
+ },
+ "ate": {
+  "doors": [],
+  "used_bits": 2147483712
+ }
+}

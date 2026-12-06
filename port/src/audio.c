@@ -61,7 +61,23 @@ void audioEndFrame(void)
 {
 	if (nextBuf && nextSize) {
 		if (audioGetSamplesBuffered() < queueLimit) {
-			SDL_QueueAudio(dev, nextBuf, nextSize);
+			extern s32 randoMirrorOn(void);
+			if (randoMirrorOn()) {
+				// randomizer mirror mode: what's on your left on screen sounds from the left
+				static s16 swapped[16384];
+				u32 n = nextSize / sizeof(s16);
+				if (n <= sizeof(swapped) / sizeof(swapped[0])) {
+					for (u32 i = 0; i + 1 < n; i += 2) {
+						swapped[i] = nextBuf[i + 1];
+						swapped[i + 1] = nextBuf[i];
+					}
+					SDL_QueueAudio(dev, swapped, nextSize);
+				} else {
+					SDL_QueueAudio(dev, nextBuf, nextSize);
+				}
+			} else {
+				SDL_QueueAudio(dev, nextBuf, nextSize);
+			}
 		}
 		nextBuf = NULL;
 		nextSize = 0;

@@ -197,6 +197,7 @@
 #define G_RDPFLUSH_EXT               0x43
 #define G_CLEAR_DEPTH_EXT            0x44
 #define G_SETSUBPIXELOFFSET_EXT      0x45
+#define G_MIRROR_EXT                 0x46   // randomizer mirror mode: w1 = 1 on, 0 off
 
 /* G_EXTRAGEOMETRYMODE flags */
 

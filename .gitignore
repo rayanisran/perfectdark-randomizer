@@ -26,3 +26,13 @@ tools/mkrom/mkrom
 CppProperties.json
 .idea
 cmake-build-debug
+
+# randomizer
+/local/
+/rando/
+__pycache__/
+*.z64
+*.n64
+*.v64
+/dist/PerfectDark-Randomizer-*
+/dist/_*

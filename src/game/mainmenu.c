@@ -13,6 +13,7 @@
 #include "game/inv.h"
 #include "game/lang.h"
 #include "game/lv.h"
+#include "game/rando.h"
 #include "game/mainmenu.h"
 #include "game/menu.h"
 #include "game/mplayer/ingame.h"
@@ -975,6 +976,11 @@ bool isStageDifficultyUnlocked(s32 stageindex, s32 difficulty)
 {
 	s32 s;
 	s32 d;
+	s32 rando = randoStageUnlocked(stageindex, difficulty);
+
+	if (rando >= 0) {
+		return rando;
+	}
 
 	// Handle special missions
 	if (stageindex > SOLOSTAGEINDEX_SKEDARRUINS) {
@@ -1782,6 +1788,10 @@ s32 getNumUnlockedSpecialStages(void)
 	s32 offsetforduel = 1;
 	s32 i;
 
+	if (randoMissionListAll()) {
+		return randoListSpecialCount();   // randomizer: the open special missions
+	}
+
 	for (i = 0; i < ARRAYCOUNT(g_GameFile.besttimes[0]); i++) {
 		if (g_GameFile.besttimes[SOLOSTAGEINDEX_SKEDARRUINS][i]) {
 			count = i + 1;
@@ -1806,6 +1816,10 @@ s32 func0f104720(s32 value)
 	s32 next = 0;
 	s32 d;
 
+	if (randoMissionListAll()) {
+		return randoListSpecialStage(value);
+	}
+
 	for (d = 0; d < ARRAYCOUNT(g_GameFile.besttimes[0]); d++) {
 		if (g_GameFile.besttimes[SOLOSTAGEINDEX_SKEDARRUINS][d]) {
 			next = d + 1;
@@ -1817,6 +1831,32 @@ s32 func0f104720(s32 value)
 	}
 
 	return 20;
+}
+
+/* randomizer: list position where group g ("Mission g+1") starts, -1 when none of its missions is listed */
+static s32 randoListGroupStart(struct optiongroup *groups, s32 g)
+{
+	s32 end = g + 1 < 9 ? groups[g + 1].offset : SOLOSTAGEINDEX_SKEDARRUINS + 1;
+	s32 s;
+	for (s = groups[g].offset; s < end; s++) {
+		s32 pos = randoListPosOfStage(s);
+		if (pos >= 0) {
+			return pos;
+		}
+	}
+	return -1;
+}
+
+/* randomizer: the group of the n-th shown heading */
+static s32 randoListNthGroup(struct optiongroup *groups, s32 n)
+{
+	s32 g;
+	for (g = 0; g < 9; g++) {
+		if (randoListGroupStart(groups, g) >= 0 && n-- == 0) {
+			return g;
+		}
+	}
+	return 0;
 }
 
 MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *item, union handlerdata *data)
@@ -1860,6 +1900,12 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 	case MENUOP_GETOPTIONCOUNT:
 		data->list.value = 0;
 
+		if (randoMissionListAll()) {
+			// randomizer: only the missions you can play now are listed
+			data->list.value = randoListMainCount() + getNumUnlockedSpecialStages();
+			break;
+		}
+
 		for (i = 0; i <= SOLOSTAGEINDEX_SKEDARRUINS; i++) {
 			stageiscomplete = false;
 
@@ -1892,6 +1938,9 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 		if (data->list.value < data->list.unk04u32) {
 			// Regular stage such as "dataDyne Central - Defection"
 			// Return the name before the dash, such as "dataDyne Central"
+			if (randoMissionListAll()) {
+				return (uintptr_t) langGet(g_SoloStages[randoListMainStage(data->list.value)].name1);
+			}
 			return (uintptr_t) langGet(g_SoloStages[data->list.value].name1);
 		}
 
@@ -1904,6 +1953,8 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 
 		if (data->list.value >= sp178.list.value) {
 			sp188 = func0f104720(data->list.value - sp178.list.value);
+		} else if (randoMissionListAll()) {
+			sp188 = randoListMainStage(data->list.value);
 		}
 
 		g_Vars.mplayerisrunning = false;
@@ -1924,7 +1975,11 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 		data->list.value = 0xfffff;
 		break;
 	case MENUOP_25:
-		if (data->list.unk04 == 0 && !g_MissionConfig.iscoop && !g_MissionConfig.isanti) {
+		if (data->list.unk04 == 0 && randoMissionListAll()) {
+			// randomizer: the cursor starts on the last mission played, if it's listed
+			s32 pos = randoListPosOfStage(g_MissionConfig.stageindex);
+			data->list.value = pos >= 0 ? pos : 0;
+		} else if (data->list.unk04 == 0 && !g_MissionConfig.iscoop && !g_MissionConfig.isanti) {
 			data->list.value = g_GameFile.autostageindex;
 
 			menuhandlerMissionList(MENUOP_GETOPTIONCOUNT, item, &sp168);
@@ -1949,6 +2004,17 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 
 		data->list.unk0c = 0;
 
+		if (randoMissionListAll()) {
+			// randomizer: a "Mission N" heading for each group with a listed mission
+			for (i = 0; i < ARRAYCOUNT(groups) - 1; i++) {
+				if (randoListGroupStart(groups, i) >= 0) {
+					data->list.unk0c++;
+				}
+			}
+			data->list.value = data->list.unk0c + 1;
+			break;
+		}
+
 		for (i = 0; i < ARRAYCOUNT(groups); i++) {
 			if (groups[i].offset < sp150.list.value) {
 				data->list.unk0c++;
@@ -1961,11 +2027,16 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 		if (data->list.unk0c == data->list.value) {
 			return (uintptr_t) langGet(groups[9].name); // "Special Assignments"
 		}
+		if (randoMissionListAll()) {
+			return (uintptr_t) langGet(groups[randoListNthGroup(groups, data->list.value)].name);
+		}
 		return (uintptr_t) langGet(groups[data->list.value].name);
 	case MENUOP_GETGROUPSTARTINDEX:
 		if (data->list.unk0c == data->list.value) {
 			menuhandlerMissionList(MENUOP_GETOPTIONCOUNT, item, &sp13c);
 			data->list.groupstartindex = sp13c.list.value - getNumUnlockedSpecialStages();
+		} else if (randoMissionListAll()) {
+			data->list.groupstartindex = randoListGroupStart(groups, randoListNthGroup(groups, data->list.value));
 		} else {
 			data->list.groupstartindex = groups[data->list.value].offset;
 		}
@@ -1983,6 +2054,8 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 
 		if (data->type19.unk04u32 >= data->type19.unk0c) {
 			stageindex = func0f104720(data->type19.unk04u32 - data->type19.unk0c);
+		} else if (randoMissionListAll()) {
+			stageindex = randoListMainStage(data->type19.unk04u32);
 		}
 
 		// Draw the thumbnail
@@ -4809,6 +4882,9 @@ MenuItemHandlerResult menuhandlerMainMenuSoloMissions(s32 operation, struct menu
 	}
 
 	if (operation == MENUOP_CHECKPREFOCUSED) {
+		if (randoMissionListAll()) {
+			return true;   // randomizer: the cursor starts on Solo Missions
+		}
 		if (isStageDifficultyUnlocked(SOLOSTAGEINDEX_INVESTIGATION, DIFF_A)) {
 			return true;
 		}

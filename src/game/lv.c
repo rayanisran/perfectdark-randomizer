@@ -39,6 +39,10 @@
 #include "game/hudmsg.h"
 #include "game/inv.h"
 #include "game/lang.h"
+#include "game/rando.h"
+#ifndef PLATFORM_N64
+#include <stdlib.h>
+#endif
 #include "game/lv.h"
 #include "game/menu.h"
 #include "game/mplayer/mplayer.h"
@@ -372,12 +376,14 @@ void lvReset(s32 stagenum)
 	modelmgrReset();
 	psReset();
 	setupLoadFiles(stagenum);
+	randoPatchSetup(stagenum);
 	scenarioReset();
 	varsReset();
 	propsReset();
 	chrmgrReset();
 	bodiesReset(stagenum);
 	setupCreateProps(stagenum);
+	randoStageStarted(stagenum);
 	tagsReset();
 	explosionsReset();
 	smokeReset();
@@ -991,6 +997,43 @@ Gfx *lvRenderFPS(Gfx *gdl)
 
 	return gdl;
 }
+
+/**
+ * Randomizer run timer, top-left (below the FPS counter when that's on), when
+ * the launcher asks for it (PD_RANDO_TIMER=1): white while running, green once
+ * Skedar Ruins is beaten. Shown in the menus too, like the GoldenEye one.
+ */
+Gfx *lvRenderRunTimer(Gfx *gdl, bool fpsshown)
+{
+	static s32 wanted = -1;
+	char buffer[24];
+	s32 x = 27, y = fpsshown ? 25 : 13;
+	s32 state;
+
+	if (wanted < 0) {
+		const char *e = getenv("PD_RANDO_TIMER");
+		wanted = e && atoi(e) != 0;
+	}
+
+	if (!wanted || !g_CharsHandelGothicSm || !g_FontHandelGothicSm) {
+		return gdl;
+	}
+
+	state = randoRunTimer(buffer, sizeof(buffer));
+
+	if (state) {
+		gSPSetExtraGeometryModeEXT(gdl++, g_HudAlignModeL);
+
+		gdl = text0f153628(gdl);
+		gdl = textRender(gdl, &x, &y, buffer, g_CharsHandelGothicSm, g_FontHandelGothicSm,
+				state == 2 ? 0x40ff60ff : 0xf4f4f4ff, 0x000000c0, viGetWidth(), viGetHeight(), 0, 0);
+		gdl = text0f153780(gdl);
+
+		gSPClearExtraGeometryModeEXT(gdl++, g_HudAlignModeL);
+	}
+
+	return gdl;
+}
 #endif
 
 /**
@@ -1234,6 +1277,7 @@ Gfx *lvRender(Gfx *gdl)
 				}
 
 				gdl = viRenderViewportEdges(gdl);
+				gdl = randoMirrorBegin(gdl);   /* mirror mode: off again before the gun and the HUD */
 				gdl = skyRender(gdl);
 				bgTick();
 				lightsTick();
@@ -1393,6 +1437,8 @@ Gfx *lvRender(Gfx *gdl)
 						gdl = bgRenderArtifacts(gdl);
 					}
 				}
+
+				gdl = randoMirrorEnd(gdl);
 
 				if (g_DebugScreenshotRgb <= 0) {
 					static struct sndstate *g_CutsceneStaticAudioHandle = NULL;
@@ -1791,6 +1837,7 @@ Gfx *lvRender(Gfx *gdl)
 	if (videoGetDisplayFPS()) {
 		gdl = lvRenderFPS(gdl);
 	}
+	gdl = lvRenderRunTimer(gdl, videoGetDisplayFPS());
 #endif
 
 #if VERSION < VERSION_NTSC_1_0
@@ -2071,6 +2118,7 @@ void lvTick(void)
 	s32 i;
 
 	lvCheckPauseStateChanged();
+	randoTick();
 
 #if VERSION >= VERSION_NTSC_1_0
 	if (g_Vars.pakstocheck) {

@@ -2,6 +2,7 @@
 #include "lib/sched.h"
 #include "constants.h"
 #include "game/bondmove.h"
+#include "game/rando.h"
 #include "game/cheats.h"
 #include "game/chraction.h"
 #include "game/debug.h"
@@ -3565,7 +3566,12 @@ Gfx *chrRender(struct prop *prop, Gfx *gdl, bool xlupass)
 		}
 
 		// Render the chr's model
-		modelRender(&renderdata, model);
+		{
+			u32 glow = randoGlow(prop);   /* carrying a randomizer item: slightly greyer (setting) */
+			renderdata.gdl = randoGlowBegin(renderdata.gdl, glow);
+			modelRender(&renderdata, model);
+			renderdata.gdl = randoGlowEnd(renderdata.gdl, glow);
+		}
 
 		// Render attached props (eg. held guns and attached mines/knives/bolts)
 		child = prop->child;

@@ -15,6 +15,7 @@
 #include "game/menu.h"
 #include "game/mainmenu.h"
 #include "game/filemgr.h"
+#include "game/rando.h"
 #include "game/endscreen.h"
 #include "game/stagetable.h"
 #include "game/lv.h"
@@ -1549,13 +1550,15 @@ void endscreenPrepare(void)
 				}
 
 				// Set best time
+				randoStageCompleted(g_MissionConfig.stageindex);
 				prevbest = g_GameFile.besttimes[g_MissionConfig.stageindex][g_MissionConfig.difficulty];
 
 				if (prevbest == 0) {
 					g_Menus[g_MpPlayerNum].endscreen.isfirstcompletion = true;
 				}
 
-				if (secs < prevbest || prevbest == 0) {
+				// randomizer: the normal save's progress is left alone
+				if ((secs < prevbest || prevbest == 0) && !randoMissionListAll()) {
 					g_GameFile.besttimes[g_MissionConfig.stageindex][g_MissionConfig.difficulty] = secs;
 				}
 #else

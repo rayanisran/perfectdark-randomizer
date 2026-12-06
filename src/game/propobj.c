@@ -54,6 +54,7 @@
 #include "game/mplayer/mplayer.h"
 #include "game/pad.h"
 #include "game/options.h"
+#include "game/rando.h"
 #include "game/propobj.h"
 #include "game/wallhit.h"
 #include "game/shards.h"
@@ -13493,9 +13494,14 @@ void objRenderProp(struct prop *prop, struct modelrenderdata *renderdata, bool x
 			gSPMatrix(gdl++, camGetOrthogonalMtxL(), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 		}
 
-		renderdata->gdl = gdl;
-		modelRender(renderdata, model);
-		gdl = renderdata->gdl;
+		{
+			u32 glow = randoGlow(prop);   /* a randomizer item still to find, or a crate holding one */
+			gdl = randoGlowBegin(gdl, glow);
+			renderdata->gdl = gdl;
+			modelRender(renderdata, model);
+			gdl = renderdata->gdl;
+			gdl = randoGlowEnd(gdl, glow);
+		}
 
 		if (obj->type == OBJTYPE_DOOR) {
 			gSPClearGeometryMode(gdl++, G_CULL_BOTH);
@@ -14240,6 +14246,10 @@ void objSetDropped(struct prop *prop, u32 droptype)
 				&& obj->modelnum != MODEL_CHRBRIEFCASE
 				&& obj->modelnum != MODEL_CHRDATATHIEF) {
 			obj->flags3 |= OBJFLAG3_CANHARDFREE;
+		}
+
+		if (parent->type == PROPTYPE_CHR && obj->type == OBJTYPE_WEAPON) {
+			randoOnGuardDrop(obj);   /* "ammo in dropped guns" setting */
 		}
 	}
 }
@@ -17089,6 +17099,7 @@ s32 weaponGetPickupAmmoQty(struct weaponobj *weapon)
 
 		if (qty > 1) {
 			qty *= g_AmmoQuantityScale;
+			qty = randoDroppedGunAmmo(&weapon->base, qty);
 		}
 	}
 
@@ -17227,6 +17238,10 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 	// mission start via aiGiveObjectToChr)
 	if (g_Vars.in_cutscene)
 	{
+		showhudmsg = false;
+	}
+
+	if (randoOnPickup(obj, showhudmsg)) {
 		showhudmsg = false;
 	}
 

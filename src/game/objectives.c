@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "constants.h"
 #include "game/chraction.h"
+#include "game/rando.h"
 #include "game/debug.h"
 #include "game/prop.h"
 #include "game/setuputils.h"
@@ -388,6 +389,8 @@ void objectivesCheckAll(void)
 	char buffer[50] = "";
 
 	if (!g_ObjectiveChecksDisabled) {
+		randoObjectivesChecked();
+
 		for (i = 0; i <= g_ObjectiveLastIndex; i++) {
 			s32 status = objectiveCheck(i);
 
@@ -415,7 +418,9 @@ void objectivesCheckAll(void)
 						objectivesShowHudmsg(buffer, HUDMSGTYPE_OBJECTIVECOMPLETE);
 					} else if (status == OBJECTIVE_FAILED) {
 						strcat(buffer, langGet(L_MISC_047)); // "Failed"
-						objectivesShowHudmsg(buffer, HUDMSGTYPE_OBJECTIVEFAILED);
+						if (!randoObjectiveFailQuiet()) {
+							objectivesShowHudmsg(buffer, HUDMSGTYPE_OBJECTIVEFAILED);
+						}
 					}
 #else
 					if (status == OBJECTIVE_COMPLETE) {

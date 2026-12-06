@@ -209,7 +209,10 @@ void sysFatalError(const char *fmt, ...)
 	fflush(stdout);
 	fflush(stderr);
 
-	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fatal error", errmsg, NULL);
+	// randomizer test runs (PD_QUIET_CRASH=1): no dialog, so nothing waits on the player's screen
+	if (!getenv("PD_QUIET_CRASH")) {
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fatal error", errmsg, NULL);
+	}
 
 	exit(1);
 }

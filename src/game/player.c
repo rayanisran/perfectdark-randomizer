@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "constants.h"
 #include "game/bondeyespy.h"
+#include "game/rando.h"
 #include "game/bondmove.h"
 #include "game/cheats.h"
 #include "game/chraction.h"
@@ -4602,6 +4603,7 @@ Gfx *playerRenderHud(Gfx *gdl)
 	if (g_Vars.currentplayer->cameramode == CAMERAMODE_THIRDPERSON) {
 		gdl = boltbeamsRender(gdl);
 		gdl = bgRenderArtifacts(gdl);
+		gdl = randoMirrorEnd(gdl);   /* mirror mode: the world ends here */
 		gdl = hudmsgsRender(gdl);
 
 		if (g_Vars.currentplayer->isdead == false) {
@@ -4618,7 +4620,9 @@ Gfx *playerRenderHud(Gfx *gdl)
 	if (g_Vars.currentplayer->cameramode != CAMERAMODE_EYESPY) {
 		bgunTickGameplay2();
 		gdl = boltbeamsRender(gdl);
+		gdl = randoMirrorEnd(gdl);     /* mirror mode: the gun stays on the right... */
 		bgunRender(&gdl);
+		gdl = randoMirrorBegin(gdl);   /* ...the laser dot and lens flares are in the world */
 		gdl = lasersightRenderDot(gdl);
 
 		if (g_Vars.currentplayer->visionmode != VISIONMODE_XRAY) {
@@ -4634,6 +4638,7 @@ Gfx *playerRenderHud(Gfx *gdl)
 		}
 
 		gdl = playerRenderShield(gdl);
+		gdl = randoMirrorEnd(gdl);
 
 		// Adjust eyes shutting
 		if (g_Vars.currentplayer->eyesshut) {
@@ -4673,6 +4678,7 @@ Gfx *playerRenderHud(Gfx *gdl)
 		}
 	}
 
+	gdl = randoMirrorEnd(gdl);   /* the HUD is never mirrored */
 	gdl = player0f0baf84(gdl);
 
 	// Draw menu

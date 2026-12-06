@@ -1,0 +1,3433 @@
+{
+ "ame": {
+  "name": "Defection",
+  "intro": [
+   "FALCON2_SILENCER"
+  ],
+  "objects": [
+   {
+    "idx": 379,
+    "tag": 49,
+    "kind": "weapon",
+    "item": "ECMMINE",
+    "cat": {
+     "A": "UNPLACED?",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRECMMINE",
+     "-1",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_ECMMINE"
+    ]
+   },
+   {
+    "idx": 382,
+    "tag": 50,
+    "kind": "weapon",
+    "item": "DATAUPLINK",
+    "cat": {
+     "A": "UNPLACED?",
+     "SA": "UNPLACED?",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRDATATHIEF",
+     "-1",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_DATAUPLINK"
+    ]
+   },
+   {
+    "idx": 391,
+    "tag": 0,
+    "kind": "key",
+    "item": "NECKLACE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCHAIN",
+     "CHR_CASS",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "0",
+     "0",
+     "32"
+    ]
+   },
+   {
+    "idx": 461,
+    "tag": 65,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "guard",
+     "SA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "0x000a",
+     "OBJFLAG_FALL | OBJFLAG_ASSIGNEDTOCHR",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 463,
+    "tag": 66,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_AME_025F",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 465,
+    "tag": 67,
+    "kind": "weapon",
+    "item": "LAPTOPGUN",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRPCGUN",
+     "PAD_AME_01D2",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_LAPTOPGUN"
+    ]
+   },
+   {
+    "idx": 467,
+    "tag": 68,
+    "kind": "weapon",
+    "item": "FALCON2_SILENCER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_AME_01D5",
+     "OBJFLAG_00000008 | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_FALCON2_SILENCER"
+    ]
+   },
+   {
+    "idx": 469,
+    "tag": 69,
+    "kind": "weapon",
+    "item": "FALCON2_SILENCER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_AME_01D4",
+     "OBJFLAG_00000008 | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_FALCON2_SILENCER"
+    ]
+   },
+   {
+    "idx": 471,
+    "tag": 70,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_AME_01D6",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 473,
+    "tag": 71,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_AME_01D7",
+     "OBJFLAG_FALL | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 475,
+    "tag": 72,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_AME_01D8",
+     "OBJFLAG_FALL | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 477,
+    "tag": 73,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_AME_01D9",
+     "OBJFLAG_FALL | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 479,
+    "tag": 74,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_AME_01DA",
+     "OBJFLAG_FALL | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 481,
+    "tag": 74,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_AME_01DA",
+     "OBJFLAG_FALL | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 483,
+    "tag": 75,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_AME_01DB",
+     "OBJFLAG_FALL | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 485,
+    "tag": 76,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_AME_025D",
+     "OBJFLAG_00000008 | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 487,
+    "tag": 77,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_AME_025E",
+     "OBJFLAG_00000008 | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   }
+  ]
+ },
+ "ear": {
+  "name": "Investigation",
+  "intro": [
+   "FALCON2",
+   "EYESPY"
+  ],
+  "objects": [
+   {
+    "idx": 265,
+    "tag": 4,
+    "kind": "weapon",
+    "item": "K7AVENGER",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRAVENGER",
+     "0x003b",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "0",
+     "0",
+     "WEAPON_K7AVENGER"
+    ]
+   },
+   {
+    "idx": 443,
+    "tag": 5,
+    "kind": "stdobject",
+    "item": "NIGHTVISION",
+    "cat": {
+     "A": "objective object",
+     "SA": "objective object",
+     "PA": "objective object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_MISC_IRSPECS",
+     "PAD_EAR_013D",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_00000100 | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_INVINCIBLE | OBJFLAG_COLLECTABLE | OBJFLAG_FORCENOBOUNCE | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOANTI | OBJFLAG2_IMMUNETOGUNFIRE",
+     "OBJFLAG3_PLAYERUNDROPPABLE",
+     "1000"
+    ]
+   },
+   {
+    "idx": 446,
+    "tag": 6,
+    "kind": "stdobject",
+    "item": "SHIELDTECHITEM",
+    "cat": {
+     "A": "objective object",
+     "SA": "objective object",
+     "PA": "objective object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_EAR_0243",
+     "OBJFLAG_FALL | OBJFLAG_00000100 | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_INVINCIBLE | OBJFLAG_COLLECTABLE | OBJFLAG_FORCENOBOUNCE | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOANTI | OBJFLAG2_IMMUNETOGUNFIRE",
+     "OBJFLAG3_PLAYERUNDROPPABLE",
+     "1000"
+    ]
+   },
+   {
+    "idx": 449,
+    "tag": 37,
+    "kind": "weapon",
+    "item": "DATAUPLINK",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRDATATHIEF",
+     "-1",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_DATAUPLINK"
+    ]
+   },
+   {
+    "idx": 468,
+    "tag": 73,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_EAR_027E",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 470,
+    "tag": 74,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_EAR_027F",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 472,
+    "tag": 75,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0271",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 474,
+    "tag": 76,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0272",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 476,
+    "tag": 77,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0273",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 478,
+    "tag": 78,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0274",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 480,
+    "tag": 79,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0275",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 482,
+    "tag": 80,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0276",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 484,
+    "tag": 81,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0277",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 486,
+    "tag": 82,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_0278",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_RIFLE"
+    ]
+   },
+   {
+    "idx": 488,
+    "tag": 83,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_EAR_0279",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 490,
+    "tag": 84,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_EAR_027A",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 497,
+    "tag": 87,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_EAR_027B",
+     "OBJFLAG_00000008 | OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_IMMUNETOANTI | OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 501,
+    "tag": 89,
+    "kind": "weapon",
+    "item": "PROXIMITYMINE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_EAR_027D",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_PROXIMITYMINE"
+    ]
+   }
+  ]
+ },
+ "ark": {
+  "name": "Extraction",
+  "intro": [
+   "FALCON2_SCOPE"
+  ],
+  "objects": [
+   {
+    "idx": 249,
+    "tag": 31,
+    "kind": "weapon",
+    "item": "ROCKETLAUNCHER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDYROCKET",
+     "PAD_ARK_01C4",
+     "OBJFLAG_FALL | OBJFLAG_00000100 | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE | OBJFLAG_WEAPON_NOAMMO",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_ROCKETLAUNCHER"
+    ]
+   },
+   {
+    "idx": 259,
+    "tag": 14,
+    "kind": "stdobject",
+    "item": "NIGHTVISION",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRNIGHTSIGHT",
+     "-1",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_00000100 | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOGUNFIRE",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 275,
+    "tag": 28,
+    "kind": "weapon",
+    "item": "DY357MAGNUM",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDY357",
+     "0x0005",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_DY357MAGNUM"
+    ]
+   },
+   {
+    "idx": 328,
+    "tag": null,
+    "kind": "key",
+    "item": "KEYCARD4C",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x0022",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "64"
+    ]
+   },
+   {
+    "idx": 357,
+    "tag": 24,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_ARK_0078",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 360,
+    "tag": 26,
+    "kind": "weapon",
+    "item": "GRENADE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRGRENADE",
+     "PAD_ARK_01D2",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_GRENADE"
+    ]
+   },
+   {
+    "idx": 362,
+    "tag": 27,
+    "kind": "weapon",
+    "item": "DRAGON",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDRAGON",
+     "PAD_ARK_01D3",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_DRAGON"
+    ]
+   },
+   {
+    "idx": 364,
+    "tag": 20,
+    "kind": "weapon",
+    "item": "ROCKETLAUNCHER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_ARK_0204",
+     "OBJFLAG_FALL | OBJFLAG_00000100",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_ROCKETLAUNCHER"
+    ]
+   },
+   {
+    "idx": 366,
+    "tag": 21,
+    "kind": "weapon",
+    "item": "ROCKETLAUNCHER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_ARK_0207",
+     "OBJFLAG_FALL | OBJFLAG_00000100",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_ROCKETLAUNCHER"
+    ]
+   }
+  ]
+ },
+ "eld": {
+  "name": "Villa",
+  "intro": [
+   "RTRACKER"
+  ],
+  "objects": [
+   {
+    "idx": 39,
+    "tag": 142,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_ELD_019A",
+     "OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 60,
+    "tag": 142,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_ELD_019A",
+     "OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 461,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_DEVASTATOR"
+    ]
+   },
+   {
+    "idx": 465,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_DEVASTATOR"
+    ]
+   },
+   {
+    "idx": 468,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 471,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 474,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 476,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_DEVASTATOR"
+    ]
+   },
+   {
+    "idx": 479,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 481,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 483,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 496,
+    "tag": 1,
+    "kind": "weapon",
+    "item": "LAPTOPGUN",
+    "cat": {
+     "PA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDATATHIEF",
+     "PAD_ELD_00BF",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_LAPTOPGUN"
+    ]
+   },
+   {
+    "idx": 502,
+    "tag": 2,
+    "kind": "weapon",
+    "item": "SNIPERRIFLE",
+    "cat": {
+     "A": "start",
+     "SA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDATATHIEF",
+     "PAD_ELD_00C0",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_SNIPERRIFLE"
+    ]
+   },
+   {
+    "idx": 543,
+    "tag": 10,
+    "kind": "key",
+    "item": "KEYCARD4A",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x004b",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "64"
+    ]
+   },
+   {
+    "idx": 594,
+    "tag": 16,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_ELD_0238",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 596,
+    "tag": 17,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_ELD_0239",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 598,
+    "tag": 153,
+    "kind": "weapon",
+    "item": "DEVASTATOR",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDEVASTATOR",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_INVINCIBLE | OBJFLAG_WEAPON_NOAMMO",
+     "0",
+     "0",
+     "WEAPON_DEVASTATOR"
+    ]
+   }
+  ]
+ },
+ "pete": {
+  "name": "Chicago",
+  "intro": [],
+  "objects": [
+   {
+    "idx": 95,
+    "tag": 6,
+    "kind": "weapon",
+    "item": "REMOTEMINE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_PETE_00A6",
+     "OBJFLAG_FALL | OBJFLAG_AIUNDROPPABLE | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "OBJFLAG3_PLAYERUNDROPPABLE | OBJFLAG3_ONSHELF",
+     "WEAPON_REMOTEMINE"
+    ]
+   },
+   {
+    "idx": 98,
+    "tag": 15,
+    "kind": "weapon",
+    "item": "TRACERBUG",
+    "cat": {
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "-1",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "OBJFLAG3_ONSHELF",
+     "WEAPON_TRACERBUG"
+    ]
+   },
+   {
+    "idx": 106,
+    "tag": 7,
+    "kind": "weapon",
+    "item": "DATAUPLINK",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_PETE_00A6",
+     "OBJFLAG_FALL | OBJFLAG_AIUNDROPPABLE | OBJFLAG_INVINCIBLE | OBJFLAG_COLLECTABLE | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "OBJFLAG3_PLAYERUNDROPPABLE | OBJFLAG3_ONSHELF",
+     "WEAPON_DATAUPLINK"
+    ]
+   },
+   {
+    "idx": 109,
+    "tag": 27,
+    "kind": "weapon",
+    "item": "FALCON2_SCOPE",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_PETE_001C",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_FALCON2_SCOPE"
+    ]
+   },
+   {
+    "idx": 157,
+    "tag": 36,
+    "kind": "weapon",
+    "item": "EYESPY",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRBRIEFCASE",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ | OBJFLAG_WEAPON_NOAMMO",
+     "0",
+     "0",
+     "WEAPON_EYESPY"
+    ]
+   },
+   {
+    "idx": 187,
+    "tag": 34,
+    "kind": "weapon",
+    "item": "FALCON2_SCOPE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_PETE_011F",
+     "OBJFLAG_FALL | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "0",
+     "0",
+     "WEAPON_FALCON2_SCOPE"
+    ]
+   },
+   {
+    "idx": 191,
+    "tag": 28,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_PETE_0121",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 193,
+    "tag": 32,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_PETE_0122",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   }
+  ]
+ },
+ "depo": {
+  "name": "G5 Building",
+  "intro": [
+   "FALCON2_SILENCER",
+   "DOORDECODER",
+   "EYESPY"
+  ],
+  "objects": [
+   {
+    "idx": 34,
+    "tag": 62,
+    "kind": "weapon",
+    "item": "CROSSBOW",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCROSSBOW",
+     "CHR_CLOAK_1A",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_CROSSBOW"
+    ]
+   },
+   {
+    "idx": 39,
+    "tag": 14,
+    "kind": "key",
+    "item": "KEYCARD45",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "CHR_CLOAK_1A",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "4"
+    ]
+   },
+   {
+    "idx": 52,
+    "tag": 15,
+    "kind": "key",
+    "item": "KEYCARD46",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x0003",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "16"
+    ]
+   },
+   {
+    "idx": 140,
+    "tag": 12,
+    "kind": "stdobject",
+    "item": "BACKUPDISK",
+    "cat": {
+     "A": "objective object",
+     "SA": "objective object",
+     "PA": "objective object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_ZIGGYCARD",
+     "PAD_DEPO_004C",
+     "OBJFLAG_00000008 | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOGUNFIRE",
+     "OBJFLAG3_ONSHELF",
+     "1000"
+    ]
+   },
+   {
+    "idx": 163,
+    "tag": 71,
+    "kind": "weapon",
+    "item": "REMOTEMINE",
+    "cat": {
+     "A": "UNPLACED?",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "-1",
+     "OBJFLAG_WEAPON_NOAMMO",
+     "0",
+     "OBJFLAG3_PLAYERUNDROPPABLE",
+     "WEAPON_REMOTEMINE"
+    ]
+   },
+   {
+    "idx": 240,
+    "tag": 59,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_DEPO_0096",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 242,
+    "tag": 73,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_DEPO_0056",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   }
+  ]
+ },
+ "lue": {
+  "name": "Infiltration",
+  "intro": [
+   "FALCON2"
+  ],
+  "objects": [
+   {
+    "idx": 102,
+    "tag": 10,
+    "kind": "key",
+    "item": "KEYCARD4B",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x0030",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "idx": 219,
+    "tag": 8,
+    "kind": "weapon",
+    "item": "COMMSRIDER",
+    "cat": {
+     "A": "UNPLACED?",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBUG",
+     "-1",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_COMMSRIDER"
+    ]
+   },
+   {
+    "idx": 225,
+    "tag": 46,
+    "kind": "stdobject",
+    "item": "EXPLOSIVES",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRBUG",
+     "PAD_LUE_035B",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOGUNFIRE",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 365,
+    "tag": 58,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_LUE_0565",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 367,
+    "tag": 59,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_LUE_0096",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   }
+  ]
+ },
+ "lip": {
+  "name": "Rescue",
+  "intro": [
+   "FALCON2_SILENCER",
+   "XRAYSCANNER"
+  ],
+  "objects": [
+   {
+    "idx": 164,
+    "tag": 0,
+    "kind": "weapon",
+    "item": "DISGUISE40",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_LABCOAT",
+     "PAD_LIP_042B",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_DISGUISE40"
+    ]
+   },
+   {
+    "idx": 187,
+    "tag": 5,
+    "kind": "weapon",
+    "item": "DATAUPLINK",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRDATATHIEF",
+     "PAD_LIP_00DA",
+     "OBJFLAG_FALL | OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_DATAUPLINK"
+    ]
+   },
+   {
+    "idx": 349,
+    "tag": 6,
+    "kind": "key",
+    "item": "KEYCARD47",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x003f",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "32"
+    ]
+   },
+   {
+    "idx": 352,
+    "tag": 16,
+    "kind": "key",
+    "item": "KEYCARD48",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x0026",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "128"
+    ]
+   },
+   {
+    "idx": 516,
+    "tag": 76,
+    "kind": "weapon",
+    "item": "FALCON2_SILENCER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2SIL",
+     "PAD_LIP_03DB",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_FALCON2_SILENCER"
+    ]
+   },
+   {
+    "idx": 520,
+    "tag": 78,
+    "kind": "weapon",
+    "item": "PHOENIX",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRMAIANPISTOL",
+     "PAD_LIP_0389",
+     "OBJFLAG_FALL | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "0",
+     "0",
+     "WEAPON_PHOENIX"
+    ]
+   },
+   {
+    "idx": 522,
+    "tag": 66,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "0x0004",
+     "OBJFLAG_FALL | OBJFLAG_ASSIGNEDTOCHR",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 524,
+    "tag": 67,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_LIP_0474",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   }
+  ]
+ },
+ "tra": {
+  "name": "Escape",
+  "intro": [
+   "FALCON2_SCOPE"
+  ],
+  "objects": [
+   {
+    "idx": 373,
+    "tag": 1,
+    "kind": "weapon",
+    "item": "AUTOSURGEON",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_TRA_037F",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_AUTOSURGEON"
+    ]
+   },
+   {
+    "idx": 457,
+    "tag": 54,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "0x0028",
+     "OBJFLAG_FALL | OBJFLAG_ASSIGNEDTOCHR",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 459,
+    "tag": 55,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_TRA_037F",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 466,
+    "tag": 59,
+    "kind": "weapon",
+    "item": "REMOTEMINE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_TRA_0567",
+     "OBJFLAG_FALL | OBJFLAG_INVINCIBLE | OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_IMMUNETOANTI | OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_REMOTEMINE"
+    ]
+   }
+  ]
+ },
+ "cave": {
+  "name": "Air Base",
+  "intro": [
+   "CROSSBOW",
+   "HORIZONSCANNER",
+   "EYESPY"
+  ],
+  "objects": [
+   {
+    "idx": 159,
+    "tag": 0,
+    "kind": "weapon",
+    "item": "SUITCASE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_CAVE_0113",
+     "OBJFLAG_FALL | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_SUITCASE"
+    ]
+   },
+   {
+    "idx": 164,
+    "tag": 2,
+    "kind": "weapon",
+    "item": "DISGUISE41",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_STEWARDESS_TROLLEY",
+     "PAD_CAVE_00B6",
+     "OBJFLAG_00000008",
+     "0",
+     "0",
+     "WEAPON_DISGUISE41"
+    ]
+   },
+   {
+    "idx": 346,
+    "tag": 3,
+    "kind": "weapon",
+    "item": "FLIGHTPLANS",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0040",
+     "MODEL_SAFEITEM",
+     "PAD_CAVE_00D6",
+     "OBJFLAG_00000008",
+     "0",
+     "OBJFLAG3_PLAYERUNDROPPABLE",
+     "WEAPON_FLIGHTPLANS"
+    ]
+   },
+   {
+    "idx": 397,
+    "tag": 43,
+    "kind": "weapon",
+    "item": "REMOTEMINE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRREMOTEMINE",
+     "PAD_CAVE_0111",
+     "OBJFLAG_00000008 | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_UNCOLLECTABLE | OBJFLAG_BOUNCEIFSHOT",
+     "OBJFLAG2_IMMUNETOANTI | OBJFLAG2_REMOVEWHENDESTROYED | OBJFLAG2_DONTPAUSE | OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_REMOTEMINE"
+    ]
+   },
+   {
+    "idx": 412,
+    "tag": 51,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "0x0011",
+     "OBJFLAG_FALL | OBJFLAG_ASSIGNEDTOCHR",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 414,
+    "tag": 52,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_CAVE_00D6",
+     "OBJFLAG_FALL | OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD | OBJFLAG2_INVISIBLE",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 416,
+    "tag": 68,
+    "kind": "weapon",
+    "item": "PROXIMITYMINE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_CAVE_00B5",
+     "0",
+     "0",
+     "0",
+     "WEAPON_PROXIMITYMINE"
+    ]
+   }
+  ]
+ },
+ "rit": {
+  "name": "Air Force One",
+  "intro": [
+   "COMBATBOOST"
+  ],
+  "objects": [
+   {
+    "idx": 28,
+    "tag": null,
+    "kind": "weapon",
+    "item": "DY357LX",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDY357TRENT",
+     "0x0032",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "WEAPON_DY357LX"
+    ]
+   },
+   {
+    "idx": 119,
+    "tag": null,
+    "kind": "key",
+    "item": "KEYCARD49",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x000e",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "4"
+    ]
+   },
+   {
+    "idx": 121,
+    "tag": null,
+    "kind": "key",
+    "item": "KEYCARD49",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x000f",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "32"
+    ]
+   },
+   {
+    "idx": 124,
+    "tag": 34,
+    "kind": "key",
+    "item": "KEYCARD49",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_KEYCARD",
+     "0x0001",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "idx": 167,
+    "tag": 1,
+    "kind": "weapon",
+    "item": "LAPTOPGUN",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRDATATHIEF",
+     "PAD_RIT_003F",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_LAPTOPGUN"
+    ]
+   },
+   {
+    "idx": 171,
+    "tag": 4,
+    "kind": "weapon",
+    "item": "TIMEDMINE",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRREMOTEMINE",
+     "PAD_RIT_003F",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_TIMEDMINE"
+    ]
+   },
+   {
+    "idx": 290,
+    "tag": 0,
+    "kind": "weapon",
+    "item": "SUITCASE",
+    "cat": {
+     "A": "start",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_RIT_00B3",
+     "OBJFLAG_FALL | OBJFLAG_00000100",
+     "0",
+     "OBJFLAG3_PLAYERUNDROPPABLE",
+     "WEAPON_SUITCASE"
+    ]
+   },
+   {
+    "idx": 322,
+    "tag": 44,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_RIT_016C",
+     "OBJFLAG_FALL | OBJFLAG_00000100 | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 324,
+    "tag": 45,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_RIT_016B",
+     "OBJFLAG_FALL | OBJFLAG_00000100 | OBJFLAG_INVINCIBLE | OBJFLAG_FORCENOBOUNCE",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 327,
+    "tag": 56,
+    "kind": "weapon",
+    "item": "CYCLONE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRCYCLONE",
+     "PAD_RIT_00CB",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_CYCLONE"
+    ]
+   }
+  ]
+ },
+ "azt": {
+  "name": "Crash Site",
+  "intro": [
+   "FALCON2_SCOPE",
+   "REMOTEMINE",
+   "NIGHTVISION",
+   "HORIZONSCANNER"
+  ],
+  "objects": [
+   {
+    "idx": 29,
+    "tag": null,
+    "kind": "weapon",
+    "item": "DY357LX",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDY357TRENT",
+     "CHR_TRENT_OUTRO",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "WEAPON_DY357LX"
+    ]
+   },
+   {
+    "idx": 75,
+    "tag": null,
+    "kind": "weapon",
+    "item": "DY357LX",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDY357TRENT",
+     "CHR_TRENT",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "WEAPON_DY357LX"
+    ]
+   },
+   {
+    "idx": 115,
+    "tag": 2,
+    "kind": "weapon",
+    "item": "PRESIDENTSCANNER",
+    "cat": {
+     "A": "start",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBRIEFCASE",
+     "PAD_AZT_000C",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "OBJFLAG3_PLAYERUNDROPPABLE",
+     "WEAPON_PRESIDENTSCANNER"
+    ]
+   },
+   {
+    "idx": 119,
+    "tag": 6,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_AZT_0106",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 121,
+    "tag": 7,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_AZT_0090",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 123,
+    "tag": 8,
+    "kind": "weapon",
+    "item": "PROXIMITYMINE",
+    "cat": {
+     "A": "handover (ally)",
+     "SA": "handover (ally)",
+     "PA": "handover (ally)"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_AZT_0106",
+     "OBJFLAG_FALL | OBJFLAG_INVINCIBLE | OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_IMMUNETOANTI | OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_PROXIMITYMINE"
+    ]
+   }
+  ]
+ },
+ "dam": {
+  "name": "Pelagic II",
+  "intro": [
+   "FALCON2_SILENCER",
+   "LAPTOPGUN",
+   "XRAYSCANNER",
+   "NBOMB"
+  ],
+  "objects": [
+   {
+    "idx": 397,
+    "tag": 20,
+    "kind": "key",
+    "item": "RESEARCHTAPE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_CHRBRIEFCASE",
+     "0x004e",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "idx": 400,
+    "tag": 21,
+    "kind": "key",
+    "item": "RESEARCHTAPE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_CHRBRIEFCASE",
+     "0x0050",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "idx": 403,
+    "tag": 22,
+    "kind": "key",
+    "item": "RESEARCHTAPE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_CHRBRIEFCASE",
+     "0x004f",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "idx": 440,
+    "tag": 31,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_DAM_021D",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 442,
+    "tag": 32,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_DAM_021E",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   }
+  ]
+ },
+ "pam": {
+  "name": "Deep Sea",
+  "intro": [
+   "FALCON2_SCOPE",
+   "SHOTGUN",
+   "IRSCANNER"
+  ],
+  "objects": [
+   {
+    "idx": 25,
+    "tag": 115,
+    "kind": "weapon",
+    "item": "FARSIGHT",
+    "cat": {
+     "A": "handover (ally)",
+     "SA": "handover (ally)",
+     "PA": "handover (ally)"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRZ2020",
+     "0x0000",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "WEAPON_FARSIGHT"
+    ]
+   },
+   {
+    "idx": 195,
+    "tag": 8,
+    "kind": "weapon",
+    "item": "FARSIGHT",
+    "cat": {
+     "A": "UNPLACED?",
+     "SA": "UNPLACED?",
+     "PA": "UNPLACED?"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRBUG",
+     "-1",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_FARSIGHT"
+    ]
+   },
+   {
+    "idx": 430,
+    "tag": 116,
+    "kind": "weapon",
+    "item": "BACKUPDISK",
+    "cat": {
+     "A": "UNPLACED?",
+     "SA": "UNPLACED?",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRDATATHIEF",
+     "-1",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_BACKUPDISK"
+    ]
+   },
+   {
+    "idx": 509,
+    "tag": 172,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_PAM_0012",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   }
+  ]
+ },
+ "imp": {
+  "name": "Defense",
+  "intro": [
+   "AR34",
+   "COMBATBOOST",
+   "LASER",
+   "LASER"
+  ],
+  "objects": [
+   {
+    "idx": 247,
+    "tag": 5,
+    "kind": "weapon",
+    "item": "RCP120",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRRCP120",
+     "PAD_IMP_011A",
+     "OBJFLAG_00000008 | OBJFLAG_UNCOLLECTABLE",
+     "0",
+     "OBJFLAG3_PLAYERUNDROPPABLE | OBJFLAG3_ONSHELF",
+     "WEAPON_RCP120"
+    ]
+   },
+   {
+    "idx": 252,
+    "tag": 79,
+    "kind": "weapon",
+    "item": "DATAUPLINK",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRDATATHIEF",
+     "-1",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_DATAUPLINK"
+    ]
+   },
+   {
+    "idx": 355,
+    "tag": 63,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_IMP_0288",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 357,
+    "tag": 64,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0180",
+     "MODEL_CHRSHIELD",
+     "PAD_IMP_0092",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 359,
+    "tag": 69,
+    "kind": "weapon",
+    "item": "DEVASTATOR",
+    "cat": {
+     "A": "guard (script)",
+     "SA": "guard (script)",
+     "PA": "guard (script)"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDEVASTATOR",
+     "-1",
+     "OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_DEVASTATOR"
+    ]
+   }
+  ]
+ },
+ "lee": {
+  "name": "Attack Ship",
+  "intro": [
+   "COMBATKNIFE"
+  ],
+  "objects": [
+   {
+    "idx": 56,
+    "tag": 24,
+    "kind": "weapon",
+    "item": "AR34",
+    "cat": {
+     "A": "handover (ally)",
+     "SA": "handover (ally)",
+     "PA": "handover (ally)"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRPCGUN",
+     "PAD_LEE_001D",
+     "0",
+     "0",
+     "0",
+     "WEAPON_AR34"
+    ]
+   },
+   {
+    "idx": 140,
+    "tag": 74,
+    "kind": "key",
+    "item": "NECKLACE",
+    "cat": {
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCHAIN",
+     "0x0033",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "0",
+     "0",
+     "8"
+    ]
+   },
+   {
+    "idx": 317,
+    "tag": null,
+    "kind": "weapon",
+    "item": "SLAYER",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSKROCKET",
+     "PAD_LEE_01D2",
+     "0",
+     "0",
+     "0",
+     "WEAPON_SLAYER"
+    ]
+   },
+   {
+    "idx": 349,
+    "tag": 45,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_LEE_01F3",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 351,
+    "tag": 46,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "0x0030",
+     "OBJFLAG_FALL | OBJFLAG_ASSIGNEDTOCHR",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1"
+    ]
+   }
+  ]
+ },
+ "sho": {
+  "name": "Skedar Ruins",
+  "intro": [
+   "FALCON2_SCOPE",
+   "CALLISTO",
+   "DEVASTATOR",
+   "IRSCANNER",
+   "RTRACKER"
+  ],
+  "objects": [
+   {
+    "idx": 93,
+    "tag": null,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRUZI",
+     "0x0034",
+     "OBJFLAG_ASSIGNEDTOCHR",
+     "0",
+     "0",
+     "1000",
+     "AMMOTYPE_FARSIGHT"
+    ]
+   },
+   {
+    "idx": 222,
+    "tag": 8,
+    "kind": "stdobject",
+    "item": "TARGETAMPLIFIER",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_TARGETAMP",
+     "PAD_SHO_0001",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_00000100 | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_COLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOGUNFIRE",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 240,
+    "tag": null,
+    "kind": "weapon",
+    "item": "MAULER",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRMAULER",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ",
+     "0",
+     "0",
+     "WEAPON_MAULER"
+    ]
+   },
+   {
+    "idx": 242,
+    "tag": null,
+    "kind": "weapon",
+    "item": "MAULER",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRMAULER",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ",
+     "0",
+     "0",
+     "WEAPON_MAULER"
+    ]
+   },
+   {
+    "idx": 244,
+    "tag": null,
+    "kind": "weapon",
+    "item": "MAULER",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRMAULER",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ",
+     "0",
+     "0",
+     "WEAPON_MAULER"
+    ]
+   },
+   {
+    "idx": 246,
+    "tag": null,
+    "kind": "weapon",
+    "item": "MAULER",
+    "cat": {
+     "A": "inside object",
+     "SA": "inside object",
+     "PA": "inside object"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRMAULER",
+     "-1",
+     "OBJFLAG_INSIDEANOTHEROBJ",
+     "0",
+     "0",
+     "WEAPON_MAULER"
+    ]
+   },
+   {
+    "idx": 304,
+    "tag": 63,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_SHO_0151",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 306,
+    "tag": 64,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level",
+     "SA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_SHO_00BA",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 309,
+    "tag": 66,
+    "kind": "weapon",
+    "item": "PHOENIX",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRMAIANPISTOL",
+     "PAD_SHO_0032",
+     "OBJFLAG_FALL | OBJFLAG_UNCOLLECTABLE",
+     "OBJFLAG2_INVISIBLE",
+     "0",
+     "WEAPON_PHOENIX"
+    ]
+   }
+  ]
+ },
+ "wax": {
+  "name": "Mr. Blonde's Revenge",
+  "intro": [
+   "MAULER",
+   "EYESPY",
+   "CLOAKINGDEVICE"
+  ],
+  "objects": [
+   {
+    "idx": 426,
+    "tag": 82,
+    "kind": "stdobject",
+    "item": "SKEDARBOMB",
+    "cat": {
+     "A": "start",
+     "SA": "start",
+     "PA": "start"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_SKEDARBOMB",
+     "PAD_WAX_0011",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS | OBJFLAG_IGNOREFLOORCOLOUR | OBJFLAG_UNCOLLECTABLE | OBJFLAG_BOUNCEIFSHOT | OBJFLAG_01000000",
+     "OBJFLAG2_IMMUNETOGUNFIRE | OBJFLAG2_INVISIBLE",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 434,
+    "tag": 65,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "guard",
+     "SA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "0x000a",
+     "OBJFLAG_FALL | OBJFLAG_ASSIGNEDTOCHR",
+     "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 436,
+    "tag": 66,
+    "kind": "shield",
+    "item": "BODY ARMOR",
+    "cat": {
+     "A": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRSHIELD",
+     "PAD_WAX_025F",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
+     "0",
+     "1000"
+    ]
+   },
+   {
+    "idx": 438,
+    "tag": 67,
+    "kind": "weapon",
+    "item": "LAPTOPGUN",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRPCGUN",
+     "PAD_WAX_01D2",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_LAPTOPGUN"
+    ]
+   },
+   {
+    "idx": 440,
+    "tag": 68,
+    "kind": "weapon",
+    "item": "FALCON2",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_WAX_01D5",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_FALCON2"
+    ]
+   },
+   {
+    "idx": 442,
+    "tag": 69,
+    "kind": "weapon",
+    "item": "FALCON2",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_WAX_01D4",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_FALCON2"
+    ]
+   },
+   {
+    "idx": 444,
+    "tag": 70,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_WAX_01D6",
+     "OBJFLAG_FALL | OBJFLAG_XTOPADBOUNDS | OBJFLAG_YTOPADBOUNDS | OBJFLAG_ZTOPADBOUNDS",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_SMG"
+    ]
+   },
+   {
+    "idx": 446,
+    "tag": 71,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_WAX_01D7",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 448,
+    "tag": 72,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_WAX_01D8",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 450,
+    "tag": 73,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_WAX_01D9",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 452,
+    "tag": 74,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_WAX_01DA",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 454,
+    "tag": 74,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2",
+     "PAD_WAX_01DA",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 456,
+    "tag": 75,
+    "kind": "ammocrate",
+    "item": "AMMO CRATE",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0019",
+     "MODEL_MULTI_AMMO_CRATE",
+     "PAD_WAX_01DB",
+     "OBJFLAG_FALL",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "1000",
+     "AMMOTYPE_PISTOL"
+    ]
+   },
+   {
+    "idx": 458,
+    "tag": 76,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_WAX_025D",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   },
+   {
+    "idx": 460,
+    "tag": 77,
+    "kind": "weapon",
+    "item": "CMP150",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRCMP150",
+     "PAD_WAX_025E",
+     "OBJFLAG_00000008",
+     "OBJFLAG2_IMMUNETOANTI",
+     "0",
+     "WEAPON_CMP150"
+    ]
+   }
+  ]
+ },
+ "sev": {
+  "name": "Maian SOS",
+  "intro": [],
+  "objects": [
+   {
+    "idx": 35,
+    "tag": null,
+    "kind": "weapon",
+    "item": "DY357LX",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDY357TRENT",
+     "0x000b",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_NOAMMO",
+     "0",
+     "0",
+     "WEAPON_DY357LX"
+    ]
+   },
+   {
+    "idx": 56,
+    "tag": null,
+    "kind": "weapon",
+    "item": "PSYCHOSISGUN",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDRUGGUN",
+     "0x0016",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_PSYCHOSISGUN"
+    ]
+   },
+   {
+    "idx": 67,
+    "tag": null,
+    "kind": "weapon",
+    "item": "PSYCHOSISGUN",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDRUGGUN",
+     "0x0046",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_PSYCHOSISGUN"
+    ]
+   },
+   {
+    "idx": 70,
+    "tag": null,
+    "kind": "weapon",
+    "item": "PSYCHOSISGUN",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDRUGGUN",
+     "0x0047",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_PSYCHOSISGUN"
+    ]
+   },
+   {
+    "idx": 515,
+    "tag": 78,
+    "kind": "weapon",
+    "item": "PSYCHOSISGUN",
+    "cat": {
+     "A": "level",
+     "SA": "level",
+     "PA": "level"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDRUGGUN",
+     "PAD_SEV_0397",
+     "OBJFLAG_FALL",
+     "0",
+     "0",
+     "WEAPON_PSYCHOSISGUN"
+    ]
+   }
+  ]
+ },
+ "stat": {
+  "name": "WAR!",
+  "intro": [
+   "PHOENIX"
+  ],
+  "objects": []
+ }
+}

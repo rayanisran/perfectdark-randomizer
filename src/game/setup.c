@@ -2309,4 +2309,32 @@ void setupCreateProps(s32 stagenum)
 	}
 
 	stageAllocateBgChrs();
+
+#ifndef PLATFORM_N64
+	// TEMP rando survey: dump every door's command index, pad and rooms, then quit
+	extern s32 sysArgCheck(const char *arg);
+	extern void sysLogPrintf(s32 level, const char *fmt, ...);
+	extern int snprintf(char *, unsigned long long, const char *, ...);
+	extern void exit(int);
+	if (sysArgCheck("--rando-doordump") && g_StageSetup.props) {
+		struct defaultobj *o = (struct defaultobj *)g_StageSetup.props;
+		s32 idx = 0;
+		while (o->type != OBJTYPE_END) {
+			if (o->type == OBJTYPE_DOOR && o->prop) {
+				struct doorobj *d = (struct doorobj *)o;
+				char buf[128];
+				s32 n = 0;
+				buf[0] = '\0';
+				for (s32 r = 0; r < ARRAYCOUNT(o->prop->rooms) && o->prop->rooms[r] != -1; r++) {
+					n += snprintf(buf + n, sizeof(buf) - n, " %d", o->prop->rooms[r]);
+				}
+				sysLogPrintf(0, "DOORDUMP idx=%d pad=%d keyflags=0x%x rooms:%s", idx, o->pad, d->keyflags, buf);
+			}
+			o = (struct defaultobj *)((u32 *)o + setupGetCmdLength((u32 *)o));
+			idx++;
+		}
+		sysLogPrintf(0, "DOORDUMP done");
+		exit(0);
+	}
+#endif
 }

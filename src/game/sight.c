@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "constants.h"
 #include "game/chraction.h"
+#include "game/rando.h"
 #include "game/bondgun.h"
 #include "game/game_0b0fd0.h"
 #include "game/game_0b2150.h"
@@ -432,9 +433,16 @@ Gfx *sightDrawTargetBox(Gfx *gdl, struct trackedprop *trackedprop, s32 textid, s
 		time = TICKS(512);
 	}
 
+#ifndef PLATFORM_N64
+	// mirror mode: the box goes around the mirrored target
+	boxleft = sightCalculateBoxBound((s32)randoMirrorX(trackedprop->x2) / g_ScaleX, viewleft, time, TICKS(80));
+	boxtop = sightCalculateBoxBound(trackedprop->y1, viewtop, time, TICKS(80));
+	boxright = sightCalculateBoxBound((s32)randoMirrorX(trackedprop->x1) / g_ScaleX, viewright, time, TICKS(80));
+#else
 	boxleft = sightCalculateBoxBound(trackedprop->x1 / g_ScaleX, viewleft, time, TICKS(80));
 	boxtop = sightCalculateBoxBound(trackedprop->y1, viewtop, time, TICKS(80));
 	boxright = sightCalculateBoxBound(trackedprop->x2 / g_ScaleX, viewright, time, TICKS(80));
+#endif
 	boxbottom = sightCalculateBoxBound(trackedprop->y2, viewbottom, time, TICKS(80));
 
 	if (trackedprop->prop) {
@@ -1613,7 +1621,7 @@ Gfx *sightDraw(Gfx *gdl, bool sighton, s32 sight)
 	// to integer), which leads to some awkward behavior, such as the crosshair
 	// taking a long time to return to the center of the screen when coming from
 	// an up and/or left direction.
-	const f32 crossx = roundf(g_Vars.currentplayer->crosspos[0]);
+	const f32 crossx = roundf(randoMirrorX(g_Vars.currentplayer->crosspos[0]));   /* mirror mode: on what the shot hits */
 	const f32 crossy = roundf(g_Vars.currentplayer->crosspos[1]);
 #else
 	const f32 crossx = g_Vars.currentplayer->crosspos[0];

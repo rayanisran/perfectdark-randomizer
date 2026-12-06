@@ -1033,6 +1033,24 @@ static void gfx_sp_pop_matrix(uint32_t count) {
     }
 }
 
+/* Randomizer mirror mode (G_MIRROR_EXT, emitted by src/game/rando.c
+ * randoMirrorBegin/End): while on, everything drawn is flipped left-right
+ * about the viewport centre: vertices in clip space (with the culling winding
+ * reversed), 2D rectangles and scissors in screen space. The game itself never
+ * knows. Same as the GoldenEye randomizer's. */
+static bool s_mirror_x = false;
+static int32_t s_mirror_cx4 = 320 * 2;   /* viewport centre x, in quarter pixels */
+static uint32_t s_scissor_raw[5];        /* the last scissor as the game set it */
+static bool s_scissor_raw_set = false;
+
+static void gfx_mirror_rect(int32_t *ulx, int32_t *lrx) {
+    if (s_mirror_x) {
+        const int32_t u = *ulx;
+        *ulx = 2 * s_mirror_cx4 - *lrx;
+        *lrx = 2 * s_mirror_cx4 - u;
+    }
+}
+
 static float gfx_adjust_x_for_aspect_ratio(float x, float w = 1.f) {
     if (fbActive) {
         return x;
@@ -1064,6 +1082,9 @@ static void gfx_sp_vertex(size_t n_vertices, size_t dest_index, const Vtx* verti
         float z = v->v[0] * rsp.MP_matrix[0][2] + v->v[1] * rsp.MP_matrix[1][2] + v->v[2] * rsp.MP_matrix[2][2] + rsp.MP_matrix[3][2];
         float w = v->v[0] * rsp.MP_matrix[0][3] + v->v[1] * rsp.MP_matrix[1][3] + v->v[2] * rsp.MP_matrix[2][3] + rsp.MP_matrix[3][3];
 
+        if (s_mirror_x) {
+            x = -x;
+        }
         x = gfx_adjust_x_for_aspect_ratio(x, w);
 
         short U = v->s * rsp.texture_scaling_factor.s >> 16;
@@ -1236,6 +1257,10 @@ static void gfx_sp_tri1(uint8_t vtx1_idx, uint8_t vtx2_idx, uint8_t vtx3_idx, bo
             // If one vertex lies behind the eye, negating cross will give the correct result.
             // If all vertices lie behind the eye, the triangle will be rejected anyway.
             cross = -cross;
+        }
+
+        if (s_mirror_x) {
+            cross = -cross;   // mirroring reverses every triangle's winding
         }
 
         // If inverted culling is requested, negate the cross
@@ -1699,6 +1724,8 @@ static void gfx_calc_and_set_viewport(const Vp_t* viewport) {
     float x = (viewport->vtrans[0] / 4.0f) - width / 2.0f;
     float y = ((viewport->vtrans[1] / 4.0f) + height / 2.0f);
 
+    s_mirror_cx4 = (int32_t)lroundf((x + width / 2.0f) * 4.0f);
+
     rdp.viewport.x = x;
     rdp.viewport.y = y;
     rdp.viewport.width = width;
@@ -1761,6 +1788,14 @@ static void gfx_sp_texture(uint16_t sc, uint16_t tc, uint8_t level, uint8_t tile
 }
 
 static void gfx_dp_set_scissor(uint32_t mode, uint32_t ulx, uint32_t uly, uint32_t lrx, uint32_t lry) {
+    s_scissor_raw[0] = mode; s_scissor_raw[1] = ulx; s_scissor_raw[2] = uly;
+    s_scissor_raw[3] = lrx; s_scissor_raw[4] = lry;
+    s_scissor_raw_set = true;
+    if (s_mirror_x) {   /* the game's room and prop scissors are for the unflipped view */
+        const int32_t mu = 2 * s_mirror_cx4 - (int32_t)lrx, ml = 2 * s_mirror_cx4 - (int32_t)ulx;
+        ulx = mu < 0 ? 0u : (uint32_t)mu;
+        lrx = ml < 0 ? 0u : (uint32_t)ml;
+    }
     float x = ulx / 4.0f;
     float y = lry / 4.0f;
     float width = (lrx - ulx) / 4.0f;
@@ -2082,6 +2117,7 @@ static void gfx_draw_rectangle(int32_t ulx, int32_t uly, int32_t lrx, int32_t lr
 
 static void gfx_dp_texture_rectangle(int32_t ulx, int32_t uly, int32_t lrx, int32_t lry, uint8_t tile, int16_t uls,
                                      int16_t ult, int16_t dsdx, int16_t dtdy, bool flip) {
+    gfx_mirror_rect(&ulx, &lrx);
     uint64_t saved_combine_mode = rdp.combine_mode;
     if ((rdp.other_mode_h & (3U << G_MDSFT_CYCLETYPE)) == G_CYC_COPY) {
         // Per RDP Command Summary Set Tile's shift s and this dsdx should be set to 4 texels
@@ -2190,6 +2226,7 @@ static void gfx_dp_image_rectangle(int32_t tile, int32_t w, int32_t h,
 }
 
 static void gfx_dp_fill_rectangle(int32_t ulx, int32_t uly, int32_t lrx, int32_t lry) {
+    gfx_mirror_rect(&ulx, &lrx);
     if (rdp.color_image_address == rdp.z_buf_address) {
         // Don't clear Z buffer here since we already did it with glClear
         return;
@@ -2332,6 +2369,13 @@ static void gfx_run_dl(Gfx* cmd) {
                 break;
             case G_EXTRAGEOMETRYMODE_EXT:
                 gfx_sp_extra_geometry_mode(~C0(0, 24), cmd->words.w1);
+                break;
+            case G_MIRROR_EXT: /* w1 = 1 mirrors left-right about the viewport centre, 0 stops */
+                s_mirror_x = (cmd->words.w1 & 1) != 0;
+                if (s_scissor_raw_set) {   /* the current scissor changes side with it */
+                    gfx_dp_set_scissor(s_scissor_raw[0], s_scissor_raw[1], s_scissor_raw[2],
+                                       s_scissor_raw[3], s_scissor_raw[4]);
+                }
                 break;
             case (uint8_t)G_TRI1:
                 gfx_sp_tri1(C1(16, 8) / 10, C1(8, 8) / 10, C1(0, 8) / 10, false);
@@ -2661,6 +2705,7 @@ extern "C" void gfx_start_frame(void) {
 uint32_t num_dls = 0;
 
 extern "C" void gfx_run(Gfx* commands) {
+    s_mirror_x = false;   /* never carried across frames */
     ++num_dls;
     gfx_sp_reset();
 

@@ -4,6 +4,7 @@
 #include "game/bondmove.h"
 #include "game/cheats.h"
 #include "game/inv.h"
+#include "game/rando.h"
 #include "game/playerreset.h"
 #include "game/chr.h"
 #include "game/body.h"
@@ -180,7 +181,7 @@ void playerReset(void)
 				cmd = (struct cmd32 *)((uintptr_t)cmd + 8);
 				break;
 			case INTROCMD_WEAPON:
-				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti) {
+				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti && !randoSkipIntroLoadout()) {
 					modelmgrLoadProjectileModeldefs(cmd->param1);
 
 					if (cmd->param2 >= 0) {
@@ -207,7 +208,7 @@ void playerReset(void)
 				cmd = (struct cmd32 *)((uintptr_t)cmd + 16);
 				break;
 			case INTROCMD_AMMO:
-				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti) {
+				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti && !randoSkipIntroLoadout()) {
 					bgunSetAmmoQuantity(cmd->param1, cmd->param2);
 				}
 				cmd = (struct cmd32 *)((uintptr_t)cmd + 16);
@@ -250,6 +251,7 @@ void playerReset(void)
 	}
 
 	invGiveSingleWeapon(WEAPON_UNARMED);
+	randoGiveLoadout();
 
 	if (cheatIsActive(CHEAT_TRENTSMAGNUM)) {
 		invGiveSingleWeapon(WEAPON_DY357LX);

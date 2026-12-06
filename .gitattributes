@@ -1,0 +1,4 @@
+
+# randomizer: same bytes on Windows and Linux
+randomizer/** text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,12596 @@
+{
+ "ame": {
+  "pads": [
+   {
+    "pad": 10,
+    "room": 3,
+    "locks": []
+   },
+   {
+    "pad": 18,
+    "room": 2,
+    "locks": []
+   },
+   {
+    "pad": 33,
+    "room": 62,
+    "locks": [
+     128
+    ]
+   },
+   {
+    "pad": 30,
+    "room": 68,
+    "locks": []
+   },
+   {
+    "pad": 52,
+    "room": 89,
+    "locks": []
+   },
+   {
+    "pad": 53,
+    "room": 85,
+    "locks": []
+   },
+   {
+    "pad": 131,
+    "room": 141,
+    "locks": []
+   },
+   {
+    "pad": 523,
+    "room": 23,
+    "locks": []
+   },
+   {
+    "pad": 87,
+    "room": 102,
+    "locks": []
+   },
+   {
+    "pad": 134,
+    "room": 135,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 521,
+    "room": 23,
+    "locks": []
+   },
+   {
+    "pad": 99,
+    "room": 120,
+    "locks": []
+   },
+   {
+    "pad": 133,
+    "room": 139,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 127,
+    "room": 143,
+    "locks": []
+   },
+   {
+    "pad": 98,
+    "room": 126,
+    "locks": []
+   },
+   {
+    "pad": 121,
+    "room": 153,
+    "locks": []
+   },
+   {
+    "pad": 122,
+    "room": 155,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 537,
+    "room": 43,
+    "locks": []
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 6,
+    "idx": 273,
+    "body": 110,
+    "room": 2,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 275,
+    "body": 110,
+    "room": 57,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 277,
+    "body": 110,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 279,
+    "body": 110,
+    "room": 80,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 281,
+    "body": 110,
+    "room": 103,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 283,
+    "body": 110,
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 285,
+    "body": 110,
+    "room": 113,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 0,
+    "idx": 287,
+    "body": 110,
+    "room": 147,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 289,
+    "body": 110,
+    "room": 157,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 291,
+    "body": 110,
+    "room": 145,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 1,
+    "idx": 293,
+    "body": 94,
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 295,
+    "body": 94,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 14,
+    "idx": 297,
+    "body": 94,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 18,
+    "idx": 299,
+    "body": 94,
+    "room": 50,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 15,
+    "idx": 301,
+    "body": 94,
+    "room": 45,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 19,
+    "idx": 307,
+    "body": 94,
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 311,
+    "body": 94,
+    "room": 41,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 313,
+    "body": 94,
+    "room": 52,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 21,
+    "idx": 315,
+    "body": 94,
+    "room": 53,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 22,
+    "idx": 317,
+    "body": 94,
+    "room": 51,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 24,
+    "idx": 321,
+    "body": 110,
+    "room": 109,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 323,
+    "body": 110,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 26,
+    "idx": 325,
+    "body": 110,
+    "room": 113,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 28,
+    "idx": 329,
+    "body": 110,
+    "room": 122,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 331,
+    "body": 110,
+    "room": 120,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 333,
+    "body": 110,
+    "room": 140,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 335,
+    "body": 110,
+    "room": 141,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 32,
+    "idx": 337,
+    "body": 110,
+    "room": 144,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 33,
+    "idx": 339,
+    "body": 94,
+    "room": 153,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "ear": {
+  "pads": [
+   {
+    "pad": 21,
+    "room": 7,
+    "locks": []
+   },
+   {
+    "pad": 26,
+    "room": 4,
+    "locks": []
+   },
+   {
+    "pad": 36,
+    "room": 15,
+    "locks": []
+   },
+   {
+    "pad": 72,
+    "room": 16,
+    "locks": []
+   },
+   {
+    "pad": 55,
+    "room": 39,
+    "locks": [
+     4
+    ]
+   },
+   {
+    "pad": 93,
+    "room": 26,
+    "locks": []
+   },
+   {
+    "pad": 126,
+    "room": 53,
+    "locks": []
+   },
+   {
+    "pad": 184,
+    "room": 50,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 123,
+    "room": 53,
+    "locks": []
+   },
+   {
+    "pad": 177,
+    "room": 50,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 145,
+    "room": 63,
+    "locks": []
+   },
+   {
+    "pad": 148,
+    "room": 63,
+    "locks": []
+   },
+   {
+    "pad": 142,
+    "room": 63,
+    "locks": []
+   },
+   {
+    "pad": 160,
+    "room": 67,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 161,
+    "room": 67,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 157,
+    "room": 67,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 130,
+    "room": 58,
+    "locks": []
+   },
+   {
+    "pad": 171,
+    "room": 69,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 174,
+    "room": 69,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 211,
+    "room": 80,
+    "locks": []
+   },
+   {
+    "pad": 251,
+    "room": 106,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 267,
+    "room": 103,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 262,
+    "room": 96,
+    "locks": [
+     2
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 47,
+    "idx": 184,
+    "body": 111,
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 48,
+    "idx": 186,
+    "body": 111,
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 50,
+    "idx": 190,
+    "body": 111,
+    "room": 29,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 51,
+    "idx": 192,
+    "body": 111,
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 0,
+    "idx": 194,
+    "body": 111,
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 60,
+    "idx": 200,
+    "body": 111,
+    "room": 7,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 202,
+    "body": 111,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 204,
+    "body": 111,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 206,
+    "body": 111,
+    "room": 16,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 208,
+    "body": 111,
+    "room": 16,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 210,
+    "body": 111,
+    "room": 41,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 11,
+    "idx": 212,
+    "body": 111,
+    "room": 40,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 12,
+    "idx": 214,
+    "body": 111,
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 216,
+    "body": 111,
+    "room": 64,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 14,
+    "idx": 218,
+    "body": 111,
+    "room": 44,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 15,
+    "idx": 220,
+    "body": 111,
+    "room": 51,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 16,
+    "idx": 222,
+    "body": 111,
+    "room": 51,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 17,
+    "idx": 224,
+    "body": 111,
+    "room": 61,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 18,
+    "idx": 226,
+    "body": 111,
+    "room": 61,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 19,
+    "idx": 228,
+    "body": 111,
+    "room": 64,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 230,
+    "body": 111,
+    "room": 64,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 21,
+    "idx": 232,
+    "body": 111,
+    "room": 72,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 22,
+    "idx": 234,
+    "body": 111,
+    "room": 72,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 23,
+    "idx": 236,
+    "body": 111,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 24,
+    "idx": 238,
+    "body": 111,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 240,
+    "body": 111,
+    "room": 78,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 26,
+    "idx": 242,
+    "body": 111,
+    "room": 80,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 27,
+    "idx": 244,
+    "body": 111,
+    "room": 80,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 28,
+    "idx": 246,
+    "body": 111,
+    "room": 83,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 248,
+    "body": 111,
+    "room": 83,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 250,
+    "body": 111,
+    "room": 105,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 252,
+    "body": 111,
+    "room": 105,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 254,
+    "body": 111,
+    "room": 106,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 34,
+    "idx": 258,
+    "body": 94,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 35,
+    "idx": 260,
+    "body": 94,
+    "room": 92,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 36,
+    "idx": 262,
+    "body": 94,
+    "room": 92,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 59,
+    "idx": 264,
+    "body": 111,
+    "room": 55,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 41,
+    "idx": 268,
+    "body": 111,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 42,
+    "idx": 270,
+    "body": 111,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 43,
+    "idx": 272,
+    "body": 111,
+    "room": 50,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 44,
+    "idx": 274,
+    "body": 111,
+    "room": 49,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 276,
+    "body": 111,
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 46,
+    "idx": 278,
+    "body": 111,
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   }
+  ]
+ },
+ "ark": {
+  "pads": [
+   {
+    "pad": 471,
+    "room": 22,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 469,
+    "room": 22,
+    "locks": []
+   },
+   {
+    "pad": 509,
+    "room": 23,
+    "locks": []
+   },
+   {
+    "pad": 514,
+    "room": 23,
+    "locks": []
+   },
+   {
+    "pad": 120,
+    "room": 135,
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "pad": 117,
+    "room": 141,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 119,
+    "room": 139,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 83,
+    "room": 113,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 74,
+    "room": 102,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 113,
+    "room": 143,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 85,
+    "room": 120,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 87,
+    "room": 122,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 84,
+    "room": 126,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 107,
+    "room": 153,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 108,
+    "room": 155,
+    "locks": [
+     2,
+     4
+    ]
+   },
+   {
+    "pad": 26,
+    "room": 68,
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "pad": 29,
+    "room": 62,
+    "locks": [
+     128,
+     2,
+     "script"
+    ]
+   },
+   {
+    "pad": 14,
+    "room": 2,
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "pad": 6,
+    "room": 3,
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "pad": 9,
+    "room": 2,
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "pad": 2,
+    "room": 2,
+    "locks": [
+     2,
+     "script"
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 1,
+    "idx": 265,
+    "body": 94,
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 267,
+    "body": 94,
+    "room": 44,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 269,
+    "body": 94,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 271,
+    "body": 94,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 273,
+    "body": 94,
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 277,
+    "body": 94,
+    "room": 22,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 279,
+    "body": 94,
+    "room": 22,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 281,
+    "body": 94,
+    "room": 31,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 283,
+    "body": 94,
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 285,
+    "body": 94,
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 287,
+    "body": 94,
+    "room": 157,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 12,
+    "idx": 289,
+    "body": 94,
+    "room": 124,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 13,
+    "idx": 291,
+    "body": 94,
+    "room": 124,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 310,
+    "body": 104,
+    "room": 51,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 312,
+    "body": 104,
+    "room": 51,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 22,
+    "idx": 314,
+    "body": 104,
+    "room": 146,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 23,
+    "idx": 316,
+    "body": 104,
+    "room": 145,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 24,
+    "idx": 318,
+    "body": 104,
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 25,
+    "idx": 320,
+    "body": 104,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 26,
+    "idx": 322,
+    "body": 104,
+    "room": 106,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 27,
+    "idx": 324,
+    "body": 104,
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 34,
+    "idx": 326,
+    "body": 94,
+    "room": 148,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   }
+  ]
+ },
+ "eld": {
+  "pads": [
+   {
+    "pad": 194,
+    "room": 40,
+    "locks": []
+   },
+   {
+    "pad": 161,
+    "room": 76,
+    "locks": []
+   },
+   {
+    "pad": 164,
+    "room": 83,
+    "locks": []
+   },
+   {
+    "pad": 0,
+    "room": 1,
+    "locks": []
+   },
+   {
+    "pad": 15,
+    "room": 7,
+    "locks": []
+   },
+   {
+    "pad": 30,
+    "room": 10,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 81,
+    "room": 102,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 83,
+    "room": 34,
+    "locks": []
+   },
+   {
+    "pad": 93,
+    "room": 114,
+    "locks": []
+   },
+   {
+    "pad": 225,
+    "room": 149,
+    "locks": [
+     2,
+     64,
+     "script"
+    ]
+   }
+  ],
+  "inside": [
+   {
+    "idx": 459,
+    "model": "a51_crate2",
+    "room": 56,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 460,
+    "model": "a51_crate2",
+    "room": 56,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 462,
+    "model": "a51_crate2",
+    "room": 49,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 463,
+    "model": "a51_crate2",
+    "room": 49,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 464,
+    "model": "a51_crate2",
+    "room": 49,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 466,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 467,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 469,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 470,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 472,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 473,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 475,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 477,
+    "model": "a51_crate2",
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 478,
+    "model": "a51_crate2",
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 480,
+    "model": "a51_crate2",
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 482,
+    "model": "a51_crate2",
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 484,
+    "model": "a51_crate2",
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 485,
+    "model": "a51_crate2",
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 597,
+    "model": "a51_crate2",
+    "room": 76,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 2,
+    "idx": 31,
+    "body": 140,
+    "room": 86,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 2,
+    "idx": 52,
+    "body": 140,
+    "room": 86,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 78,
+    "idx": 64,
+    "body": 110,
+    "room": 76,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 79,
+    "idx": 66,
+    "body": 110,
+    "room": 76,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 68,
+    "body": 110,
+    "room": 53,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 70,
+    "body": 110,
+    "room": 49,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 72,
+    "body": 110,
+    "room": 97,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 11,
+    "idx": 74,
+    "body": 110,
+    "room": 47,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 76,
+    "body": 110,
+    "room": 46,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 78,
+    "body": 110,
+    "room": 42,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 35,
+    "idx": 80,
+    "body": 110,
+    "room": 5,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 36,
+    "idx": 82,
+    "body": 110,
+    "room": 5,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 84,
+    "body": 110,
+    "room": 1,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 38,
+    "idx": 86,
+    "body": 110,
+    "room": 1,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 39,
+    "idx": 88,
+    "body": 110,
+    "room": 9,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 40,
+    "idx": 90,
+    "body": 110,
+    "room": 9,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 41,
+    "idx": 92,
+    "body": 110,
+    "room": 10,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 42,
+    "idx": 94,
+    "body": 110,
+    "room": 10,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 43,
+    "idx": 96,
+    "body": 110,
+    "room": 17,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 44,
+    "idx": 98,
+    "body": 110,
+    "room": 17,
+    "diffs": [
+     "agent"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 100,
+    "body": 110,
+    "room": 21,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 46,
+    "idx": 102,
+    "body": 110,
+    "room": 22,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 47,
+    "idx": 104,
+    "body": 110,
+    "room": 32,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 49,
+    "idx": 108,
+    "body": 110,
+    "room": 28,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 50,
+    "idx": 110,
+    "body": 110,
+    "room": 28,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 51,
+    "idx": 112,
+    "body": 110,
+    "room": 71,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 52,
+    "idx": 114,
+    "body": 110,
+    "room": 71,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 53,
+    "idx": 116,
+    "body": 110,
+    "room": 34,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 54,
+    "idx": 118,
+    "body": 110,
+    "room": 37,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 55,
+    "idx": 122,
+    "body": 110,
+    "room": 38,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 56,
+    "idx": 124,
+    "body": 110,
+    "room": 38,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 57,
+    "idx": 126,
+    "body": 110,
+    "room": 39,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 58,
+    "idx": 128,
+    "body": 110,
+    "room": 129,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 59,
+    "idx": 130,
+    "body": 110,
+    "room": 129,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 60,
+    "idx": 132,
+    "body": 110,
+    "room": 129,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 62,
+    "idx": 134,
+    "body": 110,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 63,
+    "idx": 136,
+    "body": 110,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 64,
+    "idx": 138,
+    "body": 110,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 67,
+    "idx": 144,
+    "body": 94,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 68,
+    "idx": 146,
+    "body": 94,
+    "room": 148,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     64,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 69,
+    "idx": 148,
+    "body": 94,
+    "room": 148,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     64,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 70,
+    "idx": 150,
+    "body": 94,
+    "room": 142,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 71,
+    "idx": 152,
+    "body": 94,
+    "room": 142,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 72,
+    "idx": 154,
+    "body": 94,
+    "room": 140,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 73,
+    "idx": 156,
+    "body": 94,
+    "room": 140,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 74,
+    "idx": 158,
+    "body": 94,
+    "room": 137,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 75,
+    "idx": 160,
+    "body": 94,
+    "room": 137,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 82,
+    "idx": 163,
+    "body": 111,
+    "room": 10,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 83,
+    "idx": 165,
+    "body": 111,
+    "room": 10,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 84,
+    "idx": 167,
+    "body": 111,
+    "room": 1,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 76,
+    "idx": 169,
+    "body": 110,
+    "room": 91,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 77,
+    "idx": 171,
+    "body": 110,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "pete": {
+  "pads": [
+   {
+    "pad": 97,
+    "room": 100,
+    "locks": []
+   },
+   {
+    "pad": 55,
+    "room": 74,
+    "locks": []
+   },
+   {
+    "pad": 103,
+    "room": 55,
+    "locks": []
+   },
+   {
+    "pad": 91,
+    "room": 57,
+    "locks": []
+   },
+   {
+    "pad": 64,
+    "room": 75,
+    "locks": []
+   },
+   {
+    "pad": 17,
+    "room": 78,
+    "locks": []
+   },
+   {
+    "pad": 20,
+    "room": 78,
+    "locks": []
+   },
+   {
+    "pad": 2,
+    "room": 8,
+    "locks": []
+   },
+   {
+    "pad": 6,
+    "room": 29,
+    "locks": []
+   },
+   {
+    "pad": 9,
+    "room": 33,
+    "locks": []
+   },
+   {
+    "pad": 70,
+    "room": 33,
+    "locks": []
+   },
+   {
+    "pad": 72,
+    "room": 96,
+    "locks": []
+   },
+   {
+    "pad": 78,
+    "room": 91,
+    "locks": []
+   },
+   {
+    "pad": 38,
+    "room": 24,
+    "locks": [
+     4
+    ]
+   },
+   {
+    "pad": 8,
+    "room": 21,
+    "locks": []
+   },
+   {
+    "pad": 89,
+    "room": 58,
+    "locks": [
+     128
+    ]
+   },
+   {
+    "pad": 27,
+    "room": 49,
+    "locks": []
+   },
+   {
+    "pad": 129,
+    "room": 7,
+    "locks": []
+   }
+  ],
+  "inside": [
+   {
+    "idx": 159,
+    "model": "barrel",
+    "room": 103,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 160,
+    "model": "barrel",
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 161,
+    "model": "barrel",
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 162,
+    "model": "barrel",
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 163,
+    "model": "barrel",
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 164,
+    "model": "barrel",
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 165,
+    "model": "barrel",
+    "room": 55,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 169,
+    "model": "barrel",
+    "room": 63,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 170,
+    "model": "barrel",
+    "room": 63,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 0,
+    "idx": 30,
+    "body": 127,
+    "room": 100,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 1,
+    "idx": 33,
+    "body": 127,
+    "room": 74,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 36,
+    "body": 127,
+    "room": 74,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 38,
+    "body": 127,
+    "room": 78,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 40,
+    "body": 127,
+    "room": 37,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 42,
+    "body": 127,
+    "room": 37,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 45,
+    "body": 127,
+    "room": 57,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 47,
+    "body": 127,
+    "room": 58,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 7,
+    "idx": 49,
+    "body": 127,
+    "room": 58,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 11,
+    "idx": 51,
+    "body": 127,
+    "room": 58,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 13,
+    "idx": 61,
+    "body": 127,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 14,
+    "idx": 63,
+    "body": 127,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 15,
+    "idx": 65,
+    "body": 127,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 16,
+    "idx": 67,
+    "body": 127,
+    "room": 92,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 17,
+    "idx": 70,
+    "body": 127,
+    "room": 37,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 18,
+    "idx": 72,
+    "body": 127,
+    "room": 38,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 19,
+    "idx": 76,
+    "body": 127,
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 78,
+    "body": 127,
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 21,
+    "idx": 80,
+    "body": 127,
+    "room": 14,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 22,
+    "idx": 82,
+    "body": 127,
+    "room": 4,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "depo": {
+  "pads": [
+   {
+    "pad": 22,
+    "room": 28,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 31,
+    "room": 55,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 52,
+    "room": 50,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 50,
+    "room": 37,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 80,
+    "room": 83,
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "pad": 81,
+    "room": 81,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 82,
+    "room": 81,
+    "locks": [
+     4,
+     "script"
+    ]
+   },
+   {
+    "pad": 88,
+    "room": 90,
+    "locks": [
+     128,
+     "script"
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 0,
+    "idx": 32,
+    "body": 129,
+    "room": 21,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 1,
+    "idx": 36,
+    "body": 129,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 43,
+    "body": 129,
+    "room": 7,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 45,
+    "body": 129,
+    "room": 8,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 47,
+    "body": 129,
+    "room": 5,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 49,
+    "body": 129,
+    "room": 10,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 91,
+    "body": 127,
+    "room": 18,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "lue": {
+  "pads": [
+   {
+    "pad": 43,
+    "room": 7,
+    "locks": []
+   },
+   {
+    "pad": 71,
+    "room": 6,
+    "locks": []
+   },
+   {
+    "pad": 542,
+    "room": 9,
+    "locks": []
+   },
+   {
+    "pad": 485,
+    "room": 69,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 486,
+    "room": 68,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 546,
+    "room": 9,
+    "locks": []
+   },
+   {
+    "pad": 139,
+    "room": 19,
+    "locks": []
+   },
+   {
+    "pad": 136,
+    "room": 19,
+    "locks": []
+   },
+   {
+    "pad": 424,
+    "room": 114,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 425,
+    "room": 101,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 402,
+    "room": 113,
+    "locks": [
+     2,
+     8
+    ]
+   },
+   {
+    "pad": 436,
+    "room": 66,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 205,
+    "room": 90,
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "pad": 265,
+    "room": 199,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 531,
+    "room": 196,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 283,
+    "room": 136,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 263,
+    "room": 197,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 1185,
+    "room": 198,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 323,
+    "room": 222,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 303,
+    "room": 152,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 367,
+    "room": 235,
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "pad": 369,
+    "room": 236,
+    "locks": [
+     16,
+     2
+    ]
+   }
+  ],
+  "inside": [
+   {
+    "idx": 252,
+    "model": "barrel",
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "idx": 253,
+    "model": "barrel",
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "idx": 254,
+    "model": "barrel",
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "idx": 255,
+    "model": "barrel",
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "idx": 256,
+    "model": "barrel",
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "idx": 257,
+    "model": "barrel",
+    "room": 33,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 0,
+    "idx": 60,
+    "body": 116,
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 1,
+    "idx": 63,
+    "body": 116,
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 65,
+    "body": 116,
+    "room": 25,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 68,
+    "body": 116,
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 72,
+    "body": 116,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 74,
+    "body": 116,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 76,
+    "body": 116,
+    "room": 2,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 79,
+    "body": 116,
+    "room": 2,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 82,
+    "body": 116,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 84,
+    "body": 116,
+    "room": 21,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 86,
+    "body": 116,
+    "room": 21,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 14,
+    "idx": 88,
+    "body": 116,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 15,
+    "idx": 90,
+    "body": 116,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 16,
+    "idx": 92,
+    "body": 116,
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 17,
+    "idx": 94,
+    "body": 116,
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 18,
+    "idx": 96,
+    "body": 117,
+    "room": 34,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 98,
+    "body": 117,
+    "room": 34,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 20,
+    "idx": 104,
+    "body": 117,
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 21,
+    "idx": 106,
+    "body": 117,
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 22,
+    "idx": 108,
+    "body": 117,
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 23,
+    "idx": 110,
+    "body": 117,
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 24,
+    "idx": 112,
+    "body": 117,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 25,
+    "idx": 114,
+    "body": 117,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 26,
+    "idx": 116,
+    "body": 117,
+    "room": 72,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 28,
+    "idx": 118,
+    "body": 117,
+    "room": 77,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 29,
+    "idx": 120,
+    "body": 117,
+    "room": 78,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 30,
+    "idx": 122,
+    "body": 117,
+    "room": 74,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 124,
+    "body": 116,
+    "room": 5,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 34,
+    "idx": 126,
+    "body": 116,
+    "room": 5,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 32,
+    "idx": 128,
+    "body": 116,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 33,
+    "idx": 130,
+    "body": 116,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 35,
+    "idx": 132,
+    "body": 117,
+    "room": 72,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 36,
+    "idx": 134,
+    "body": 117,
+    "room": 72,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 136,
+    "body": 117,
+    "room": 77,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 49,
+    "idx": 138,
+    "body": 117,
+    "room": 100,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     8
+    ]
+   },
+   {
+    "chrnum": 50,
+    "idx": 140,
+    "body": 116,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 51,
+    "idx": 142,
+    "body": 117,
+    "room": 107,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2,
+     8
+    ]
+   },
+   {
+    "chrnum": 42,
+    "idx": 145,
+    "body": 113,
+    "room": 229,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "chrnum": 43,
+    "idx": 147,
+    "body": 113,
+    "room": 230,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     16,
+     2
+    ]
+   },
+   {
+    "chrnum": 53,
+    "idx": 154,
+    "body": 88,
+    "room": 37,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   }
+  ]
+ },
+ "lip": {
+  "pads": [
+   {
+    "pad": 424,
+    "room": 114,
+    "locks": []
+   },
+   {
+    "pad": 402,
+    "room": 113,
+    "locks": []
+   },
+   {
+    "pad": 425,
+    "room": 101,
+    "locks": []
+   },
+   {
+    "pad": 485,
+    "room": 69,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 486,
+    "room": 68,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 542,
+    "room": 9,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 43,
+    "room": 7,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 546,
+    "room": 9,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 71,
+    "room": 6,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 443,
+    "room": 248,
+    "locks": []
+   },
+   {
+    "pad": 436,
+    "room": 66,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 139,
+    "room": 19,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 136,
+    "room": 19,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 205,
+    "room": 90,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 263,
+    "room": 197,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 1185,
+    "room": 198,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 265,
+    "room": 199,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 531,
+    "room": 196,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 283,
+    "room": 136,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 323,
+    "room": 222,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 303,
+    "room": 152,
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "pad": 367,
+    "room": 235,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 369,
+    "room": 236,
+    "locks": [
+     "script"
+    ]
+   }
+  ],
+  "inside": [
+   {
+    "idx": 295,
+    "model": "lab_container",
+    "room": 104,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 455,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 456,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 461,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 462,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 463,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 464,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 467,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 468,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 469,
+    "model": "a51wastebin",
+    "room": 198,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 470,
+    "model": "a51wastebin",
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 471,
+    "model": "a51wastebin",
+    "room": 196,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 481,
+    "model": "a51_crate3",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 482,
+    "model": "a51_crate1",
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 483,
+    "model": "barrel",
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 484,
+    "model": "barrel",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 485,
+    "model": "barrel",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 486,
+    "model": "barrel",
+    "room": 209,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 487,
+    "model": "barrel",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 488,
+    "model": "barrel",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 489,
+    "model": "barrel",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 490,
+    "model": "barrel",
+    "room": 204,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 1,
+    "idx": 29,
+    "body": 117,
+    "room": 107,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 31,
+    "body": 117,
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 33,
+    "body": 117,
+    "room": 113,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 35,
+    "body": 117,
+    "room": 117,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 39,
+    "body": 117,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 41,
+    "body": 117,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 43,
+    "body": 117,
+    "room": 95,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 45,
+    "body": 117,
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 47,
+    "body": 117,
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 49,
+    "body": 117,
+    "room": 247,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 51,
+    "body": 117,
+    "room": 246,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 53,
+    "body": 117,
+    "room": 248,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 14,
+    "idx": 55,
+    "body": 117,
+    "room": 246,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 15,
+    "idx": 57,
+    "body": 88,
+    "room": 242,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 16,
+    "idx": 59,
+    "body": 88,
+    "room": 242,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 17,
+    "idx": 61,
+    "body": 88,
+    "room": 195,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 39,
+    "idx": 64,
+    "body": 88,
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 40,
+    "idx": 66,
+    "body": 88,
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 18,
+    "idx": 68,
+    "body": 88,
+    "room": 191,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 71,
+    "body": 88,
+    "room": 191,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 20,
+    "idx": 75,
+    "body": 88,
+    "room": 169,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 21,
+    "idx": 77,
+    "body": 88,
+    "room": 170,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 61,
+    "idx": 79,
+    "body": 95,
+    "room": 155,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 24,
+    "idx": 80,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 30,
+    "idx": 82,
+    "body": 88,
+    "room": 268,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 25,
+    "idx": 84,
+    "body": 113,
+    "room": 257,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 26,
+    "idx": 86,
+    "body": 88,
+    "room": 265,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 29,
+    "idx": 88,
+    "body": 113,
+    "room": 269,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 27,
+    "idx": 90,
+    "body": 88,
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 28,
+    "idx": 92,
+    "body": 88,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 57,
+    "idx": 96,
+    "body": 88,
+    "room": 131,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 51,
+    "idx": 98,
+    "body": 113,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 52,
+    "idx": 100,
+    "body": 113,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 106,
+    "body": 88,
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 46,
+    "idx": 108,
+    "body": 88,
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 118,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 120,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 33,
+    "idx": 122,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 34,
+    "idx": 124,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 130,
+    "body": 88,
+    "room": 147,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 38,
+    "idx": 132,
+    "body": 88,
+    "room": 154,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 68,
+    "idx": 141,
+    "body": 117,
+    "room": 100,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 71,
+    "idx": 143,
+    "body": 88,
+    "room": 142,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   }
+  ]
+ },
+ "tra": {
+  "pads": [
+   {
+    "pad": 303,
+    "room": 152,
+    "locks": []
+   },
+   {
+    "pad": 323,
+    "room": 222,
+    "locks": [
+     32
+    ]
+   },
+   {
+    "pad": 265,
+    "room": 199,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 531,
+    "room": 196,
+    "locks": []
+   },
+   {
+    "pad": 283,
+    "room": 136,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 319,
+    "room": 220,
+    "locks": [
+     32
+    ]
+   },
+   {
+    "pad": 263,
+    "room": 197,
+    "locks": []
+   },
+   {
+    "pad": 1185,
+    "room": 198,
+    "locks": []
+   },
+   {
+    "pad": 425,
+    "room": 101,
+    "locks": []
+   },
+   {
+    "pad": 205,
+    "room": 90,
+    "locks": []
+   },
+   {
+    "pad": 424,
+    "room": 114,
+    "locks": []
+   },
+   {
+    "pad": 485,
+    "room": 69,
+    "locks": [
+     16
+    ]
+   },
+   {
+    "pad": 486,
+    "room": 68,
+    "locks": [
+     16
+    ]
+   },
+   {
+    "pad": 402,
+    "room": 113,
+    "locks": []
+   },
+   {
+    "pad": 367,
+    "room": 235,
+    "locks": []
+   },
+   {
+    "pad": 369,
+    "room": 236,
+    "locks": []
+   },
+   {
+    "pad": 436,
+    "room": 66,
+    "locks": [
+     16
+    ]
+   },
+   {
+    "pad": 136,
+    "room": 19,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 542,
+    "room": 9,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 139,
+    "room": 19,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 43,
+    "room": 7,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 546,
+    "room": 9,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 71,
+    "room": 6,
+    "locks": [
+     64
+    ]
+   }
+  ],
+  "inside": [
+   {
+    "idx": 320,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 321,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 326,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 327,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 328,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 329,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 332,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 333,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 334,
+    "model": "a51wastebin",
+    "room": 198,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 335,
+    "model": "a51wastebin",
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "idx": 336,
+    "model": "a51wastebin",
+    "room": 196,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 346,
+    "model": "a51_crate3",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "idx": 354,
+    "model": "lab_container",
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "idx": 355,
+    "model": "lab_container",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "idx": 356,
+    "model": "lab_container",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "idx": 357,
+    "model": "lab_container",
+    "room": 209,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "idx": 358,
+    "model": "lab_container",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 359,
+    "model": "lab_container",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 360,
+    "model": "lab_container",
+    "room": 204,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 0,
+    "idx": 26,
+    "body": 88,
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 1,
+    "idx": 28,
+    "body": 88,
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 2,
+    "idx": 30,
+    "body": 88,
+    "room": 212,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 3,
+    "idx": 32,
+    "body": 88,
+    "room": 213,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 4,
+    "idx": 34,
+    "body": 88,
+    "room": 211,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 5,
+    "idx": 36,
+    "body": 88,
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 6,
+    "idx": 38,
+    "body": 88,
+    "room": 63,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 40,
+    "body": 88,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 42,
+    "body": 88,
+    "room": 59,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 16,
+    "idx": 58,
+    "body": 88,
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 17,
+    "idx": 60,
+    "body": 88,
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 18,
+    "idx": 62,
+    "body": 88,
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 64,
+    "body": 88,
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     32
+    ]
+   },
+   {
+    "chrnum": 20,
+    "idx": 66,
+    "body": 88,
+    "room": 231,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 21,
+    "idx": 68,
+    "body": 88,
+    "room": 236,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 23,
+    "idx": 75,
+    "body": 88,
+    "room": 142,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 24,
+    "idx": 77,
+    "body": 88,
+    "room": 242,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 79,
+    "body": 88,
+    "room": 195,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 26,
+    "idx": 81,
+    "body": 88,
+    "room": 165,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 27,
+    "idx": 83,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 28,
+    "idx": 85,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 87,
+    "body": 88,
+    "room": 47,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 89,
+    "body": 88,
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 31,
+    "idx": 91,
+    "body": 88,
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 93,
+    "body": 88,
+    "room": 38,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 95,
+    "body": 113,
+    "room": 258,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 38,
+    "idx": 97,
+    "body": 113,
+    "room": 264,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 40,
+    "idx": 101,
+    "body": 113,
+    "room": 253,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 41,
+    "idx": 103,
+    "body": 113,
+    "room": 266,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 42,
+    "idx": 105,
+    "body": 113,
+    "room": 266,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 43,
+    "idx": 107,
+    "body": 88,
+    "room": 154,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "cave": {
+  "pads": [
+   {
+    "pad": 20,
+    "room": 124,
+    "locks": []
+   },
+   {
+    "pad": 16,
+    "room": 125,
+    "locks": []
+   },
+   {
+    "pad": 33,
+    "room": 114,
+    "locks": []
+   },
+   {
+    "pad": 30,
+    "room": 135,
+    "locks": []
+   },
+   {
+    "pad": 29,
+    "room": 113,
+    "locks": []
+   },
+   {
+    "pad": 53,
+    "room": 55,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 74,
+    "room": 84,
+    "locks": [
+     128,
+     2
+    ]
+   },
+   {
+    "pad": 154,
+    "room": 24,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 135,
+    "room": 36,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 106,
+    "room": 105,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 107,
+    "room": 105,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 108,
+    "room": 103,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 109,
+    "room": 101,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 110,
+    "room": 99,
+    "locks": [
+     2
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 1,
+    "idx": 32,
+    "body": 130,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 56,
+    "idx": 34,
+    "body": 122,
+    "room": 136,
+    "diffs": [
+     "agent"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 35,
+    "body": 130,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 37,
+    "body": 130,
+    "room": 134,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 43,
+    "body": 130,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 6,
+    "idx": 45,
+    "body": 130,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 8,
+    "idx": 50,
+    "body": 130,
+    "room": 48,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 9,
+    "idx": 52,
+    "body": 130,
+    "room": 53,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 10,
+    "idx": 55,
+    "body": 130,
+    "room": 63,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 11,
+    "idx": 57,
+    "body": 130,
+    "room": 106,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 18,
+    "idx": 61,
+    "body": 124,
+    "room": 99,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 13,
+    "idx": 68,
+    "body": 130,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 14,
+    "idx": 70,
+    "body": 130,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 15,
+    "idx": 73,
+    "body": 130,
+    "room": 82,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 75,
+    "body": 96,
+    "room": 43,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 22,
+    "idx": 79,
+    "body": 96,
+    "room": 37,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 24,
+    "idx": 81,
+    "body": 96,
+    "room": 37,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 26,
+    "idx": 83,
+    "body": 96,
+    "room": 22,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 28,
+    "idx": 85,
+    "body": 96,
+    "room": 22,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 27,
+    "idx": 87,
+    "body": 96,
+    "room": 9,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 25,
+    "idx": 89,
+    "body": 96,
+    "room": 12,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 29,
+    "idx": 91,
+    "body": 96,
+    "room": 8,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 30,
+    "idx": 93,
+    "body": 96,
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 95,
+    "body": 96,
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 33,
+    "idx": 97,
+    "body": 96,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 34,
+    "idx": 99,
+    "body": 96,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 35,
+    "idx": 101,
+    "body": 96,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 36,
+    "idx": 103,
+    "body": 96,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 105,
+    "body": 96,
+    "room": 48,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 38,
+    "idx": 107,
+    "body": 96,
+    "room": 48,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 39,
+    "idx": 109,
+    "body": 96,
+    "room": 58,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 40,
+    "idx": 111,
+    "body": 96,
+    "room": 58,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 42,
+    "idx": 113,
+    "body": 96,
+    "room": 94,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 44,
+    "idx": 117,
+    "body": 96,
+    "room": 96,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 119,
+    "body": 96,
+    "room": 96,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 46,
+    "idx": 121,
+    "body": 96,
+    "room": 76,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 47,
+    "idx": 123,
+    "body": 96,
+    "room": 79,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 48,
+    "idx": 125,
+    "body": 96,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 49,
+    "idx": 127,
+    "body": 96,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 50,
+    "idx": 129,
+    "body": 96,
+    "room": 53,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 51,
+    "idx": 131,
+    "body": 96,
+    "room": 49,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 52,
+    "idx": 133,
+    "body": 96,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 53,
+    "idx": 135,
+    "body": 96,
+    "room": 82,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 54,
+    "idx": 137,
+    "body": 96,
+    "room": 82,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 66,
+    "idx": 144,
+    "body": 96,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 67,
+    "idx": 146,
+    "body": 96,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     2
+    ]
+   },
+   {
+    "chrnum": 73,
+    "idx": 150,
+    "body": 124,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 74,
+    "idx": 152,
+    "body": 124,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "rit": {
+  "pads": [
+   {
+    "pad": 124,
+    "room": 60,
+    "locks": []
+   },
+   {
+    "pad": 125,
+    "room": 60,
+    "locks": []
+   },
+   {
+    "pad": 117,
+    "room": 67,
+    "locks": []
+   },
+   {
+    "pad": 131,
+    "room": 50,
+    "locks": []
+   },
+   {
+    "pad": 99,
+    "room": 45,
+    "locks": []
+   },
+   {
+    "pad": 45,
+    "room": 41,
+    "locks": []
+   },
+   {
+    "pad": 47,
+    "room": 41,
+    "locks": []
+   },
+   {
+    "pad": 34,
+    "room": 17,
+    "locks": [
+     8
+    ]
+   },
+   {
+    "pad": 136,
+    "room": 24,
+    "locks": []
+   },
+   {
+    "pad": 22,
+    "room": 39,
+    "locks": []
+   },
+   {
+    "pad": 95,
+    "room": 103,
+    "locks": [
+     8
+    ]
+   },
+   {
+    "pad": 87,
+    "room": 68,
+    "locks": [
+     64
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 29,
+    "idx": 59,
+    "body": 96,
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 61,
+    "body": 96,
+    "room": 59,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 32,
+    "idx": 65,
+    "body": 96,
+    "room": 45,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 33,
+    "idx": 67,
+    "body": 96,
+    "room": 41,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 34,
+    "idx": 69,
+    "body": 96,
+    "room": 7,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 36,
+    "idx": 71,
+    "body": 96,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 37,
+    "idx": 73,
+    "body": 96,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 38,
+    "idx": 75,
+    "body": 96,
+    "room": 30,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 40,
+    "idx": 79,
+    "body": 96,
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 41,
+    "idx": 81,
+    "body": 96,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 42,
+    "idx": 83,
+    "body": 96,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 43,
+    "idx": 85,
+    "body": 96,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 48,
+    "idx": 87,
+    "body": 96,
+    "room": 91,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "azt": {
+  "pads": [
+   {
+    "pad": 348,
+    "room": 77,
+    "locks": []
+   },
+   {
+    "pad": 85,
+    "room": 56,
+    "locks": []
+   },
+   {
+    "pad": 77,
+    "room": 61,
+    "locks": []
+   },
+   {
+    "pad": 251,
+    "room": 22,
+    "locks": []
+   },
+   {
+    "pad": 337,
+    "room": 75,
+    "locks": []
+   },
+   {
+    "pad": 353,
+    "room": 45,
+    "locks": []
+   },
+   {
+    "pad": 38,
+    "room": 42,
+    "locks": []
+   },
+   {
+    "pad": 371,
+    "room": 44,
+    "locks": []
+   },
+   {
+    "pad": 49,
+    "room": 39,
+    "locks": []
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 9,
+    "idx": 30,
+    "body": 96,
+    "room": 50,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 32,
+    "body": 96,
+    "room": 50,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 34,
+    "body": 91,
+    "room": 50,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 36,
+    "body": 96,
+    "room": 17,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 38,
+    "body": 96,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 14,
+    "idx": 40,
+    "body": 91,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 19,
+    "idx": 42,
+    "body": 96,
+    "room": 61,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 44,
+    "body": 96,
+    "room": 50,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 21,
+    "idx": 46,
+    "body": 96,
+    "room": 61,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 22,
+    "idx": 48,
+    "body": 96,
+    "room": 56,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 23,
+    "idx": 50,
+    "body": 96,
+    "room": 101,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 24,
+    "idx": 52,
+    "body": 96,
+    "room": 101,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 54,
+    "body": 96,
+    "room": 101,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 26,
+    "idx": 56,
+    "body": 96,
+    "room": 101,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 27,
+    "idx": 58,
+    "body": 96,
+    "room": 43,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 28,
+    "idx": 60,
+    "body": 96,
+    "room": 43,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 62,
+    "body": 96,
+    "room": 30,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 64,
+    "body": 96,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 31,
+    "idx": 66,
+    "body": 96,
+    "room": 44,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 32,
+    "idx": 68,
+    "body": 96,
+    "room": 81,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 1,
+    "idx": 74,
+    "body": 93,
+    "room": 77,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 42,
+    "idx": 78,
+    "body": 91,
+    "room": 93,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 43,
+    "idx": 80,
+    "body": 91,
+    "room": 92,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 44,
+    "idx": 82,
+    "body": 91,
+    "room": 92,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 45,
+    "idx": 84,
+    "body": 91,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 46,
+    "idx": 86,
+    "body": 91,
+    "room": 97,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 47,
+    "idx": 88,
+    "body": 91,
+    "room": 96,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 48,
+    "idx": 90,
+    "body": 96,
+    "room": 42,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 49,
+    "idx": 92,
+    "body": 96,
+    "room": 42,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 50,
+    "idx": 94,
+    "body": 96,
+    "room": 9,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 51,
+    "idx": 96,
+    "body": 96,
+    "room": 9,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 53,
+    "idx": 100,
+    "body": 96,
+    "room": 1,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 54,
+    "idx": 102,
+    "body": 96,
+    "room": 2,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 55,
+    "idx": 104,
+    "body": 91,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "dam": {
+  "pads": [
+   {
+    "pad": 65,
+    "room": 41,
+    "locks": []
+   },
+   {
+    "pad": 96,
+    "room": 36,
+    "locks": []
+   },
+   {
+    "pad": 227,
+    "room": 129,
+    "locks": []
+   },
+   {
+    "pad": 34,
+    "room": 95,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 99,
+    "room": 36,
+    "locks": []
+   },
+   {
+    "pad": 155,
+    "room": 100,
+    "locks": []
+   },
+   {
+    "pad": 169,
+    "room": 107,
+    "locks": []
+   },
+   {
+    "pad": 162,
+    "room": 105,
+    "locks": []
+   },
+   {
+    "pad": 163,
+    "room": 104,
+    "locks": []
+   }
+  ],
+  "inside": [
+   {
+    "idx": 257,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 258,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 259,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 260,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 261,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 262,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 263,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 264,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 265,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 266,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 267,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 268,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 269,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 270,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 271,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 272,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 273,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 274,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 275,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 276,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 277,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 278,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 279,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 280,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 281,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 282,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 283,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 284,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 285,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 286,
+    "model": "a51_crate2",
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 287,
+    "model": "a51_crate2",
+    "room": 16,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 289,
+    "model": "a51_crate2",
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 290,
+    "model": "a51_crate2",
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 291,
+    "model": "a51_crate2",
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 292,
+    "model": "a51_crate2",
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 293,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 294,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 295,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 296,
+    "model": "a51_crate2",
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 297,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 298,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 299,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 300,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 301,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 302,
+    "model": "a51_crate2",
+    "room": 22,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 303,
+    "model": "a51_crate2",
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 304,
+    "model": "a51_crate2",
+    "room": 21,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 306,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 307,
+    "model": "a51_crate2",
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 308,
+    "model": "a51_crate2",
+    "room": 18,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 309,
+    "model": "a51_crate2",
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 311,
+    "model": "a51_crate2",
+    "room": 26,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 315,
+    "model": "a51_crate2",
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 316,
+    "model": "a51_crate2",
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 317,
+    "model": "a51_crate2",
+    "room": 29,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 320,
+    "model": "a51_crate2",
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 322,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 323,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 325,
+    "model": "a51_crate2",
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 326,
+    "model": "a51_crate2",
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 327,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 328,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 329,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 330,
+    "model": "a51_crate2",
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 331,
+    "model": "a51_crate2",
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 332,
+    "model": "a51_crate2",
+    "room": 21,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 334,
+    "model": "a51_crate2",
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 337,
+    "model": "a51_crate2",
+    "room": 32,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 338,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 339,
+    "model": "a51_crate2",
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 340,
+    "model": "a51_crate2",
+    "room": 31,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 341,
+    "model": "a51_crate2",
+    "room": 29,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 342,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 343,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 344,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 345,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 346,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 347,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 348,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 349,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 350,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 351,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 352,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 353,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 354,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 355,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 356,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 357,
+    "model": "a51_crate2",
+    "room": 39,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 46,
+    "idx": 31,
+    "body": 128,
+    "room": 48,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 47,
+    "idx": 35,
+    "body": 128,
+    "room": 54,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 48,
+    "idx": 37,
+    "body": 128,
+    "room": 53,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 49,
+    "idx": 39,
+    "body": 128,
+    "room": 52,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 52,
+    "idx": 45,
+    "body": 128,
+    "room": 56,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 53,
+    "idx": 47,
+    "body": 128,
+    "room": 56,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 56,
+    "idx": 49,
+    "body": 128,
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 57,
+    "idx": 51,
+    "body": 128,
+    "room": 65,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 58,
+    "idx": 53,
+    "body": 128,
+    "room": 65,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 54,
+    "idx": 57,
+    "body": 128,
+    "room": 59,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 55,
+    "idx": 59,
+    "body": 128,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 81,
+    "idx": 61,
+    "body": 128,
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 83,
+    "idx": 65,
+    "body": 128,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 91,
+    "body": 128,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 95,
+    "body": 128,
+    "room": 16,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 99,
+    "body": 128,
+    "room": 18,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 103,
+    "body": 128,
+    "room": 20,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 107,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 15,
+    "idx": 111,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 17,
+    "idx": 115,
+    "body": 128,
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 131,
+    "body": 128,
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 27,
+    "idx": 135,
+    "body": 128,
+    "room": 29,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 139,
+    "body": 128,
+    "room": 29,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 31,
+    "idx": 143,
+    "body": 128,
+    "room": 34,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 35,
+    "idx": 151,
+    "body": 128,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 44,
+    "idx": 153,
+    "body": 128,
+    "room": 70,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 43,
+    "idx": 155,
+    "body": 128,
+    "room": 74,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 42,
+    "idx": 157,
+    "body": 128,
+    "room": 76,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 41,
+    "idx": 159,
+    "body": 128,
+    "room": 78,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 84,
+    "idx": 161,
+    "body": 128,
+    "room": 70,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 40,
+    "idx": 163,
+    "body": 128,
+    "room": 80,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 38,
+    "idx": 167,
+    "body": 128,
+    "room": 82,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 69,
+    "idx": 169,
+    "body": 128,
+    "room": 123,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 70,
+    "idx": 171,
+    "body": 128,
+    "room": 123,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 65,
+    "idx": 176,
+    "body": 128,
+    "room": 117,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 66,
+    "idx": 178,
+    "body": 128,
+    "room": 119,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 67,
+    "idx": 180,
+    "body": 128,
+    "room": 118,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 68,
+    "idx": 182,
+    "body": 128,
+    "room": 115,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 71,
+    "idx": 184,
+    "body": 128,
+    "room": 91,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 72,
+    "idx": 186,
+    "body": 128,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 73,
+    "idx": 188,
+    "body": 128,
+    "room": 88,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 74,
+    "idx": 190,
+    "body": 128,
+    "room": 88,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 75,
+    "idx": 192,
+    "body": 128,
+    "room": 93,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 76,
+    "idx": 194,
+    "body": 128,
+    "room": 93,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 77,
+    "idx": 196,
+    "body": 128,
+    "room": 94,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 85,
+    "idx": 198,
+    "body": 128,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 86,
+    "idx": 200,
+    "body": 128,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   }
+  ]
+ },
+ "pam": {
+  "pads": [
+   {
+    "pad": 62,
+    "room": 2,
+    "locks": []
+   },
+   {
+    "pad": 8,
+    "room": 17,
+    "locks": []
+   },
+   {
+    "pad": 18,
+    "room": 72,
+    "locks": []
+   },
+   {
+    "pad": 143,
+    "room": 33,
+    "locks": []
+   },
+   {
+    "pad": 22,
+    "room": 76,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 33,
+    "room": 68,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 44,
+    "room": 60,
+    "locks": [
+     "script"
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 1,
+    "idx": 27,
+    "body": 140,
+    "room": 4,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 29,
+    "body": 140,
+    "room": 4,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 3,
+    "idx": 31,
+    "body": 140,
+    "room": 4,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 33,
+    "body": 140,
+    "room": 12,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 35,
+    "body": 140,
+    "room": 4,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 37,
+    "body": 140,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 39,
+    "body": 140,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 41,
+    "body": 140,
+    "room": 17,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 43,
+    "body": 140,
+    "room": 19,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 45,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 47,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 49,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 13,
+    "idx": 51,
+    "body": 128,
+    "room": 43,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 14,
+    "idx": 53,
+    "body": 128,
+    "room": 61,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 15,
+    "idx": 55,
+    "body": 128,
+    "room": 59,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 16,
+    "idx": 57,
+    "body": 128,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 17,
+    "idx": 59,
+    "body": 91,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 18,
+    "idx": 61,
+    "body": 128,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 63,
+    "body": 128,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 21,
+    "idx": 67,
+    "body": 140,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 22,
+    "idx": 69,
+    "body": 140,
+    "room": 26,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 60,
+    "idx": 117,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 61,
+    "idx": 119,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 62,
+    "idx": 121,
+    "body": 128,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "imp": {
+  "pads": [
+   {
+    "pad": 152,
+    "room": 109,
+    "locks": []
+   },
+   {
+    "pad": 161,
+    "room": 93,
+    "locks": []
+   },
+   {
+    "pad": 168,
+    "room": 100,
+    "locks": []
+   },
+   {
+    "pad": 15,
+    "room": 7,
+    "locks": [
+     4
+    ]
+   },
+   {
+    "pad": 18,
+    "room": 10,
+    "locks": [
+     4
+    ]
+   },
+   {
+    "pad": 19,
+    "room": 10,
+    "locks": [
+     4
+    ]
+   },
+   {
+    "pad": 105,
+    "room": 68,
+    "locks": []
+   },
+   {
+    "pad": 104,
+    "room": 27,
+    "locks": []
+   },
+   {
+    "pad": 103,
+    "room": 30,
+    "locks": []
+   }
+  ],
+  "inside": [
+   {
+    "idx": 299,
+    "model": "barrel",
+    "room": 83,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 300,
+    "model": "barrel",
+    "room": 83,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 301,
+    "model": "barrel",
+    "room": 83,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 302,
+    "model": "barrel",
+    "room": 84,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 303,
+    "model": "barrel",
+    "room": 84,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 304,
+    "model": "barrel",
+    "room": 84,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 305,
+    "model": "barrel",
+    "room": 84,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 306,
+    "model": "barrel",
+    "room": 83,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 307,
+    "model": "barrel",
+    "room": 84,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 12,
+    "idx": 130,
+    "body": 94,
+    "room": 93,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 14,
+    "idx": 134,
+    "body": 94,
+    "room": 120,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 16,
+    "idx": 136,
+    "body": 94,
+    "room": 129,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 18,
+    "idx": 138,
+    "body": 94,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 19,
+    "idx": 140,
+    "body": 94,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 31,
+    "idx": 162,
+    "body": 94,
+    "room": 10,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 164,
+    "body": 94,
+    "room": 10,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     4
+    ]
+   },
+   {
+    "chrnum": 33,
+    "idx": 166,
+    "body": 94,
+    "room": 25,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 34,
+    "idx": 168,
+    "body": 94,
+    "room": 25,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 35,
+    "idx": 170,
+    "body": 94,
+    "room": 25,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 36,
+    "idx": 172,
+    "body": 94,
+    "room": 30,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 37,
+    "idx": 174,
+    "body": 94,
+    "room": 30,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 38,
+    "idx": 176,
+    "body": 94,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 39,
+    "idx": 178,
+    "body": 94,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 180,
+    "body": 94,
+    "room": 14,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 40,
+    "idx": 182,
+    "body": 91,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 41,
+    "idx": 184,
+    "body": 91,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 42,
+    "idx": 186,
+    "body": 91,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 43,
+    "idx": 188,
+    "body": 91,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 44,
+    "idx": 190,
+    "body": 91,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 45,
+    "idx": 192,
+    "body": 91,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 48,
+    "idx": 194,
+    "body": 91,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 49,
+    "idx": 196,
+    "body": 92,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 50,
+    "idx": 198,
+    "body": 92,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 51,
+    "idx": 200,
+    "body": 92,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 52,
+    "idx": 202,
+    "body": 92,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "lee": {
+  "pads": [
+   {
+    "pad": 233,
+    "room": 6,
+    "locks": []
+   },
+   {
+    "pad": 232,
+    "room": 6,
+    "locks": []
+   },
+   {
+    "pad": 190,
+    "room": 13,
+    "locks": []
+   },
+   {
+    "pad": 189,
+    "room": 13,
+    "locks": []
+   },
+   {
+    "pad": 187,
+    "room": 27,
+    "locks": []
+   },
+   {
+    "pad": 185,
+    "room": 26,
+    "locks": []
+   },
+   {
+    "pad": 177,
+    "room": 28,
+    "locks": []
+   },
+   {
+    "pad": 174,
+    "room": 25,
+    "locks": []
+   },
+   {
+    "pad": 206,
+    "room": 1,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 204,
+    "room": 1,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 75,
+    "room": 50,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 77,
+    "room": 52,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 76,
+    "room": 53,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 78,
+    "room": 54,
+    "locks": [
+     2
+    ]
+   },
+   {
+    "pad": 214,
+    "room": 1,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 113,
+    "room": 112,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 114,
+    "room": 112,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 150,
+    "room": 69,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 149,
+    "room": 68,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 162,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 153,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 159,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 156,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 160,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 164,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 146,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 145,
+    "room": 110,
+    "locks": [
+     "script"
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 1,
+    "idx": 31,
+    "body": 92,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 53,
+    "idx": 33,
+    "body": 92,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 5,
+    "idx": 35,
+    "body": 92,
+    "room": 16,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 6,
+    "idx": 37,
+    "body": 92,
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 39,
+    "body": 92,
+    "room": 28,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 8,
+    "idx": 41,
+    "body": 92,
+    "room": 25,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 43,
+    "body": 92,
+    "room": 26,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 10,
+    "idx": 45,
+    "body": 92,
+    "room": 27,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 62,
+    "body": 92,
+    "room": 43,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 64,
+    "body": 92,
+    "room": 44,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 17,
+    "idx": 74,
+    "body": 92,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 18,
+    "idx": 76,
+    "body": 92,
+    "room": 65,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 19,
+    "idx": 78,
+    "body": 92,
+    "room": 63,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 80,
+    "body": 92,
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 21,
+    "idx": 82,
+    "body": 92,
+    "room": 62,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 22,
+    "idx": 84,
+    "body": 92,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 23,
+    "idx": 86,
+    "body": 92,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 24,
+    "idx": 88,
+    "body": 92,
+    "room": 57,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 90,
+    "body": 92,
+    "room": 57,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 26,
+    "idx": 92,
+    "body": 92,
+    "room": 93,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 28,
+    "idx": 96,
+    "body": 92,
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 29,
+    "idx": 98,
+    "body": 92,
+    "room": 98,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 30,
+    "idx": 100,
+    "body": 92,
+    "room": 103,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 102,
+    "body": 92,
+    "room": 103,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 104,
+    "body": 92,
+    "room": 103,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 33,
+    "idx": 106,
+    "body": 92,
+    "room": 107,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 34,
+    "idx": 108,
+    "body": 92,
+    "room": 107,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 110,
+    "body": 92,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 38,
+    "idx": 112,
+    "body": 92,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 114,
+    "body": 92,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 49,
+    "idx": 120,
+    "body": 92,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 50,
+    "idx": 122,
+    "body": 92,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 52,
+    "idx": 125,
+    "body": 92,
+    "room": 6,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 39,
+    "idx": 127,
+    "body": 92,
+    "room": 85,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 40,
+    "idx": 129,
+    "body": 92,
+    "room": 89,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 41,
+    "idx": 131,
+    "body": 92,
+    "room": 104,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 42,
+    "idx": 133,
+    "body": 92,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 43,
+    "idx": 135,
+    "body": 92,
+    "room": 71,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 44,
+    "idx": 137,
+    "body": 92,
+    "room": 105,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "sho": {
+  "pads": [
+   {
+    "pad": 42,
+    "room": 49,
+    "locks": []
+   },
+   {
+    "pad": 64,
+    "room": 66,
+    "locks": []
+   },
+   {
+    "pad": 90,
+    "room": 82,
+    "locks": [
+     128
+    ]
+   },
+   {
+    "pad": 70,
+    "room": 74,
+    "locks": []
+   },
+   {
+    "pad": 156,
+    "room": 136,
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "pad": 155,
+    "room": 136,
+    "locks": [
+     128,
+     "script"
+    ]
+   }
+  ],
+  "inside": [
+   {
+    "idx": 239,
+    "model": "a51_crate1",
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "idx": 241,
+    "model": "a51_crate2",
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "idx": 243,
+    "model": "a51_crate3",
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "idx": 245,
+    "model": "a51_crate1",
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 24,
+    "idx": 43,
+    "body": 92,
+    "room": 42,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 25,
+    "idx": 45,
+    "body": 92,
+    "room": 44,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 26,
+    "idx": 47,
+    "body": 92,
+    "room": 44,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 27,
+    "idx": 53,
+    "body": 92,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 55,
+    "body": 92,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 59,
+    "body": 92,
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 31,
+    "idx": 61,
+    "body": 92,
+    "room": 74,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 32,
+    "idx": 70,
+    "body": 92,
+    "room": 117,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 33,
+    "idx": 72,
+    "body": 92,
+    "room": 119,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 34,
+    "idx": 74,
+    "body": 92,
+    "room": 121,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 44,
+    "idx": 76,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 78,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 46,
+    "idx": 80,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 47,
+    "idx": 82,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 48,
+    "idx": 84,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 49,
+    "idx": 86,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 50,
+    "idx": 88,
+    "body": 92,
+    "room": 130,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 51,
+    "idx": 90,
+    "body": 147,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 59,
+    "idx": 100,
+    "body": 147,
+    "room": 31,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "wax": {
+  "pads": [
+   {
+    "pad": 523,
+    "room": 23,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 521,
+    "room": 23,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 537,
+    "room": 43,
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "pad": 134,
+    "room": 135,
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "pad": 131,
+    "room": 141,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 133,
+    "room": 139,
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "pad": 52,
+    "room": 89,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 53,
+    "room": 85,
+    "locks": [
+     32,
+     64
+    ]
+   },
+   {
+    "pad": 127,
+    "room": 143,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 87,
+    "room": 102,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 99,
+    "room": 120,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 121,
+    "room": 153,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 122,
+    "room": 155,
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "pad": 98,
+    "room": 126,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 30,
+    "room": 68,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 33,
+    "room": 62,
+    "locks": [
+     128,
+     64
+    ]
+   },
+   {
+    "pad": 18,
+    "room": 2,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 10,
+    "room": 3,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 13,
+    "room": 2,
+    "locks": [
+     64
+    ]
+   },
+   {
+    "pad": 2,
+    "room": 2,
+    "locks": [
+     64
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 1,
+    "idx": 257,
+    "body": 104,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 20,
+    "idx": 259,
+    "body": 104,
+    "room": 52,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 21,
+    "idx": 261,
+    "body": 104,
+    "room": 53,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 22,
+    "idx": 263,
+    "body": 104,
+    "room": 51,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 2,
+    "idx": 265,
+    "body": 104,
+    "room": 36,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 15,
+    "idx": 267,
+    "body": 104,
+    "room": 45,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 275,
+    "body": 104,
+    "room": 46,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 14,
+    "idx": 277,
+    "body": 104,
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 18,
+    "idx": 279,
+    "body": 104,
+    "room": 24,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 4,
+    "idx": 283,
+    "body": 104,
+    "room": 41,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 0,
+    "idx": 285,
+    "body": 104,
+    "room": 147,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 11,
+    "idx": 287,
+    "body": 104,
+    "room": 157,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 9,
+    "idx": 289,
+    "body": 104,
+    "room": 145,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 30,
+    "idx": 291,
+    "body": 104,
+    "room": 140,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 31,
+    "idx": 293,
+    "body": 104,
+    "room": 141,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 32,
+    "idx": 295,
+    "body": 104,
+    "room": 144,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 7,
+    "idx": 297,
+    "body": 104,
+    "room": 103,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 10,
+    "idx": 299,
+    "body": 104,
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 12,
+    "idx": 301,
+    "body": 104,
+    "room": 113,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 24,
+    "idx": 303,
+    "body": 104,
+    "room": 109,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 25,
+    "idx": 305,
+    "body": 104,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 26,
+    "idx": 307,
+    "body": 104,
+    "room": 113,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 28,
+    "idx": 311,
+    "body": 104,
+    "room": 122,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 29,
+    "idx": 313,
+    "body": 104,
+    "room": 120,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 8,
+    "idx": 315,
+    "body": 94,
+    "room": 69,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 13,
+    "idx": 317,
+    "body": 94,
+    "room": 80,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64,
+     "script"
+    ]
+   },
+   {
+    "chrnum": 6,
+    "idx": 321,
+    "body": 94,
+    "room": 2,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 5,
+    "idx": 323,
+    "body": 94,
+    "room": 57,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   },
+   {
+    "chrnum": 33,
+    "idx": 326,
+    "body": 104,
+    "room": 23,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     64
+    ]
+   }
+  ]
+ },
+ "sev": {
+  "pads": [
+   {
+    "pad": 323,
+    "room": 222,
+    "locks": []
+   },
+   {
+    "pad": 265,
+    "room": 199,
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "pad": 531,
+    "room": 196,
+    "locks": []
+   },
+   {
+    "pad": 283,
+    "room": 136,
+    "locks": []
+   },
+   {
+    "pad": 263,
+    "room": 197,
+    "locks": []
+   },
+   {
+    "pad": 1185,
+    "room": 198,
+    "locks": []
+   },
+   {
+    "pad": 205,
+    "room": 90,
+    "locks": []
+   },
+   {
+    "pad": 367,
+    "room": 235,
+    "locks": []
+   },
+   {
+    "pad": 369,
+    "room": 236,
+    "locks": []
+   },
+   {
+    "pad": 136,
+    "room": 19,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 139,
+    "room": 19,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 43,
+    "room": 7,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 71,
+    "room": 6,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 542,
+    "room": 9,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 485,
+    "room": 69,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 546,
+    "room": 9,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 486,
+    "room": 68,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 424,
+    "room": 114,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 425,
+    "room": 101,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 402,
+    "room": 113,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 436,
+    "room": 66,
+    "locks": [
+     1
+    ]
+   },
+   {
+    "pad": 443,
+    "room": 248,
+    "locks": [
+     1
+    ]
+   }
+  ],
+  "inside": [
+   {
+    "idx": 442,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 443,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 448,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 449,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 450,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 451,
+    "model": "a51wastebin",
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 454,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 455,
+    "model": "a51wastebin",
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 456,
+    "model": "a51wastebin",
+    "room": 198,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 457,
+    "model": "a51wastebin",
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "idx": 458,
+    "model": "a51wastebin",
+    "room": 196,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 468,
+    "model": "a51_crate3",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 469,
+    "model": "a51_crate1",
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 470,
+    "model": "barrel",
+    "room": 220,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 471,
+    "model": "barrel",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 472,
+    "model": "barrel",
+    "room": 221,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 473,
+    "model": "barrel",
+    "room": 209,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 474,
+    "model": "barrel",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 475,
+    "model": "barrel",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 476,
+    "model": "barrel",
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 477,
+    "model": "barrel",
+    "room": 204,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "idx": 499,
+    "model": "barrel",
+    "room": 74,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 500,
+    "model": "barrel",
+    "room": 75,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 501,
+    "model": "barrel",
+    "room": 75,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 502,
+    "model": "barrel",
+    "room": 75,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 503,
+    "model": "barrel",
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 504,
+    "model": "barrel",
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 505,
+    "model": "barrel",
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 506,
+    "model": "barrel",
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 507,
+    "model": "barrel",
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 508,
+    "model": "barrel",
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 509,
+    "model": "barrel",
+    "room": 65,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 510,
+    "model": "barrel",
+    "room": 73,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 511,
+    "model": "barrel",
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 512,
+    "model": "barrel",
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "idx": 513,
+    "model": "barrel",
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   }
+  ],
+  "guards": [
+   {
+    "chrnum": 69,
+    "idx": 16,
+    "body": 95,
+    "room": 150,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 0,
+    "idx": 18,
+    "body": 88,
+    "room": 145,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 1,
+    "idx": 20,
+    "body": 88,
+    "room": 146,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 2,
+    "idx": 22,
+    "body": 88,
+    "room": 143,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 4,
+    "idx": 26,
+    "body": 88,
+    "room": 266,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 7,
+    "idx": 28,
+    "body": 88,
+    "room": 251,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 9,
+    "idx": 32,
+    "body": 88,
+    "room": 266,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 11,
+    "idx": 34,
+    "body": 88,
+    "room": 258,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 12,
+    "idx": 38,
+    "body": 88,
+    "room": 263,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 15,
+    "idx": 40,
+    "body": 88,
+    "room": 140,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 16,
+    "idx": 42,
+    "body": 88,
+    "room": 195,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 17,
+    "idx": 44,
+    "body": 88,
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 18,
+    "idx": 46,
+    "body": 88,
+    "room": 199,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 19,
+    "idx": 48,
+    "body": 88,
+    "room": 191,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 20,
+    "idx": 50,
+    "body": 88,
+    "room": 191,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 21,
+    "idx": 52,
+    "body": 88,
+    "room": 197,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 22,
+    "idx": 54,
+    "body": 95,
+    "room": 197,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 23,
+    "idx": 57,
+    "body": 88,
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 24,
+    "idx": 59,
+    "body": 88,
+    "room": 127,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 70,
+    "idx": 65,
+    "body": 95,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 71,
+    "idx": 68,
+    "body": 95,
+    "room": 136,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 27,
+    "idx": 71,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 28,
+    "idx": 73,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 29,
+    "idx": 75,
+    "body": 88,
+    "room": 90,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 30,
+    "idx": 77,
+    "body": 88,
+    "room": 205,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 31,
+    "idx": 79,
+    "body": 88,
+    "room": 63,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 32,
+    "idx": 81,
+    "body": 88,
+    "room": 60,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 33,
+    "idx": 83,
+    "body": 88,
+    "room": 59,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 35,
+    "idx": 87,
+    "body": 117,
+    "room": 107,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 36,
+    "idx": 89,
+    "body": 117,
+    "room": 102,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 37,
+    "idx": 91,
+    "body": 117,
+    "room": 113,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 38,
+    "idx": 93,
+    "body": 117,
+    "room": 117,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 40,
+    "idx": 97,
+    "body": 117,
+    "room": 110,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 41,
+    "idx": 99,
+    "body": 117,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 42,
+    "idx": 101,
+    "body": 117,
+    "room": 95,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 43,
+    "idx": 103,
+    "body": 117,
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 44,
+    "idx": 105,
+    "body": 117,
+    "room": 112,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 45,
+    "idx": 107,
+    "body": 117,
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 46,
+    "idx": 109,
+    "body": 117,
+    "room": 67,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 47,
+    "idx": 111,
+    "body": 117,
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 48,
+    "idx": 113,
+    "body": 117,
+    "room": 66,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 49,
+    "idx": 115,
+    "body": 117,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 50,
+    "idx": 117,
+    "body": 117,
+    "room": 68,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 51,
+    "idx": 119,
+    "body": 117,
+    "room": 72,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 52,
+    "idx": 121,
+    "body": 117,
+    "room": 82,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 55,
+    "idx": 127,
+    "body": 95,
+    "room": 88,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 56,
+    "idx": 129,
+    "body": 95,
+    "room": 88,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 57,
+    "idx": 131,
+    "body": 95,
+    "room": 88,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 58,
+    "idx": 133,
+    "body": 95,
+    "room": 88,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 78,
+    "idx": 135,
+    "body": 117,
+    "room": 266,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 79,
+    "idx": 137,
+    "body": 117,
+    "room": 196,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 80,
+    "idx": 139,
+    "body": 117,
+    "room": 181,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     "script"
+    ]
+   },
+   {
+    "chrnum": 81,
+    "idx": 141,
+    "body": 117,
+    "room": 114,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   },
+   {
+    "chrnum": 82,
+    "idx": 143,
+    "body": 117,
+    "room": 249,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     1
+    ]
+   }
+  ]
+ },
+ "stat": {
+  "pads": [
+   {
+    "pad": 70,
+    "room": 74,
+    "locks": []
+   },
+   {
+    "pad": 64,
+    "room": 66,
+    "locks": []
+   },
+   {
+    "pad": 90,
+    "room": 82,
+    "locks": [
+     128
+    ]
+   },
+   {
+    "pad": 42,
+    "room": 49,
+    "locks": []
+   },
+   {
+    "pad": 0,
+    "room": 4,
+    "locks": []
+   },
+   {
+    "pad": 156,
+    "room": 136,
+    "locks": [
+     128,
+     64
+    ]
+   },
+   {
+    "pad": 155,
+    "room": 136,
+    "locks": [
+     128,
+     64
+    ]
+   }
+  ],
+  "inside": [],
+  "guards": [
+   {
+    "chrnum": 64,
+    "idx": 18,
+    "body": 147,
+    "room": 120,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 67,
+    "idx": 24,
+    "body": 92,
+    "room": 117,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 63,
+    "idx": 26,
+    "body": 146,
+    "room": 120,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": [
+     128
+    ]
+   },
+   {
+    "chrnum": 70,
+    "idx": 32,
+    "body": 87,
+    "room": 13,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 71,
+    "idx": 34,
+    "body": 87,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   },
+   {
+    "chrnum": 72,
+    "idx": 36,
+    "body": 87,
+    "room": 15,
+    "diffs": [
+     "agent",
+     "special",
+     "perfect"
+    ],
+    "locks": []
+   }
+  ]
+ },
+ "ate": {
+  "pads": [],
+  "inside": [],
+  "guards": []
+ }
+}
