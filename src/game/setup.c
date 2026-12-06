@@ -1,4 +1,8 @@
 #include <ultra64.h>
+#ifndef PLATFORM_N64
+#include <stdio.h>
+#include <stdlib.h>
+#endif
 #include "constants.h"
 #include "game/cheats.h"
 #include "game/game_00b820.h"
@@ -2311,11 +2315,9 @@ void setupCreateProps(s32 stagenum)
 	stageAllocateBgChrs();
 
 #ifndef PLATFORM_N64
-	// TEMP rando survey: dump every door's command index, pad and rooms, then quit
+	// randomizer survey (randomizer/survey/locks.py): dump every door's command index, pad and rooms, then quit
 	extern s32 sysArgCheck(const char *arg);
 	extern void sysLogPrintf(s32 level, const char *fmt, ...);
-	extern int snprintf(char *, unsigned long long, const char *, ...);
-	extern void exit(int);
 	if (sysArgCheck("--rando-doordump") && g_StageSetup.props) {
 		struct defaultobj *o = (struct defaultobj *)g_StageSetup.props;
 		s32 idx = 0;
