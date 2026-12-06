@@ -12,13 +12,11 @@
 
 f32 pdmodeGetEnemyReactionSpeed(void)
 {
-#ifndef PLATFORM_N64
 	// The menu never sets the reaction slider (it stays 0, as in the original
 	// game); the randomizer's LTK/DLTK set it to full (src/game/rando.c).
 	if (g_MissionConfig.pdmode) {
 		return g_MissionConfig.pdmodereactionf;
 	}
-#endif
 
 	return 0;
 }

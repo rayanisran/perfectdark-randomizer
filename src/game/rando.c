@@ -7,11 +7,16 @@
  *
  * Rando mode is on when $S/rando/seed.bin exists (written by the launcher /
  * randomizer.generate). PD_RANDO=1 forces it for tests.
+ *
+ * N64 builds (randomizer/n64/build_base.sh) share this file: the seed is in the
+ * ROM (randomizer/n64rom.py puts it there), progress in the cartridge's EEPROM.
  */
 
 #include <ultra64.h>
 #include <string.h>
+#ifndef PLATFORM_N64
 #include <stdlib.h>
+#endif
 #include "constants.h"
 #include "bss.h"
 #include "data.h"
@@ -36,16 +41,43 @@
 #include "game/playerreset.h"
 #include "game/stagetable.h"
 #include "lib/vi.h"
-#include <stdio.h>
+#include "game/game_1531a0.h"
 #include <stdarg.h>
-#include <time.h>
 
 #ifndef PLATFORM_N64
+#include <stdio.h>
+#include <time.h>
 #include "fs.h"
 #include "system.h"
 #define RLOG(...) sysLogPrintf(LOG_NOTE, "rando: " __VA_ARGS__)
 #else
-#define RLOG(...)
+#include "lib/dma.h"
+#include "game/pak.h"
+#include "game/options.h"
+#include "game/lv.h"
+void *memset(void *str, s32 c, size_t n);
+#define memcmp(a, b, n) bcmp((a), (b), (n))
+#define rngRandom() random()
+#define snprintf(out, size, ...) sprintf((out), __VA_ARGS__)
+static void n64Log(const char *fmt, ...);
+static u32 s_romflags;
+#define RLOG(...) do { if (s_romflags & ROMFLAG_LOG) n64Log(__VA_ARGS__); } while (0)
+#define runLog(...) RLOG(__VA_ARGS__)
+
+/* What randomizer/n64rom.py adds at the end of the ROM (big endian):
+ * "PDRN", u32 seed size, u32 ROMFLAG_*, u8 test level, u8 test difficulty,
+ * then at 0x40 the seed file, the same bytes as the PC's seed.bin. */
+#define RANDO_ROM      0x1ff0000
+#define RANDO_ROM_SEED 0x40
+#define ROMFLAG_TIMER  1    /* show the run timer */
+#define ROMFLAG_LOG    2    /* test ROMs: log to the IS-Viewer port, which emulators print */
+#define ROMFLAG_BOOT   4    /* test ROMs: boot into the test level */
+#define ROMFLAG_FOUND  8    /* test ROMs: every item found */
+#define ROMFLAG_LIST   16   /* test ROMs: the item list is open */
+
+/* fixed room, no heap (n64rom.py refuses bigger seeds) */
+#define N64_MAX_ITEMS  256
+#define N64_MAX_PLACES 256
 #endif
 
 /* ------------------------------------------------------------ seed file */
@@ -125,6 +157,7 @@ static void droppedReset(void);
 #define SETTING_CARRIER_SAME  0x0400    /* guards carrying an item look like the rest */
 
 static s32 s_numplaced;         /* items in this level */
+static s32 s_listPage;          /* the item list: 1-based page, 0 = closed */
 static s32 s_objchecks;         /* objective checks since this level loaded */
 static u32 s_mirrormask;      /* mirror mode: mirrored levels, one bit per solo stage index */
 static s32 soloIndexOfStage(s32 stagenum);
@@ -166,6 +199,9 @@ static s32 s_findPending;
 static s32 s_snapValid;
 static struct carry s_snap;
 static s32 s_playerReady;
+#ifdef PLATFORM_N64
+static s32 s_checkedVisit = -1;
+#endif
 
 static const char *const s_stagenames[CARRY_STAGES] = {
 	"Defection", "Investigation", "Extraction", "Villa", "Chicago", "G5 Building", "Infiltration", "Rescue",
@@ -225,10 +261,6 @@ static void timerStart(void)
 	s_timerBase = sysGetMicroseconds();
 	s_timerLive = 1;
 }
-#else
-#define timerFold()
-#define timerStart()
-#endif
 
 static const char *savePath(void)
 {
@@ -236,7 +268,28 @@ static const char *savePath(void)
 	snprintf(path, sizeof(path), "$S/rando/save-%08x%08x-%x.bin", s_seedhi, s_seedlo, s_seedflags);
 	return path;
 }
+#else
+#define COUNTS_PER_MS ((u32)(OS_CPU_COUNTER / 1000))
+static u32 s_timerBase;   /* osGetCount up to which s_runms is counted: wraps after 91 s, folded every frame */
+static s32 s_timerLive;
 
+static void timerFold(void)
+{
+	if (s_timerLive) {
+		u32 ms = (osGetCount() - s_timerBase) / COUNTS_PER_MS;
+		s_runms += ms;
+		s_timerBase += ms * COUNTS_PER_MS;
+	}
+}
+
+static void timerStart(void)
+{
+	s_timerBase = osGetCount();
+	s_timerLive = 1;
+}
+#endif
+
+#ifndef PLATFORM_N64
 static void carryPack(u32 *w)
 {
 	s32 i;
@@ -282,7 +335,6 @@ static void carryUnpack(const u32 *w)
 
 static void saveLoad(void)
 {
-#ifndef PLATFORM_N64
 	u32 size = 0;
 	u8 *buf = fsFileLoad(savePath(), &size);
 	s32 i, words = (s_numitems + 31) / 32;
@@ -316,12 +368,10 @@ static void saveLoad(void)
 	}
 
 	free(buf);
-#endif
 }
 
 static void saveWrite(void)
 {
-#ifndef PLATFORM_N64
 	FILE *f;
 	u32 carried[CARRY_WORDS];
 	s32 i, words = (s_numitems + 31) / 32;
@@ -343,10 +393,8 @@ static void saveWrite(void)
 		fwrite(w, 1, 4, f);
 	}
 	fclose(f);
-#endif
 }
 
-#ifndef PLATFORM_N64
 /* closing the game: the level is left, and the time counted since the last save write is kept */
 static void saveAtExit(void)
 {
@@ -355,6 +403,207 @@ static void saveAtExit(void)
 	} else if (s_timerLive) {
 		saveWrite();
 	}
+}
+#else
+/* The last 256 bytes of the cartridge's 16K EEPROM: the game's own files end
+ * before them (pak.c makes fewer multiplayer ones in this build). One run at a
+ * time: another seed's ROM on the same save starts over.
+ *
+ * 0 magic | 1-3 seed, flags | 4 run time | 5 run flags and beaten levels |
+ * 6-13 found | 14 health, shield | 15 gun in hand, valid | 16-19 weapons, duals |
+ * 20-37 ammo | 38-48 best times. 8 bytes are written at a time, each as a whole:
+ * a console switched off in between leaves a usable save. */
+#define EEP_BLOCK  224
+#define EEP_WORDS  50
+#define EEP_MAGIC  0x50445231   /* "PDR1" */
+#define EEP_TIMER  2            /* the block with the run time */
+
+static u32 s_eep[EEP_WORDS] __attribute__((aligned(16)));      /* what the EEPROM holds */
+static s32 s_eepOk = -1;
+
+extern u32 g_PakHasEeprom;
+void pakProbeEeprom(void);
+PakErr1 pakReadEeprom(u8 address, u8 *buffer, u32 len);
+PakErr1 pakWriteEeprom(u8 address, u8 *buffer, u32 len);
+
+static s32 eepReady(void)
+{
+	if (s_eepOk < 0) {
+		pakProbeEeprom();
+		s_eepOk = g_PakHasEeprom ? 1 : 0;
+		RLOG("16K EEPROM: %s", s_eepOk ? "yes" : "NO");
+	}
+	return s_eepOk;
+}
+
+static void eepPack(u32 *w)
+{
+	s32 i;
+
+	for (i = 0; i < EEP_WORDS; i++) {
+		w[i] = 0;
+	}
+	w[0] = EEP_MAGIC;
+	w[1] = s_seedhi;
+	w[2] = s_seedlo;
+	w[3] = s_seedflags;
+	w[4] = s_runms;
+	w[5] = (s_runflags << 24) | s_beaten;
+	for (i = 0; i < (s_numitems + 31) / 32; i++) {
+		w[6 + i] = s_found[i];
+	}
+	w[14] = ((u32)(s_carry.health * 65535.0f + 0.5f) << 16) | (u32)(s_carry.shield * 65535.0f + 0.5f);
+	w[15] = ((u32)(u8)s_carry.held[0] << 24) | ((u32)(u8)s_carry.held[1] << 16) | (s_carry.valid ? 1 : 0);
+	for (i = 0; i < 2; i++) {
+		w[16 + i] = s_carry.weapons[i];
+		w[18 + i] = s_carry.duals[i];
+	}
+	for (i = 0; i < CARRY_AMMO; i++) {
+		w[20 + i / 2] |= (u32)(u16)s_carry.ammo[i] << (i & 1 ? 0 : 16);
+	}
+	for (i = 0; i < CARRY_STAGES; i++) {
+		w[38 + i / 2] |= (u32)s_carry.best[i] << (i & 1 ? 0 : 16);
+	}
+}
+
+/* A new seed's save, all of it at once (0.4 s): the old one is void first and
+ * the magic comes last, so switched off halfway there's no save, not a broken one. */
+static void eepNewRun(void)
+{
+	s32 i;
+
+	s_eep[0] = s_eep[1] = 0;
+	pakWriteEeprom(EEP_BLOCK, (u8 *)s_eep, 8);
+	eepPack(s_eep);
+	for (i = EEP_WORDS / 2 - 1; i >= 0; i--) {
+		pakWriteEeprom(EEP_BLOCK + i, (u8 *)&s_eep[i * 2], 8);
+	}
+}
+
+static void saveLoad(void)
+{
+	s32 i;
+
+	if (!eepReady()) {
+		return;
+	}
+	pakReadEeprom(EEP_BLOCK, (u8 *)s_eep, sizeof(s_eep));
+	if (s_eep[0] != EEP_MAGIC || s_eep[1] != s_seedhi || s_eep[2] != s_seedlo || s_eep[3] != s_seedflags) {
+		RLOG("no save yet for this seed");
+		eepNewRun();
+		return;
+	}
+	s_runms = s_eep[4];
+	s_runflags = s_eep[5] >> 24;
+	s_beaten = s_eep[5] & 0xffffff;
+	for (i = 0; i < (s_numitems + 31) / 32; i++) {
+		s_found[i] = s_eep[6 + i];
+	}
+	s_carry.health = (s_eep[14] >> 16) / 65535.0f;
+	s_carry.shield = (s_eep[14] & 0xffff) / 65535.0f;
+	s_carry.held[0] = (s8)(s_eep[15] >> 24);
+	s_carry.held[1] = (s8)((s_eep[15] >> 16) & 0xff);
+	s_carry.valid = s_eep[15] & 1;
+	for (i = 0; i < 2; i++) {
+		s_carry.weapons[i] = s_eep[16 + i];
+		s_carry.duals[i] = s_eep[18 + i];
+	}
+	for (i = 0; i < CARRY_AMMO; i++) {
+		s_carry.ammo[i] = (s16)(s_eep[20 + i / 2] >> (i & 1 ? 0 : 16));
+	}
+	for (i = 0; i < CARRY_STAGES; i++) {
+		s_carry.best[i] = (u16)(s_eep[38 + i / 2] >> (i & 1 ? 0 : 16));
+	}
+	RLOG("save loaded (run %d s)", (s32)(s_runms / 1000));
+}
+
+/* Writes the changed blocks, at most `max` of them (each stalls about 15 ms). */
+static void eepWrite(s32 max, s32 withtimer)
+{
+	static u32 w[EEP_WORDS];
+	s32 i;
+
+	if (!s_seedLoaded || !eepReady()) {
+		return;
+	}
+	timerFold();
+	eepPack(w);
+	for (i = 0; i < EEP_WORDS / 2 && max > 0; i++) {
+		if ((w[i * 2] != s_eep[i * 2] || w[i * 2 + 1] != s_eep[i * 2 + 1]) && (withtimer || i != EEP_TIMER)) {
+			s_eep[i * 2] = w[i * 2];
+			s_eep[i * 2 + 1] = w[i * 2 + 1];
+			pakWriteEeprom(EEP_BLOCK + i, (u8 *)&s_eep[i * 2], 8);
+			max--;
+		}
+	}
+}
+
+static void saveWrite(void)
+{
+	eepWrite(EEP_WORDS, 1);
+}
+
+/* Every frame: what changed while playing (ammo, the gun in hand) is written a
+ * block at a time, the run time twice a minute. There is no "closing the game"
+ * here to save it all at. */
+static void saveTick(void)
+{
+	static s32 frames;
+
+	if (s_runflags & RUN_STARTED) {
+		timerFold();
+	}
+	if (++frames % 20 == 0) {
+		eepWrite(1, s_runms / 1000 >= s_eep[4] / 1000 + 30);
+	}
+}
+
+/* ROM bytes `off`.. of the randomizer's part */
+static const u8 *romBytes(u32 off, u32 len)
+{
+	static u8 buf[256] __attribute__((aligned(16)));
+
+	return dmaExecWithAutoAlign(buf, RANDO_ROM + off, len);
+}
+
+/* the IS-Viewer port: emulators print it, a cartridge ignores it */
+#define N64_IO(addr) (*(volatile u32 *)(0xa0000000 | (addr)))
+#define PI_WAIT()    while (N64_IO(0x04600010) & 3)
+
+int _Printf(char *(*prout)(char *, const char *, size_t), char *arg, const char *fmt, va_list args);
+static char *s_logEnd;
+
+static char *logOut(char *dst, const char *src, size_t n)
+{
+	while (n-- > 0 && dst < s_logEnd) {
+		*dst++ = *src++;
+	}
+	return dst;
+}
+
+static void n64Log(const char *fmt, ...)
+{
+	static char line[256];
+	va_list ap;
+	s32 i, n;
+
+	s_logEnd = line + sizeof(line) - 8;
+	va_start(ap, fmt);
+	n = _Printf(logOut, line, fmt, ap);
+	va_end(ap);
+	if (n > (s32)sizeof(line) - 8) {
+		n = sizeof(line) - 8;
+	}
+	line[n++] = '\n';
+	for (i = 0; i < n; i += 4) {
+		PI_WAIT();
+		N64_IO(0x13ff0020 + i) = ((u32)(u8)line[i] << 24) | ((u32)(u8)line[i + 1] << 16)
+			| ((u32)(u8)line[i + 2] << 8) | (u8)line[i + 3];
+	}
+	PI_WAIT();
+	N64_IO(0x13ff0014) = 0x10000;   /* Mupen64Plus 2.6 only rewinds its line buffer on an overflow */
+	PI_WAIT();
+	N64_IO(0x13ff0014) = n;
 }
 #endif
 
@@ -390,8 +639,6 @@ static void runLog(const char *fmt, ...)
 		fflush(f);
 	}
 }
-#else
-#define runLog(...)
 #endif
 
 static s32 runSeconds(void)
@@ -400,49 +647,97 @@ static s32 runSeconds(void)
 	return (s32)(s_runms / 1000);
 }
 
-static void seedLoad(void)
-{
+/* The seed file: `seedBytes(off, len)` points at len of its bytes (until the
+ * next call), seedOpen returns its size (0: none). */
 #ifndef PLATFORM_N64
+static u8 *s_seedfile;
+
+static u32 seedOpen(void)
+{
 	u32 size = 0;
-	u8 *buf = fsFileLoad("$S/rando/seed.bin", &size);
-	s32 i;
+	s_seedfile = fsFileLoad("$S/rando/seed.bin", &size);
+	return s_seedfile ? size : 0;
+}
 
-	if (!buf) {
-		return;
-	}
+static const u8 *seedBytes(u32 off, u32 len) { return s_seedfile + off; }
+static void seedClose(void) { free(s_seedfile); }
 
-	if (size < SEED_HEADER || memcmp(buf, "PDRS", 4) != 0 || rd16(buf + 4) != SEED_VERSION) {
-		RLOG("seed.bin is not a version %d seed - ignored", SEED_VERSION);
-		free(buf);
-		return;
-	}
-
-	s_difficulty = buf[6];
-	s_goal = buf[7];
-	s_seedflags = rd32(buf + 8);
-	s_seedlo = rd32(buf + 12);
-	s_seedhi = rd32(buf + 16);
-	memcpy(s_start, buf + 20, 3);
-	s_numbonus = buf[23] > 4 ? 4 : buf[23];
-	for (i = 0; i < s_numbonus; i++) {
-		s_bonus[i][0] = buf[24 + i * 2];
-		s_bonus[i][1] = buf[25 + i * 2];
-	}
-	s_numitems = rd16(buf + 32);
-	s_numplaces = rd16(buf + 34);
-
-	if (size < SEED_HEADER + (u32)s_numitems * SEED_ITEM_BYTES + (u32)s_numplaces * SEED_PLACE_BYTES) {
-		RLOG("seed.bin is cut short - ignored");
-		free(buf);
-		return;
-	}
-
+static s32 seedRoom(void)
+{
 	s_items = calloc(s_numitems ? s_numitems : 1, sizeof(*s_items));
 	s_places = calloc(s_numplaces ? s_numplaces : 1, sizeof(*s_places));
+	s_found = calloc((s_numitems + 31) / 32 + 1, sizeof(u32));
+	return 1;
+}
+#else
+static u32 seedOpen(void)
+{
+	const u8 *p = romBytes(0, 0x20);
+
+	if (p[0] != 'P' || p[1] != 'D' || p[2] != 'R' || p[3] != 'N') {
+		return 0;
+	}
+	s_romflags = ((const u32 *)p)[2];
+	return ((const u32 *)p)[1];
+}
+
+static const u8 *seedBytes(u32 off, u32 len) { return romBytes(RANDO_ROM_SEED + off, len); }
+static void seedClose(void) { }
+
+static s32 seedRoom(void)
+{
+	static struct randoitem items[N64_MAX_ITEMS];
+	static struct randoplace places[N64_MAX_PLACES];
+	static u32 foundbits[N64_MAX_ITEMS / 32 + 1];
+
+	s_items = items;
+	s_places = places;
+	s_found = foundbits;
+	return s_numitems <= N64_MAX_ITEMS && s_numplaces <= N64_MAX_PLACES;
+}
+#endif
+
+static void seedLoad(void)
+{
+	u32 size = seedOpen();
+	const u8 *p;
+	u32 tail;
+	s32 i;
+
+	if (!size) {
+		return;
+	}
+
+	p = seedBytes(0, SEED_HEADER);
+	if (size < SEED_HEADER || memcmp(p, "PDRS", 4) != 0 || rd16(p + 4) != SEED_VERSION) {
+		RLOG("the seed is not a version %d seed - ignored", SEED_VERSION);
+		seedClose();
+		return;
+	}
+
+	s_difficulty = p[6];
+	s_goal = p[7];
+	s_seedflags = rd32(p + 8);
+	s_seedlo = rd32(p + 12);
+	s_seedhi = rd32(p + 16);
+	memcpy(s_start, p + 20, 3);
+	s_numbonus = p[23] > 4 ? 4 : p[23];
+	for (i = 0; i < s_numbonus; i++) {
+		s_bonus[i][0] = p[24 + i * 2];
+		s_bonus[i][1] = p[25 + i * 2];
+	}
+	s_numitems = rd16(p + 32);
+	s_numplaces = rd16(p + 34);
+
+	if (size < SEED_HEADER + (u32)s_numitems * SEED_ITEM_BYTES + (u32)s_numplaces * SEED_PLACE_BYTES || !seedRoom()) {
+		RLOG("the seed is cut short or too big - ignored");
+		seedClose();
+		return;
+	}
 
 	for (i = 0; i < s_numitems; i++) {
-		const u8 *p = buf + SEED_HEADER + i * SEED_ITEM_BYTES;
 		struct randoitem *it = &s_items[i];
+		p = seedBytes(SEED_HEADER + i * SEED_ITEM_BYTES, SEED_ITEM_BYTES);
 		it->homestage = p[0];
 		it->kind = p[1];
 		it->homeidx = rd16(p + 2);
@@ -461,49 +756,54 @@ static void seedLoad(void)
 	}
 
 	for (i = 0; i < s_numplaces; i++) {
-		const u8 *p = buf + SEED_HEADER + s_numitems * SEED_ITEM_BYTES + i * SEED_PLACE_BYTES;
+		p = seedBytes(SEED_HEADER + s_numitems * SEED_ITEM_BYTES + i * SEED_PLACE_BYTES, SEED_PLACE_BYTES);
 		s_places[i].stage = p[0];
 		s_places[i].spottype = p[1];
 		s_places[i].spot = rd16(p + 2);
 		s_places[i].item = rd16(p + 4);
 	}
 
-	{
-		u32 tail = SEED_HEADER + s_numitems * SEED_ITEM_BYTES + s_numplaces * SEED_PLACE_BYTES;
-		if (size > tail) {
-			s_numloadout = buf[tail] > 4 ? 4 : buf[tail];
-			if (size >= tail + 1 + s_numloadout) {
-				memcpy(s_loadout, buf + tail + 1, s_numloadout);
-			} else {
-				s_numloadout = 0;
+	tail = SEED_HEADER + s_numitems * SEED_ITEM_BYTES + s_numplaces * SEED_PLACE_BYTES;
+	if (size > tail) {
+		p = seedBytes(tail, 5);
+		s_numloadout = p[0] > 4 ? 4 : p[0];
+		if (size >= tail + 1 + s_numloadout) {
+			memcpy(s_loadout, p + 1, s_numloadout);
+		} else {
+			s_numloadout = 0;
+		}
+		tail += 1 + s_numloadout;
+		if (size >= tail + 4) {
+			s_mirrormask = rd32(seedBytes(tail, 4));   /* mirror mode: one bit per solo stage index */
+			tail += 4;
+		}
+		if (size >= tail + 1) {
+			s32 n = seedBytes(tail, 1)[0];
+			for (i = 0; i < n && i < MAX_LOCKS && size >= tail + 1 + (i + 1) * 6; i++) {
+				p = seedBytes(tail + 1 + i * 6, 6);
+				s_locks[i].stage = p[0];
+				s_locks[i].bit = p[1];
+				s_locks[i].door = rd16(p + 2);
+				s_locks[i].item = rd16(p + 4);
 			}
-			tail += 1 + s_numloadout;
-			if (size >= tail + 4) {
-				s_mirrormask = rd32(buf + tail);   /* mirror mode: one bit per solo stage index */
-				tail += 4;
-			}
-			if (size >= tail + 1) {
-				s32 n = buf[tail];
-				for (i = 0; i < n && i < MAX_LOCKS && size >= tail + 1 + (i + 1) * 6; i++) {
-					const u8 *q = buf + tail + 1 + i * 6;
-					s_locks[i].stage = q[0];
-					s_locks[i].bit = q[1];
-					s_locks[i].door = rd16(q + 2);
-					s_locks[i].item = rd16(q + 4);
-				}
-				s_numlocks = i;
-			}
+			s_numlocks = i;
 		}
 	}
 
-	free(buf);
-	s_found = calloc((s_numitems + 31) / 32 + 1, sizeof(u32));
+	seedClose();
 	s_seedLoaded = 1;
 	saveLoad();
+#ifdef PLATFORM_N64
+	for (i = 0; i < s_numitems && (s_romflags & ROMFLAG_FOUND); i++) {
+		s_found[i >> 5] |= 1u << (i & 31);
+	}
+#endif
 	if ((s_runflags & RUN_STARTED) && !(s_runflags & RUN_FINISHED)) {
 		timerStart();   /* a run in progress: the game being open counts */
 	}
+#ifndef PLATFORM_N64
 	atexit(saveAtExit);
+#endif
 	{
 		s32 have = 0, beaten = 0;
 		for (i = 0; i < s_numitems; i++) {
@@ -515,17 +815,19 @@ static void seedLoad(void)
 		runLog("=== seed %08x%08x loaded (difficulty %d, %d items). Items found %d, levels beaten %d", s_seedhi, s_seedlo,
 				s_difficulty, s_numitems, have, beaten);
 	}
-#endif
 }
 
 s32 randoActive(void)
 {
 	if (!s_checked) {
 		s_checked = 1;
-#ifndef PLATFORM_N64
-		const char *force = getenv("PD_RANDO");
 		seedLoad();
-		s_active = s_seedLoaded || (force && force[0] == '1');
+		s_active = s_seedLoaded;
+#ifndef PLATFORM_N64
+		{
+			const char *force = getenv("PD_RANDO");
+			s_active |= force && force[0] == '1';
+		}
 #endif
 		RLOG("%s", s_active ? "on" : "off");
 	}
@@ -535,7 +837,9 @@ s32 randoActive(void)
 /* The goal: every Skedar letter found (letters goal) or every other level
  * beaten (all goal). Seeds and saves come next; PD_RANDO_GOAL=1 forces it. */
 static s32 found(s32 i);
+#ifndef PLATFORM_N64
 static void unlockDump(void);
+#endif
 
 static s32 goalMet(void)
 {
@@ -860,6 +1164,26 @@ static void retagCommand(u8 *cmd, s32 type, void *vctx)
 	}
 }
 
+/* scratch memory while a level's list is rebuilt, zeroed. N64: from the level's
+ * own pool, so it's only given back when the level ends (about 10 KB). */
+static void *scratch(u32 bytes)
+{
+#ifndef PLATFORM_N64
+	return calloc(1, bytes ? bytes : 1);
+#else
+	void *p = mempAlloc(ALIGN16(bytes + 1), MEMPOOL_STAGE);
+	memset(p, 0, bytes);
+	return p;
+#endif
+}
+
+static void scratchFree(void *p)
+{
+#ifndef PLATFORM_N64
+	free(p);
+#endif
+}
+
 static void patchItems(s32 stagenum)
 {
 	u32 *p = g_StageSetup.props;
@@ -882,12 +1206,12 @@ static void patchItems(s32 stagenum)
 		n++;
 	}
 
-	orig = malloc((n + 1) * sizeof(*orig));
-	placeOf = malloc(n * sizeof(s16));
-	homeAt = malloc(n * sizeof(s16));
-	killLink = calloc(n, 1);
-	homeNew = malloc(s_numitems * sizeof(s16));
-	appendedAt = malloc(s_numitems * sizeof(s16));
+	orig = scratch((n + 1) * sizeof(*orig));
+	placeOf = scratch(n * sizeof(s16));
+	homeAt = scratch(n * sizeof(s16));
+	killLink = scratch(n);
+	homeNew = scratch(s_numitems * sizeof(s16));
+	appendedAt = scratch(s_numitems * sizeof(s16));
 
 	p = g_StageSetup.props;
 	for (i = 0; i <= n; i++) {
@@ -910,9 +1234,16 @@ static void patchItems(s32 stagenum)
 		}
 	}
 
+#ifndef PLATFORM_N64
 	if (!s_placeIdx) {
 		s_placeIdx = malloc((s_numplaces + 1) * sizeof(s16));
 	}
+#else
+	{
+		static s16 placeidx[N64_MAX_PLACES];
+		s_placeIdx = placeidx;
+	}
+#endif
 
 	for (j = 0; j < s_numplaces; j++) {
 		struct randoplace *pl = &s_places[j];
@@ -976,8 +1307,8 @@ static void patchItems(s32 stagenum)
 		u8 used[256], gives[256];
 		s32 nt = 0xfe;
 
-		tagOf = malloc(n * sizeof(s16));
-		tagCmd = malloc(n * sizeof(s16));
+		tagOf = scratch(n * sizeof(s16));
+		tagCmd = scratch(n * sizeof(s16));
 		memset(used, 0, sizeof(used));
 		memset(gives, 0, sizeof(gives));
 		for (i = 0; i < n; i++) {
@@ -1239,14 +1570,14 @@ static void patchItems(s32 stagenum)
 		RLOG("script commands retargeted: %d%s", ctx.patched, rescueCoats ? " (Rescue lab coats: 1 shuffled, 4 removed)" : "");
 	}
 
-	free(orig);
-	free(placeOf);
-	free(homeAt);
-	free(killLink);
-	free(homeNew);
-	free(appendedAt);
-	free(tagOf);
-	free(tagCmd);
+	scratchFree(orig);
+	scratchFree(placeOf);
+	scratchFree(homeAt);
+	scratchFree(killLink);
+	scratchFree(homeNew);
+	scratchFree(appendedAt);
+	scratchFree(tagOf);
+	scratchFree(tagCmd);
 }
 
 /* ------------------------------------------------------------ hooks */
@@ -1369,10 +1700,10 @@ void randoPatchSetup(s32 stagenum)
 	if (dump && dump[0] == '1' && !g_Vars.normmplayerisrunning) {
 		propDump(stagenum);
 	}
-#endif
 	if (getenv("PD_RANDO_UNLOCKDUMP")) {
 		unlockDump();
 	}
+#endif
 	if (s_visit >= 0) {
 		visitLeave();
 	}
@@ -1873,9 +2204,11 @@ static void carryTick(void)
 	snapshot();
 	before = s_carry;
 	commit(0);
+#ifndef PLATFORM_N64
 	if (memcmp(&before, &s_carry, sizeof(before)) != 0) {
 		saveWrite();
 	}
+#endif   /* (N64: saveTick, a little at a time) */
 }
 
 s32 randoJpAutoAim(void)
@@ -1929,6 +2262,72 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 	return 0;
 }
 
+#ifdef PLATFORM_N64
+/* A few seconds into play: without the save chip say so once (nothing found
+ * would survive switching off); test ROMs log that the level runs. */
+static void n64StartCheck(void)
+{
+	static s32 told;
+
+	if (!s_seedLoaded || s_visit < 0 || !s_playerReady || g_Vars.lvframe60 < 300) {
+		return;
+	}
+	if (!told && !eepReady()) {
+		hudmsgCreateWithFlags("No 16K EEPROM: progress can't be saved.\n", HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ALLOWDUPES);
+	}
+	told = 1;
+	if ((s_romflags & ROMFLAG_LOG) && s_checkedVisit != s_visit) {
+		s_checkedVisit = s_visit;
+		RLOG("check: 5 s of play on %s, %d bytes of the level pool free", s_stagenames[s_visit],
+				(s32)mempGetPoolFree(MEMPOOL_STAGE, MEMBANK_EXPANSION));
+	}
+}
+
+/* main.c, test ROMs: the level to boot into instead of the title */
+void randoBootStage(s32 *stagenum)
+{
+	randoActive();
+	if (s_romflags & ROMFLAG_BOOT) {
+		const u8 *p = romBytes(0, 0x20);
+		*stagenum = p[12];
+		g_MissionConfig.stagenum = p[12];
+		g_MissionConfig.difficulty = p[13];
+		g_MissionConfig.stageindex = soloIndexOfStage(p[12]);
+		lvSetDifficulty(p[13]);
+	}
+}
+
+s32 randoTimerWanted(void) { return (s_romflags & ROMFLAG_TIMER) != 0; }
+
+/* gamefileLoadDefaults, a new agent: the launcher's N64 settings (n64rom.py
+ * settings_bytes: at 0x10 "S", control style, u16 on/off bits) */
+void randoDefaultSettings(struct gamefile *file)
+{
+	static const u8 flags[] = {
+		GAMEFILEFLAG_P1_FORWARDPITCH, GAMEFILEFLAG_P1_AUTOAIM, GAMEFILEFLAG_P1_AIMCONTROL, GAMEFILEFLAG_P1_SIGHTONSCREEN,
+		GAMEFILEFLAG_P1_LOOKAHEAD, GAMEFILEFLAG_P1_AMMOONSCREEN, GAMEFILEFLAG_P1_HEADROLL, GAMEFILEFLAG_P1_SHOWGUNFUNCTION,
+		GAMEFILEFLAG_P1_ALWAYSSHOWTARGET, GAMEFILEFLAG_P1_SHOWZOOMRANGE, GAMEFILEFLAG_P1_SHOWMISSIONTIME,
+		GAMEFILEFLAG_SCREENSIZE_WIDE, GAMEFILEFLAG_SCREENSIZE_CINEMA, GAMEFILEFLAG_SCREENRATIO, GAMEFILEFLAG_HIRES,
+	};
+	const u8 *p;
+	u32 bits;
+	s32 i;
+
+	if (!randoActive()) {
+		return;
+	}
+	p = romBytes(0x10, 16);
+	if (p[0] != 'S') {
+		return;
+	}
+	bits = ((u32)p[2] << 8) | p[3];
+	optionsSetControlMode(4, p[1]);   /* player 1's, as gamefileLoadDefaults has it */
+	for (i = 0; i < ARRAYCOUNT(flags); i++) {
+		pakSetBitflag(flags[i], file->flags, (bits >> i) & 1);
+	}
+}
+#endif
+
 void randoTick(void)
 {
 #ifndef PLATFORM_N64
@@ -1946,6 +2345,10 @@ void randoTick(void)
 	}
 	carryTick();
 
+#ifdef PLATFORM_N64
+	saveTick();
+	n64StartCheck();
+#endif
 #ifndef PLATFORM_N64
 	{
 		/* test: PD_RANDO_TESTCARRY=<stage> (hex). Two visits, then Defection: changes
@@ -2162,15 +2565,15 @@ static void mirrorStageStart(s32 stagenum)
 	s32 k = soloIndexOfStage(stagenum);
 	s32 was = s_mirrorNow;
 
-	s_mirrorNow = s_seedLoaded && !g_Vars.normmplayerisrunning && k >= 0 && ((s_mirrormask >> k) & 1);
 #ifndef PLATFORM_N64
+	s_mirrorNow = s_seedLoaded && !g_Vars.normmplayerisrunning && k >= 0 && ((s_mirrormask >> k) & 1);
 	{
 		const char *force = getenv("PD_RANDO_MIRROR");   /* test: 1 forces it on, 0 off */
 		if (force && !g_Vars.normmplayerisrunning && k >= 0) {
 			s_mirrorNow = force[0] == '1';
 		}
 	}
-#endif
+#endif   /* the N64 draws every level as it is: only the PC renderer can flip the picture */
 	if (s_mirrorNow || was) {
 		RLOG("mirror mode: %s", s_mirrorNow ? "MIRRORED" : "normal");
 	}
@@ -2190,11 +2593,13 @@ s32 randoMirrorInputOn(void)
 
 static Gfx *mirrorCmd(Gfx *gdl, u32 on)
 {
+#ifndef PLATFORM_N64
 	if (randoMirrorOn()) {
 		gdl->words.w0 = (u32)G_MIRROR_EXT << 24;
 		gdl->words.w1 = on;
 		gdl++;
 	}
+#endif
 	return gdl;
 }
 
@@ -2306,7 +2711,7 @@ s32 randoRunTimer(char *out, s32 size)
 {
 	u32 ms, h, m, sec, tenth;
 
-	if (!randoActive() || !s_seedLoaded || !(s_runflags & RUN_STARTED)) {
+	if (!randoActive() || !s_seedLoaded || !(s_runflags & RUN_STARTED) || s_listPage) {
 		return 0;
 	}
 	timerFold();
@@ -2321,6 +2726,240 @@ s32 randoRunTimer(char *out, s32 size)
 		snprintf(out, size, "%u:%02u.%u", m, sec, tenth);
 	}
 	return (s_runflags & RUN_FINISHED) ? 2 : 1;
+}
+
+/* ------------------------------------------------------------ item list
+ *
+ * L (N64) or I (PC) in any menu, the pause menu too: every item found so far.
+ * Select goes to the next page (closes after the last), back to the previous
+ * one. The menu underneath gets no input while it's open. */
+#define LIST_MAX   160
+#define LIST_LINE  10
+
+static s32 s_listPages = 1;
+static s32 s_listSeen;          /* frames since a menu last asked */
+
+/* menu.c, every frame a menu is open; 1: this frame's input was the list's */
+s32 randoListInput(s32 toggle, s32 next, s32 prev)
+{
+	if (!randoActive() || !s_seedLoaded || g_Vars.normmplayerisrunning) {
+		s_listPage = 0;
+		return 0;
+	}
+	s_listSeen = 0;
+	if (s_listPage == 0) {
+		s_listPage = toggle ? 1 : 0;
+		return s_listPage;
+	}
+	if (toggle) {
+		s_listPage = 0;
+	} else if (next) {
+		s_listPage = s_listPage < s_listPages ? s_listPage + 1 : 0;
+	} else if (prev) {
+		s_listPage--;
+	}
+	return 1;
+}
+
+/* "the Defense clearance" -> "Defense clearance" */
+static const char *listName(s32 k)
+{
+	static const char *const articles[] = { "the ", "an ", "a " };
+	const char *name = s_items[k].name;
+	s32 i, j;
+
+	for (i = 0; i < ARRAYCOUNT(articles); i++) {
+		for (j = 0; articles[i][j] && name[j] == articles[i][j]; j++) {
+		}
+		if (!articles[i][j]) {
+			return name + j;
+		}
+	}
+	return name;
+}
+
+static s32 listCompare(const char *a, const char *b)
+{
+	while (*a && *b) {
+		s32 x = *a >= 'a' && *a <= 'z' ? *a - 32 : *a;
+		s32 y = *b >= 'a' && *b <= 'z' ? *b - 32 : *b;
+		if (x != y) {
+			return x - y;
+		}
+		a++;
+		b++;
+	}
+	return (u8)*a - (u8)*b;
+}
+
+static Gfx *listText(Gfx *gdl, s32 x, s32 y, char *text, u32 colour)
+{
+	return textRender(gdl, &x, &y, text, g_CharsHandelGothicSm, g_FontHandelGothicSm, colour, 0x00000080,
+			viGetWidth(), viGetHeight(), 0, 0);
+}
+
+/* `line` = name, "x3" after it when there are more, cut to fit `width` */
+static void listEntry(char *line, s32 size, const char *name, s32 n, s32 width)
+{
+	s32 len = strlen(name), keep = len, h, w;
+
+	do {
+		s32 i;
+		for (i = 0; i < keep && i < size - 10; i++) {
+			line[i] = name[i];
+		}
+		line[i] = '\0';
+		if (line[0] >= 'a' && line[0] <= 'z') {
+			line[0] -= 32;
+		}
+		if (keep < len) {
+			line[i++] = '.';
+			line[i++] = '.';
+			line[i] = '\0';
+		}
+		if (n > 1) {
+			snprintf(line + i, size - i, " x%d", n);
+		}
+		textMeasure(&h, &w, line, g_CharsHandelGothicSm, g_FontHandelGothicSm, 0);
+	} while (w > width && --keep > 4);
+}
+
+static Gfx *listRect(Gfx *gdl, s32 x1, s32 y1, s32 x2, s32 y2, u32 colour)
+{
+	gDPPipeSync(gdl++);
+	gdl = text0f153a34(gdl, x1 * g_ScaleX, y1, x2 * g_ScaleX, y2, colour);
+	gDPPipeSync(gdl++);
+	return gdl;
+}
+
+/* lv.c, on top of everything */
+Gfx *randoListRender(Gfx *gdl)
+{
+	static s16 shown[LIST_MAX];      /* an item each, by name; alike ones once */
+	static u8 count[LIST_MAX];
+	static char line[64];
+	s32 w, h, x1, x2, y1, y2;
+	s32 i, j, k, n = 0, total = 0, letters = 0, have = 0, rows, cols, per, first, top;
+
+#ifdef PLATFORM_N64
+	if (s_romflags & ROMFLAG_LIST) {
+#else
+	if (s_seedLoaded && getenv("PD_RANDO_LIST")) {
+#endif
+		s_listPage = 1 + g_Vars.lvframe60 / 300 % s_listPages;   /* test: always open, page by page */
+		s_listSeen = 0;
+	}
+	if (s_listPage == 0) {
+		return gdl;
+	}
+	if (++s_listSeen > 3) {          /* the menu is gone */
+		s_listPage = 0;
+		return gdl;
+	}
+	if (!g_CharsHandelGothicSm || !g_FontHandelGothicSm) {
+		return gdl;
+	}
+
+#ifdef PLATFORM_N64
+	g_ScaleX = g_ViRes == VIRES_HI ? 2 : 1;   /* hi-res is twice as wide, not as high */
+#endif
+	w = viGetWidth() / g_ScaleX;
+	h = viGetHeight();
+	x1 = w / 14;
+	x2 = w - x1;
+	y1 = h / 14;
+	y2 = h - y1;
+
+	for (k = 0; k < s_numitems; k++) {
+		const char *name;
+
+		if (s_items[k].kind == RKIND_LETTER) {
+			letters++;
+			have += found(k);
+			continue;
+		}
+		if (!found(k) || s_items[k].objtype == OBJTYPE_SHIELD || s_items[k].objtype == OBJTYPE_AMMOCRATE) {
+			continue;                /* body armor and ammo are used up */
+		}
+		total++;
+		name = listName(k);
+		for (i = 0; i < n && listCompare(listName(shown[i]), name) < 0; i++) {
+		}
+		if (i < n && listCompare(listName(shown[i]), name) == 0) {
+			count[i]++;
+			continue;
+		}
+		if (n < LIST_MAX) {
+			for (j = n++; j > i; j--) {
+				shown[j] = shown[j - 1];
+				count[j] = count[j - 1];
+			}
+			shown[i] = k;
+			count[i] = 1;
+		}
+	}
+
+	gdl = text0f153628(gdl);
+	gdl = listRect(gdl, x1, y1, x2, y2, 0x000014e0);
+	gdl = listRect(gdl, x1, y1 + 15, x2, y1 + 16, 0x00a0ffa0);
+	snprintf(line, sizeof(line), "Items Found: %d", total + have);
+	gdl = listText(gdl, x1 + 7, y1 + 4, line, 0x8fffffff);
+	top = y1 + 21;
+
+	if (letters > 0 && s_goal == 0) {
+		snprintf(line, sizeof(line), "Skedar Letters: %d/%d", have, letters);
+		gdl = listText(gdl, x1 + 7, top, line, 0xffe066ff);
+		for (k = 0; k < s_numitems; k++) {
+			if (s_items[k].kind == RKIND_LETTER) {
+				s32 x = x1 + 130 + s_items[k].arg * 14;
+				char one[2];
+
+				gdl = listRect(gdl, x, top + 9, x + 10, top + 10, found(k) ? 0xffe066ff : 0x707070ff);
+				if (found(k)) {
+					for (j = 0; s_items[k].name[j + 1]; j++) {
+					}
+					one[0] = s_items[k].name[j];
+					one[1] = '\0';
+					gdl = listText(gdl, x + 2, top, one, 0xffe066ff);
+				}
+			}
+		}
+		top += 15;
+	}
+
+	rows = (y2 - top - LIST_LINE - 6) / LIST_LINE;
+	if (rows < 1) {
+		rows = 1;
+	}
+	cols = n > rows ? 2 : 1;
+	per = rows * cols;
+	s_listPages = n > 0 ? (n + per - 1) / per : 1;
+	if (s_listPage > s_listPages) {
+		s_listPage = s_listPages;
+	}
+	first = (s_listPage - 1) * per;
+
+	if (n == 0) {
+		gdl = listText(gdl, x1 + 7, top, "Nothing yet.", 0xc0c0c0ff);
+	}
+	for (i = 0; i < per && first + i < n; i++) {
+		listEntry(line, sizeof(line), listName(shown[first + i]), count[first + i], (x2 - x1 - 7) / cols - 5);
+		gdl = listText(gdl, x1 + 7 + (i / rows) * ((x2 - x1 - 7) / cols), top + (i % rows) * LIST_LINE, line, 0xf0f0f0ff);
+	}
+
+	if (s_listPages > 1) {
+		snprintf(line, sizeof(line), "Page %d/%d", s_listPage, s_listPages);
+		gdl = listText(gdl, x2 - 52, y1 + 4, line, 0xa0a0a0ff);
+	}
+#ifdef PLATFORM_N64
+	gdl = listText(gdl, x1 + 7, y2 - LIST_LINE - 2, s_listPages > 1 ? "A: Next Page   B: Previous Page   L: Close" : "L: Close", 0xa0a0a0ff);
+#else
+	gdl = listText(gdl, x1 + 7, y2 - LIST_LINE - 2, s_listPages > 1 ? "Enter: Next Page   Esc: Previous Page   I: Close" : "I: Close", 0xa0a0a0ff);
+#endif
+#ifdef PLATFORM_N64
+	g_ScaleX = 1;
+#endif
+	return text0f153780(gdl);
 }
 
 /* ------------------------------------------------------------ level unlocks */
@@ -2535,9 +3174,7 @@ void randoStageCompleted(s32 stageindex, s32 secs)
 			&& !(s_runflags & RUN_FINISHED)) {
 		timerFold();
 		s_runflags |= RUN_FINISHED;   /* the seed is done: the timer stops (and turns green) */
-#ifndef PLATFORM_N64
 		s_timerLive = 0;
-#endif
 		runLog("*** SKEDAR RUINS BEATEN: seed finished [run %d s]", (s32)(s_runms / 1000));
 	}
 	saveWrite();

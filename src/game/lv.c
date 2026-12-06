@@ -1838,6 +1838,7 @@ Gfx *lvRender(Gfx *gdl)
 	if (videoGetDisplayFPS()) {
 		gdl = lvRenderFPS(gdl);
 	}
+	gdl = randoListRender(gdl);
 	gdl = lvRenderRunTimer(gdl, videoGetDisplayFPS());
 #endif
 

@@ -4,16 +4,13 @@
                                   [--placement original|anywhere] [--goal letters|all]
                                   [--no-bonus] [--ammo-crates] [--race CODE] [--out data/rando]
 
-Writes <out>/seed.json (the game will read a binary seed later) and
+Writes <out>/seed.bin (read by the game, randomizer/seedfile.py), seed.json and
 <out>/spoiler-<code>.txt. Every seed is played through on paper before it is
 written: the run must be able to beat every level and the goal from nothing.
 
 Placement is an "assumed fill": progression items are placed one at a time,
 each only where it could be reached while assuming every item still unplaced
 is already owned, so circular locks are impossible by construction.
-
-Status (11-28): original-locations mode works end to end. Anywhere mode needs
-hiding spots (pad positions/rooms from the ROM) and is not built yet.
 """
 
 import argparse
@@ -84,8 +81,8 @@ class GenerationError(Exception):
 
 @dataclass(frozen=True)
 class Settings:
-    """Same settings as the GoldenEye randomizer; the ones not wired yet are kept
-    so race codes keep their layout (every GoldenEye setting, same defaults)."""
+    """The GoldenEye randomizer's settings, with the same defaults and the same place
+    in race codes, plus Perfect Dark's own."""
     difficulty: str = "agent"
     bonus: bool = True
     tier: str = "easy"
@@ -636,8 +633,7 @@ def spoiler(result):
 
 
 def describe(settings):
-    """The settings in one line, for the launcher's current-seed box. Only the
-    ones the game already acts on: the others can't be changed yet."""
+    """The settings in one line, for the launcher's current-seed box."""
     s = settings
     onoff = lambda b: "on" if b else "off"
     return (f"{DIFF_LABELS[s.difficulty]}, "
@@ -652,6 +648,11 @@ def describe(settings):
             + ("JP body armors, " if s.jp_armor else "") + ("JP auto-aim, " if s.jp_autoaim else "") +
             f"special missions {onoff(s.bonus)}, "
             f"goal: {GOAL_LABELS[s.goal][:1].lower()}{GOAL_LABELS[s.goal][1:]}")
+
+
+def seed_bytes(result):
+    from . import seedfile
+    return seedfile.pack(result, json.load(open(WORLD, encoding="utf-8")))
 
 
 def write(result, out):

@@ -98,7 +98,8 @@ def spec(item, world):
     return (OBJTYPES[kind], weaponnum, value(a[0]), value(a[1]), maxdamage, flags, flags2, flags3, extra)
 
 
-def write(path, result, world):
+def pack(result, world):
+    """The seed file's bytes (the game's seed.bin; the same bytes go into an N64 ROM)."""
     s = result["settings"]
     placement = result["placement"]
     used = []
@@ -151,5 +152,10 @@ def write(path, result, world):
     out += bytes([len(locks)])
     for lv, door, bit in locks:
         out += struct.pack("<BBHH", stage(lv), bit.bit_length() - 1, door, index[f"newkey_{lv}"])
-    Path(path).write_bytes(bytes(out))
     return bytes(out)
+
+
+def write(path, result, world):
+    blob = pack(result, world)
+    Path(path).write_bytes(blob)
+    return blob

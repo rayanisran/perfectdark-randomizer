@@ -18,9 +18,10 @@ import tkinter as tk
 import webbrowser
 from pathlib import Path
 from tkinter import font as tkfont
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
 from . import generate as gen
+from . import n64rom
 from . import stats as runstats
 from . import updater
 from .version import RELEASE
@@ -426,13 +427,15 @@ class Launcher(tk.Tk):
 
         cur = ttk.LabelFrame(self, text="Current seed")
         cur.grid(row=2, column=0, sticky="nsew", padx=8, pady=2)
-        cur.columnconfigure(3, weight=1)
+        cur.columnconfigure(4, weight=1)
         ttk.Label(cur, textvariable=self.status, justify="left", wraplength=WRAP).grid(
             row=0, column=0, columnspan=6, sticky="w", padx=8, pady=(2, 4))
         ttk.Button(cur, text="Copy race code", command=self.copy_code).grid(row=1, column=0, sticky="w", padx=(8, 4), pady=(0, 6))
         ttk.Button(cur, text="Spoiler log...", command=self.open_spoiler).grid(row=1, column=1, sticky="w", padx=(0, 4), pady=(0, 6))
-        ttk.Button(cur, text="Load N64 ROM", state="disabled").grid(row=1, column=2, sticky="w", padx=(0, 4), pady=(0, 6))
-        ttk.Button(cur, text="Stats", command=self.open_stats).grid(row=1, column=3, sticky="w", pady=(0, 6))
+        ttk.Button(cur, text="Save Seed as ROM", command=self.make_n64_rom).grid(row=1, column=2, sticky="w", padx=(0, 4), pady=(0, 6))
+        ttk.Button(cur, text="N64 Controller Settings...", command=self.open_n64_settings).grid(
+            row=1, column=3, sticky="w", padx=(0, 4), pady=(0, 6))
+        ttk.Button(cur, text="Stats", command=self.open_stats).grid(row=1, column=4, sticky="w", pady=(0, 6))
         ttk.Button(cur, text="PLAY", command=self.play).grid(row=1, column=5, sticky="e", padx=8, pady=(0, 6))
 
         note = ("Each level opens when you find its clearance, or when you beat the level before it.\n"
@@ -794,6 +797,117 @@ class Launcher(tk.Tk):
             else:
                 subprocess.Popen(["xdg-open", str(path)])
 
+    def make_n64_rom(self):
+        """The current seed as an N64 ROM (flash cart or emulator): the base ROM
+        from randomizer/n64/build_base.sh plus this seed."""
+        code, _ = self.current()
+        if not code:
+            messagebox.showinfo(APP_TITLE, "Generate a seed or load a race code first.")
+            return
+        try:
+            seed, settings = gen.parse_race_code(code)
+        except (ValueError, IndexError):
+            messagebox.showerror(APP_TITLE, "The current seed was made by a different randomizer version.")
+            return
+        prefs = self.load_prefs()
+        base = n64rom.find_base(self.root) or n64rom.find_base(self.root.parent)
+        if base is None and prefs.get("n64_base") and Path(prefs["n64_base"]).exists():
+            base = Path(prefs["n64_base"])
+        if base is None:
+            if not messagebox.askokcancel(
+                    APP_TITLE, f"Pick the N64 base ROM ({n64rom.BASE_NAME}).\n\nIt's built once from your own Perfect "
+                               "Dark ROM with randomizer/n64/build_base.sh (Linux or WSL), see the README."):
+                return
+            picked = filedialog.askopenfilename(title="N64 base ROM", filetypes=[("N64 ROM", "*.z64")])
+            if not picked:
+                return
+            base = Path(picked)
+        out = filedialog.asksaveasfilename(title="Save the N64 ROM", defaultextension=".z64",
+                                           initialfile=f"perfectdark-rando-{code}.z64",
+                                           filetypes=[("N64 ROM", "*.z64")])
+        if not out:
+            return
+        emulator = prefs.get("n64_for") == "emulator"
+        self.config(cursor="watch")
+        self.update()
+        try:
+            if Path(out).exists() and Path(out).samefile(base):
+                raise ValueError("that would overwrite the base ROM, pick another name")
+            rom = n64rom.patch(base.read_bytes(), gen.seed_bytes(gen.generate(seed, settings)),
+                               settings=prefs.get("n64_settings"), timer=self.show_timer.get(), emulator=emulator)
+            Path(out).write_bytes(rom)
+        except (gen.GenerationError, ValueError, OSError) as e:
+            messagebox.showerror(APP_TITLE, f"Could not make the N64 ROM: {e}")
+            return
+        finally:
+            self.config(cursor="")
+        self.save_prefs(n64_base=str(base))
+        messagebox.showinfo(APP_TITLE, f"Saved {out}\n\nExperimental, not yet tested on a real N64. It needs an "
+                                       "Expansion Pak, and the save type set to EEPROM 16K. Items don't glow and "
+                                       "levels aren't mirrored on the N64.")
+
+    def open_n64_settings(self):
+        """The options a new agent starts with on the N64 (rando.c randoDefaultSettings)."""
+        prefs = self.load_prefs()
+        cur = {**n64rom.N64_DEFAULTS, **(prefs.get("n64_settings") or {})}
+        win = tk.Toplevel(self)
+        win.title("N64 Controller Settings")
+        win.resizable(False, False)
+        win.transient(self)
+        frame = ttk.Frame(win, padding=10)
+        frame.grid(row=0, column=0, sticky="nsew")
+        v = {k: tk.BooleanVar(value=x) if isinstance(x, bool) else tk.StringVar(value=x)
+             for k, x in cur.items() if k in n64rom.N64_DEFAULTS}
+        made_for = tk.StringVar(value=prefs.get("n64_for", "cart"))
+        row = 0
+
+        def radios(text, var, options):
+            nonlocal row
+            ttk.Label(frame, text=text).grid(row=row, column=0, sticky="w", padx=(0, 10), pady=3)
+            box = ttk.Frame(frame)
+            box.grid(row=row, column=1, sticky="w")
+            for i, (name, value) in enumerate(options):
+                ttk.Radiobutton(box, text=name, variable=var, value=value).pack(side="left", padx=(8 if i else 0, 0))
+            row += 1
+
+        for key, name, values in (("control", "Control style", n64rom.CONTROL_STYLES), ("screen", "Screen", n64rom.SCREENS)):
+            ttk.Label(frame, text=name).grid(row=row, column=0, sticky="w", padx=(0, 10), pady=3)
+            ttk.Combobox(frame, textvariable=v[key], values=values, state="readonly", width=16).grid(row=row, column=1, sticky="w")
+            row += 1
+        radios("Ratio", v["ratio_16_9"], [("Normal", False), ("16:9", True)])
+        radios("Resolution", v["hires"], [("Normal", False), ("Hi-res", True)])
+        radios("Aim control", v["aim_toggle"], [("Hold", False), ("Toggle", True)])
+        box = ttk.Frame(frame)
+        box.grid(row=row, column=0, columnspan=2, sticky="w", pady=(4, 0))
+        row += 1
+        for i, (key, name) in enumerate((
+                ("auto_aim", "Auto-aim"), ("sight", "Sight on screen"), ("ammo", "Ammo on screen"),
+                ("look_ahead", "Look ahead"), ("head_roll", "Head roll"), ("gun_function", "Show gun function"),
+                ("show_target", "Always show target"), ("zoom_range", "Show zoom range"),
+                ("mission_time", "Show mission time"), ("look_reverse", "Reverse pitch"))):
+            ttk.Checkbutton(box, text=name, variable=v[key]).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 14), pady=1)
+        radios("ROM for", made_for, [("Flash cart", "cart"), ("Emulator", "emulator")])
+        ttk.Label(frame, text="Every new agent starts with these.\nApplies to the next ROM you make with Save Seed as ROM.",
+                  foreground=NOTE, justify="left").grid(row=row, column=0, columnspan=2, sticky="w", pady=(8, 4))
+        row += 1
+
+        def reset():
+            for key, var in v.items():
+                var.set(n64rom.N64_DEFAULTS[key])
+            made_for.set("cart")
+
+        def save():
+            self.save_prefs(n64_settings={key: var.get() for key, var in v.items()}, n64_for=made_for.get())
+            win.destroy()
+
+        buttons = ttk.Frame(frame)
+        buttons.grid(row=row, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+        ttk.Button(buttons, text="Reset", command=reset).pack(side="left")
+        ttk.Button(buttons, text="Cancel", command=win.destroy).pack(side="right")
+        ttk.Button(buttons, text="Save", command=save).pack(side="right", padx=(0, 6))
+        win.grab_set()
+        return win
+
     def play(self):
         exe = self.root / exe_name()
         if not exe.exists():
@@ -813,7 +927,7 @@ class Launcher(tk.Tk):
         run = self.run_stats()
         self._finished_before_play = bool(run and run[0].finished_at is not None)
         env = dict(os.environ, PD_RANDO_TIMER="1" if self.show_timer.get() else "0")
-        self.game = subprocess.Popen([str(exe)], cwd=str(self.root), env=env)
+        self.game = subprocess.Popen([str(exe), "--portable"], cwd=str(self.root), env=env)
 
 
 def selftest(path):

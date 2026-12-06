@@ -46,5 +46,13 @@ struct prop;
 u32 randoGlow(struct prop *prop);
 Gfx *randoGlowBegin(Gfx *gdl, u32 tint);
 Gfx *randoGlowEnd(Gfx *gdl, u32 tint);
+s32 randoListInput(s32 toggle, s32 next, s32 prev);
+Gfx *randoListRender(Gfx *gdl);
+#ifdef PLATFORM_N64
+void randoBootStage(s32 *stagenum);
+s32 randoTimerWanted(void);
+struct gamefile;
+void randoDefaultSettings(struct gamefile *file);
+#endif
 
 #endif

@@ -1,0 +1,30 @@
+# The randomizer's Linux download, built on demand. Publishing is a separate
+# step: download the artifact, test it, then randomizer/release.py.
+name: Linux package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake patchelf libsdl2-dev zlib1g-dev libgl1-mesa-dev python3-venv python3-tk
+          /usr/bin/python3 -m venv .venv
+          .venv/bin/pip install pyinstaller certifi
+      - name: Build the game
+        run: cmake -G"Unix Makefiles" -Bbuild . && cmake --build build -j4
+      - name: Package
+        run: .venv/bin/python -m randomizer.package
+      - name: Launcher self-test
+        run: |
+          "dist/_launcher-build/dist/Perfect Dark Randomizer" --selftest result.txt
+          cat result.txt && grep -q ^ok result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-package
+          path: dist/PerfectDark-Randomizer-*.tar.gz

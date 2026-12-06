@@ -1,0 +1,769 @@
+diff --git a/Makefile b/Makefile
+index d459b90..40c97de 100644
+--- a/Makefile
++++ b/Makefile
+@@ -57,7 +57,7 @@ PAL = 0
+ 
+ ROMALLOCATION_DATA = 0x015000
+ ROMALLOCATION_LIB  = 0x038800
+-ROMALLOCATION_GAME = 0x144ee0
++ROMALLOCATION_GAME = 0x134000
+ 
+ # ROM_SIZE - The desired ROM size in megabytes.
+ #
+@@ -175,7 +175,7 @@ ifeq ($(DEBUG),1)
+     DEFINES := $(DEFINES) DEBUG=1
+ endif
+ 
+-C_DEFINES := $(foreach d,$(DEFINES),-D$(d))
++C_DEFINES := $(foreach d,$(DEFINES),-D$(d)) -DPLATFORM_N64=1
+ AS_DEFINES := $(foreach d,$(DEFINES),--defsym $(d)) --defsym _LANGUAGE_ASSEMBLY=1
+ 
+ A_DIR := src/assets/$(ROMID)
+diff --git a/ld/gamefiles.ntsc-final.inc b/ld/gamefiles.ntsc-final.inc
+index 6dd4c86..8be5acf 100644
+--- a/ld/gamefiles.ntsc-final.inc
++++ b/ld/gamefiles.ntsc-final.inc
+@@ -227,4 +227,5 @@
+ 	build/ROMID/game/training.o (section); \
+ 	build/ROMID/game/trainingmenus.o (section); \
+ 	build/ROMID/game/modeldef.o (section); \
+-	build/ROMID/game/game_1a78b0.o (section);
++	build/ROMID/game/game_1a78b0.o (section); \
++	build/ROMID/game/rando.o (section);
+diff --git a/src/game/chr.c b/src/game/chr.c
+index 1c49016..2e0856b 100644
+--- a/src/game/chr.c
++++ b/src/game/chr.c
+@@ -2,6 +2,7 @@
+ #include "lib/sched.h"
+ #include "constants.h"
+ #include "game/bondmove.h"
++#include "game/rando.h"
+ #include "game/cheats.h"
+ #include "game/chraction.h"
+ #include "game/debug.h"
+@@ -3553,7 +3554,12 @@ Gfx *chrRender(struct prop *prop, Gfx *gdl, bool xlupass)
+ 		}
+ 
+ 		// Render the chr's model
+-		modelRender(&renderdata, model);
++		{
++			u32 glow = randoGlow(prop);   /* carrying a randomizer item: slightly greyer (setting) */
++			renderdata.gdl = randoGlowBegin(renderdata.gdl, glow);
++			modelRender(&renderdata, model);
++			renderdata.gdl = randoGlowEnd(renderdata.gdl, glow);
++		}
+ 
+ 		// Render attached props (eg. held guns and attached mines/knives/bolts)
+ 		child = prop->child;
+diff --git a/src/game/endscreen.c b/src/game/endscreen.c
+index add6d49..ec57e3a 100644
+--- a/src/game/endscreen.c
++++ b/src/game/endscreen.c
+@@ -15,6 +15,7 @@
+ #include "game/menu.h"
+ #include "game/mainmenu.h"
+ #include "game/filemgr.h"
++#include "game/rando.h"
+ #include "game/endscreen.h"
+ #include "game/stagetable.h"
+ #include "game/lv.h"
+@@ -1509,6 +1510,16 @@ void endscreenPrepare(void)
+ 			g_GameFile.autostageindex = g_MissionConfig.stageindex;
+ 			g_GameFile.autodifficulty = g_MissionConfig.difficulty;
+ 
++			// randomizer: LTK and DLTK seeds play in Perfect Dark mode, which counts too
++			if (g_CheatsActiveBank0 == 0
++					&& g_CheatsActiveBank1 == 0
++					&& g_Vars.currentplayer->isdead == false
++					&& g_Vars.currentplayer->aborted == false
++					&& objectiveIsAllComplete()) {
++				secs = playerGetMissionTime() / 60;
++				randoStageCompleted(g_MissionConfig.stageindex, secs < 1 ? 1 : secs > 0xffff ? 0xffff : secs);
++			}
++
+ #if VERSION >= VERSION_NTSC_1_0 && defined(DEBUG)
+ 			if (g_CheatsActiveBank0 == 0
+ 					&& g_CheatsActiveBank1 == 0
+@@ -1555,7 +1566,8 @@ void endscreenPrepare(void)
+ 					g_Menus[g_MpPlayerNum].endscreen.isfirstcompletion = true;
+ 				}
+ 
+-				if (secs < prevbest || prevbest == 0) {
++				// randomizer: the normal save's progress is left alone
++				if ((secs < prevbest || prevbest == 0) && !randoMissionListAll()) {
+ 					g_GameFile.besttimes[g_MissionConfig.stageindex][g_MissionConfig.difficulty] = secs;
+ 				}
+ #else
+diff --git a/src/game/gamefile.c b/src/game/gamefile.c
+index 992cf95..936c437 100644
+--- a/src/game/gamefile.c
++++ b/src/game/gamefile.c
+@@ -1,5 +1,6 @@
+ #include <ultra64.h>
+ #include "constants.h"
++#include "game/rando.h"
+ #include "constants.h"
+ #include "game/camdraw.h"
+ #include "game/cheats.h"
+@@ -256,6 +257,8 @@ void gamefileLoadDefaults(struct gamefile *file)
+ 		g_GameFile.weaponsfound[i] = 0;
+ 	}
+ 
++	randoDefaultSettings(file); // the launcher's N64 settings
++
+ 	gamefileApplyOptions(file);
+ }
+ 
+diff --git a/src/game/invreset.c b/src/game/invreset.c
+index 8aeb2ee..6da2268 100644
+--- a/src/game/invreset.c
++++ b/src/game/invreset.c
+@@ -5,6 +5,7 @@
+ #include "game/inv.h"
+ #include "bss.h"
+ #include "lib/memp.h"
++#include "game/rando.h"
+ #include "data.h"
+ #include "types.h"
+ 
+@@ -25,7 +26,7 @@ void invReset(void)
+ 
+ void invInit(s32 numdoubles)
+ {
+-	g_Vars.currentplayer->equipmaxitems = numdoubles + 30;
++	g_Vars.currentplayer->equipmaxitems = numdoubles + 30 + randoInventorySlots();
+ 	g_Vars.currentplayer->equipment = mempAlloc(ALIGN16(g_Vars.currentplayer->equipmaxitems * sizeof(struct invitem)), MEMPOOL_STAGE);
+ 	invClear();
+ }
+diff --git a/src/game/lv.c b/src/game/lv.c
+index d4134f4..c6ef5d0 100644
+--- a/src/game/lv.c
++++ b/src/game/lv.c
+@@ -39,6 +39,7 @@
+ #include "game/hudmsg.h"
+ #include "game/inv.h"
+ #include "game/lang.h"
++#include "game/rando.h"
+ #include "game/lv.h"
+ #include "game/menu.h"
+ #include "game/mplayer/mplayer.h"
+@@ -369,12 +370,14 @@ void lvReset(s32 stagenum)
+ 	modelmgrReset();
+ 	psReset();
+ 	setupLoadFiles(stagenum);
++	randoPatchSetup(stagenum);
+ 	scenarioReset();
+ 	varsReset();
+ 	propsReset();
+ 	chrmgrReset();
+ 	bodiesReset(stagenum);
+ 	setupCreateProps(stagenum);
++	randoStageStarted(stagenum);
+ 	tagsReset();
+ 	explosionsReset();
+ 	smokeReset();
+@@ -428,6 +431,7 @@ void lvReset(s32 stagenum)
+ 			playerLoadDefaults();
+ 			playerReset();
+ 			playerSpawn();
++			randoPlayerReady();
+ 			bheadReset();
+ 
+ 			if (g_Vars.normmplayerisrunning && (g_MpSetup.options & MPOPTION_TEAMSENABLED)) {
+@@ -720,6 +724,7 @@ Gfx *lvRenderManPosIfEnabled(Gfx *gdl)
+ 
+ 	return gdl;
+ }
++
+ #endif
+ 
+ void lvFindThreatsForProp(struct prop *prop, bool inchild, struct coord *playerpos, bool *activeslots, f32 *distances)
+@@ -951,6 +956,35 @@ void lvFindThreats(void)
+ 	}
+ }
+ 
++/**
++ * Randomizer run timer, top-left, when the launcher asked for it: white while
++ * running, green once Skedar Ruins is beaten. Shown in the menus too.
++ */
++Gfx *lvRenderRunTimer(Gfx *gdl)
++{
++	char buffer[24];
++	s32 x;
++	s32 y;
++	s32 state;
++
++	if (!randoTimerWanted() || !g_CharsHandelGothicSm || !g_FontHandelGothicSm) {
++		return gdl;
++	}
++
++	state = randoRunTimer(buffer, sizeof(buffer));
++
++	if (state) {
++		x = viGetWidth() / 12;
++		y = viGetHeight() / 16;
++		gdl = text0f153628(gdl);
++		gdl = textRender(gdl, &x, &y, buffer, g_CharsHandelGothicSm, g_FontHandelGothicSm,
++				state == 2 ? 0x40ff60ff : 0xf4f4f4ff, 0x000000c0, viGetWidth(), viGetHeight(), 0, 0);
++		gdl = text0f153780(gdl);
++	}
++
++	return gdl;
++}
++
+ /**
+  * Renders a complete frame for all players, and also does some other game logic
+  * that really doesn't belong here.
+@@ -1185,6 +1219,7 @@ Gfx *lvRender(Gfx *gdl)
+ 				}
+ 
+ 				gdl = viRenderViewportEdges(gdl);
++				gdl = randoMirrorBegin(gdl);   /* mirror mode: off again before the gun and the HUD */
+ 				gdl = skyRender(gdl);
+ 				bgTick();
+ 				lightsTick();
+@@ -1324,6 +1359,8 @@ Gfx *lvRender(Gfx *gdl)
+ 					}
+ 				}
+ 
++				gdl = randoMirrorEnd(gdl);
++
+ 				if (g_DebugScreenshotRgb <= 0) {
+ 					static struct sndstate *g_CutsceneStaticAudioHandle = NULL;
+ 					static s32 g_CutsceneStaticTimer = 100;
+@@ -1717,6 +1754,9 @@ Gfx *lvRender(Gfx *gdl)
+ 
+ 	gDPSetScissor(gdl++, G_SC_NON_INTERLACE, 0, 0, viGetWidth(), viGetHeight());
+ 
++	gdl = randoListRender(gdl);
++	gdl = lvRenderRunTimer(gdl);
++
+ #if VERSION < VERSION_NTSC_1_0
+ 	if ((uintptr_t)gdl < (uintptr_t)g_GfxBuffers[g_GfxActiveBufferIndex]
+ 			|| (uintptr_t)gdl > (uintptr_t)g_GfxBuffers[g_GfxActiveBufferIndex + 1]) {
+@@ -1817,7 +1857,7 @@ void lvUpdateSoloHandicaps(void)
+ #if VERSION >= VERSION_JPN_FINAL
+ 			g_AutoAimScale = 0.75f;
+ #else
+-			g_AutoAimScale = g_Jpn ? 1.1f : 0.75f;
++			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 1.1f : 0.75f;
+ #endif
+ 			g_AmmoQuantityScale = 1.5f;
+ 			g_AttackWalkDurationScale = 0.5f;
+@@ -1834,7 +1874,7 @@ void lvUpdateSoloHandicaps(void)
+ #if VERSION >= VERSION_JPN_FINAL
+ 			g_AutoAimScale = 0.2f;
+ #else
+-			g_AutoAimScale = g_Jpn ? 0.75f : 0.2f;
++			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 0.75f : 0.2f;
+ #endif
+ 			g_AmmoQuantityScale = 1;
+ 			g_AttackWalkDurationScale = 1;
+@@ -1879,7 +1919,7 @@ void lvUpdateSoloHandicaps(void)
+ #if VERSION >= VERSION_JPN_FINAL
+ 			g_AutoAimScale = 0.75f;
+ #else
+-			g_AutoAimScale = g_Jpn ? 1.1f : 0.75f;
++			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 1.1f : 0.75f;
+ #endif
+ 			g_AmmoQuantityScale = 1.5f;
+ 			g_AttackWalkDurationScale = 0.5f;
+@@ -1896,7 +1936,7 @@ void lvUpdateSoloHandicaps(void)
+ #if VERSION >= VERSION_JPN_FINAL
+ 			g_AutoAimScale = 0.2f;
+ #else
+-			g_AutoAimScale = g_Jpn ? 0.75f : 0.2f;
++			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 0.75f : 0.2f;
+ #endif
+ 			g_AmmoQuantityScale = 1;
+ 			g_AttackWalkDurationScale = 1;
+@@ -1995,6 +2035,7 @@ void lvTick(void)
+ 	s32 i;
+ 
+ 	lvCheckPauseStateChanged();
++	randoTick();
+ 
+ #if VERSION >= VERSION_NTSC_1_0
+ 	if (g_Vars.pakstocheck) {
+diff --git a/src/game/mainmenu.c b/src/game/mainmenu.c
+index 1595df7..421e3b0 100644
+--- a/src/game/mainmenu.c
++++ b/src/game/mainmenu.c
+@@ -12,6 +12,7 @@
+ #include "game/inv.h"
+ #include "game/lang.h"
+ #include "game/lv.h"
++#include "game/rando.h"
+ #include "game/mainmenu.h"
+ #include "game/menu.h"
+ #include "game/mplayer/ingame.h"
+@@ -960,6 +961,11 @@ bool isStageDifficultyUnlocked(s32 stageindex, s32 difficulty)
+ {
+ 	s32 s;
+ 	s32 d;
++	s32 rando = randoStageUnlocked(stageindex, difficulty);
++
++	if (rando >= 0) {
++		return rando;
++	}
+ 
+ 	// Handle special missions
+ 	if (stageindex > SOLOSTAGEINDEX_SKEDARRUINS) {
+@@ -1152,7 +1158,8 @@ MenuItemHandlerResult menuhandlerPdMode(s32 operation, struct menuitem *item, un
+ 
+ char *soloMenuTextBestTime(struct menuitem *item)
+ {
+-	u16 time = g_GameFile.besttimes[g_MissionConfig.stageindex][item->param];
++	s32 best = randoBestTime(g_MissionConfig.stageindex, item->param);   // randomizer: this seed's own times
++	u16 time = best >= 0 ? best : g_GameFile.besttimes[g_MissionConfig.stageindex][item->param];
+ 	s32 hours = time / 3600;
+ 
+ 	if (time == 0) {
+@@ -1767,6 +1774,10 @@ s32 getNumUnlockedSpecialStages(void)
+ 	s32 offsetforduel = 1;
+ 	s32 i;
+ 
++	if (randoMissionListAll()) {
++		return randoListSpecialCount();   // randomizer: the open special missions
++	}
++
+ 	for (i = 0; i < ARRAYCOUNT(g_GameFile.besttimes[0]); i++) {
+ 		if (g_GameFile.besttimes[SOLOSTAGEINDEX_SKEDARRUINS][i]) {
+ 			count = i + 1;
+@@ -1791,6 +1802,10 @@ s32 func0f104720(s32 value)
+ 	s32 next = 0;
+ 	s32 d;
+ 
++	if (randoMissionListAll()) {
++		return randoListSpecialStage(value);
++	}
++
+ 	for (d = 0; d < ARRAYCOUNT(g_GameFile.besttimes[0]); d++) {
+ 		if (g_GameFile.besttimes[SOLOSTAGEINDEX_SKEDARRUINS][d]) {
+ 			next = d + 1;
+@@ -1804,6 +1819,32 @@ s32 func0f104720(s32 value)
+ 	return 20;
+ }
+ 
++/* randomizer: list position where group g ("Mission g+1") starts, -1 when none of its missions is listed */
++static s32 randoListGroupStart(struct optiongroup *groups, s32 g)
++{
++	s32 end = g + 1 < 9 ? groups[g + 1].offset : SOLOSTAGEINDEX_SKEDARRUINS + 1;
++	s32 s;
++	for (s = groups[g].offset; s < end; s++) {
++		s32 pos = randoListPosOfStage(s);
++		if (pos >= 0) {
++			return pos;
++		}
++	}
++	return -1;
++}
++
++/* randomizer: the group of the n-th shown heading */
++static s32 randoListNthGroup(struct optiongroup *groups, s32 n)
++{
++	s32 g;
++	for (g = 0; g < 9; g++) {
++		if (randoListGroupStart(groups, g) >= 0 && n-- == 0) {
++			return g;
++		}
++	}
++	return 0;
++}
++
+ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *item, union handlerdata *data)
+ {
+ 	struct optiongroup groups[] = {
+@@ -1845,6 +1886,12 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 	case MENUOP_GETOPTIONCOUNT:
+ 		data->list.value = 0;
+ 
++		if (randoMissionListAll()) {
++			// randomizer: only the missions you can play now are listed
++			data->list.value = randoListMainCount() + getNumUnlockedSpecialStages();
++			break;
++		}
++
+ 		for (i = 0; i <= SOLOSTAGEINDEX_SKEDARRUINS; i++) {
+ 			stageiscomplete = false;
+ 
+@@ -1877,7 +1924,7 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 		if (data->list.value < data->list.unk04u32) {
+ 			// Regular stage such as "dataDyne Central - Defection"
+ 			// Return the name before the dash, such as "dataDyne Central"
+-			return (s32) langGet(g_SoloStages[data->list.value].name1);
++			return (s32) langGet(g_SoloStages[randoMissionListAll() ? randoListMainStage(data->list.value) : data->list.value].name1);
+ 		}
+ 
+ 		// Special stages have no dash and suffix, so just return the name
+@@ -1889,6 +1936,8 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 
+ 		if (data->list.value >= sp178.list.value) {
+ 			sp188 = func0f104720(data->list.value - sp178.list.value);
++		} else if (randoMissionListAll()) {
++			sp188 = randoListMainStage(data->list.value);
+ 		}
+ 
+ 		g_Vars.mplayerisrunning = false;
+@@ -1909,7 +1958,11 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 		data->list.value = 0xfffff;
+ 		break;
+ 	case MENUOP_25:
+-		if (data->list.unk04 == 0 && !g_MissionConfig.iscoop && !g_MissionConfig.isanti) {
++		if (data->list.unk04 == 0 && randoMissionListAll()) {
++			// randomizer: the cursor starts on the last mission played, if it's listed
++			s32 pos = randoListPosOfStage(g_MissionConfig.stageindex);
++			data->list.value = pos >= 0 ? pos : 0;
++		} else if (data->list.unk04 == 0 && !g_MissionConfig.iscoop && !g_MissionConfig.isanti) {
+ 			data->list.value = g_GameFile.autostageindex;
+ 
+ 			menuhandlerMissionList(MENUOP_GETOPTIONCOUNT, item, &sp168);
+@@ -1934,6 +1987,17 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 
+ 		data->list.unk0c = 0;
+ 
++		if (randoMissionListAll()) {
++			// randomizer: a "Mission N" heading for each group with a listed mission
++			for (i = 0; i < ARRAYCOUNT(groups) - 1; i++) {
++				if (randoListGroupStart(groups, i) >= 0) {
++					data->list.unk0c++;
++				}
++			}
++			data->list.value = data->list.unk0c + 1;
++			break;
++		}
++
+ 		for (i = 0; i < ARRAYCOUNT(groups); i++) {
+ 			if (groups[i].offset < sp150.list.value) {
+ 				data->list.unk0c++;
+@@ -1946,11 +2010,16 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 		if (data->list.unk0c == data->list.value) {
+ 			return (s32) langGet(groups[9].name); // "Special Assignments"
+ 		}
++		if (randoMissionListAll()) {
++			return (s32) langGet(groups[randoListNthGroup(groups, data->list.value)].name);
++		}
+ 		return (s32) langGet(groups[data->list.value].name);
+ 	case MENUOP_GETGROUPSTARTINDEX:
+ 		if (data->list.unk0c == data->list.value) {
+ 			menuhandlerMissionList(MENUOP_GETOPTIONCOUNT, item, &sp13c);
+ 			data->list.groupstartindex = sp13c.list.value - getNumUnlockedSpecialStages();
++		} else if (randoMissionListAll()) {
++			data->list.groupstartindex = randoListGroupStart(groups, randoListNthGroup(groups, data->list.value));
+ 		} else {
+ 			data->list.groupstartindex = groups[data->list.value].offset;
+ 		}
+@@ -1968,6 +2037,8 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ 
+ 		if (data->type19.unk04u32 >= data->type19.unk0c) {
+ 			stageindex = func0f104720(data->type19.unk04u32 - data->type19.unk0c);
++		} else if (randoMissionListAll()) {
++			stageindex = randoListMainStage(data->type19.unk04u32);
+ 		}
+ 
+ 		// Draw the thumbnail
+@@ -4684,6 +4755,9 @@ MenuItemHandlerResult menuhandlerMainMenuSoloMissions(s32 operation, struct menu
+ 	}
+ 
+ 	if (operation == MENUOP_CHECKPREFOCUSED) {
++		if (randoMissionListAll()) {
++			return true;   // randomizer: the cursor starts on Solo Missions
++		}
+ 		if (isStageDifficultyUnlocked(SOLOSTAGEINDEX_INVESTIGATION, DIFF_A)) {
+ 			return true;
+ 		}
+diff --git a/src/game/menu.c b/src/game/menu.c
+index 8989626..4bbba7d 100644
+--- a/src/game/menu.c
++++ b/src/game/menu.c
+@@ -15,6 +15,7 @@
+ #include "game/menugfx.h"
+ #include "game/menuitem.h"
+ #include "game/menu.h"
++#include "game/rando.h"
+ #include "game/filelist.h"
+ #include "game/filemgr.h"
+ #include "game/credits.h"
+@@ -4680,6 +4681,31 @@ void menuProcessInput(void)
+ 			}
+ 		}
+ 
++		// randomizer: the list of items found takes this frame's input while it's open
++		{
++			s32 toggle = 0;
++
++#ifdef PLATFORM_N64
++			for (i = 0; i < numcontpads; i++) {
++				toggle |= joyGetButtonsPressedThisFrame(contpadnums[i], L_TRIG) != 0;
++			}
++#else
++			toggle = inputKeyJustPressed(VK_A + 8) && !inputIsTextInputActive();
++#endif
++
++			if (randoListInput(toggle, inputs.select, inputs.back)) {
++				inputs.select = inputs.back = inputs.shoulder = 0;
++				stickx = sticky = 0;
++				xhelddir = yhelddir = xtapdir = ytapdir = 0;
++				starttap = false;
++#ifndef PLATFORM_N64
++				inputs.mouseheld = false;
++				inputs.mousemoved = false;
++				inputs.mousescroll = 0;
++#endif
++			}
++		}
++
+ 		// Prevent select and going back on the same frame
+ 		if (inputs.select) {
+ 			inputs.back = 0;
+diff --git a/src/game/objectives.c b/src/game/objectives.c
+index 61e147e..700af56 100644
+--- a/src/game/objectives.c
++++ b/src/game/objectives.c
+@@ -1,6 +1,7 @@
+ #include <ultra64.h>
+ #include "constants.h"
+ #include "game/chraction.h"
++#include "game/rando.h"
+ #include "game/debug.h"
+ #include "game/prop.h"
+ #include "game/setuputils.h"
+@@ -387,6 +388,8 @@ void objectivesCheckAll(void)
+ 	char buffer[50] = "";
+ 
+ 	if (!g_ObjectiveChecksDisabled) {
++		randoObjectivesChecked();
++
+ 		for (i = 0; i <= g_ObjectiveLastIndex; i++) {
+ 			s32 status = objectiveCheck(i);
+ 
+@@ -414,7 +417,9 @@ void objectivesCheckAll(void)
+ 						objectivesShowHudmsg(buffer, HUDMSGTYPE_OBJECTIVECOMPLETE);
+ 					} else if (status == OBJECTIVE_FAILED) {
+ 						strcat(buffer, langGet(L_MISC_047)); // "Failed"
+-						objectivesShowHudmsg(buffer, HUDMSGTYPE_OBJECTIVEFAILED);
++						if (!randoObjectiveFailQuiet()) {
++							objectivesShowHudmsg(buffer, HUDMSGTYPE_OBJECTIVEFAILED);
++						}
+ 					}
+ #else
+ 					if (status == OBJECTIVE_COMPLETE) {
+diff --git a/src/game/pak.c b/src/game/pak.c
+index 88e461d..55adf8e 100644
+--- a/src/game/pak.c
++++ b/src/game/pak.c
+@@ -1183,7 +1183,7 @@ PakErr1 pakQueryNoteState(OSPfs *pfs, s32 file_no, OSPfsState *note)
+ 		return PAK_ERR1_EEPROMINVALIDARG;
+ 	}
+ 
+-	note->file_size = 0x800;
++	note->file_size = 0x700; // the randomizer's progress is after it
+ 	note->company_code = ROM_COMPANYCODE;
+ 	strcpy(note->game_name, g_PakNoteGameName);
+ 	strcpy(note->ext_name, g_PakNoteExtName);
+@@ -2609,6 +2609,13 @@ void pakCreateInitialFiles(s8 device)
+ 
+ 	u32 filecounts[] = { 2, 3, 5, 5, 5 };
+ 
++	if (device == SAVEDEVICE_GAMEPAK) {
++		// randomizer: room for its own 256 bytes (rando.c EEP_BLOCK) - the
++		// cartridge keeps 3 multiplayer characters and 2 multiplayer setups
++		filecounts[2] = 4;
++		filecounts[3] = 3;
++	}
++
+ #if VERSION >= VERSION_NTSC_1_0
+ 	char *filenames[] = { "BOS\n", "CAM\n", "MPP\n", "MPG\n", "GAM" };
+ #else
+diff --git a/src/game/pdmode.c b/src/game/pdmode.c
+index 93ad308..99fcd56 100644
+--- a/src/game/pdmode.c
++++ b/src/game/pdmode.c
+@@ -12,6 +12,12 @@
+ 
+ f32 pdmodeGetEnemyReactionSpeed(void)
+ {
++	// The menu never sets the reaction slider (it stays 0, as in the original
++	// game); the randomizer's LTK/DLTK set it to full (src/game/rando.c).
++	if (g_MissionConfig.pdmode) {
++		return g_MissionConfig.pdmodereactionf;
++	}
++
+ 	return 0;
+ }
+ 
+diff --git a/src/game/player.c b/src/game/player.c
+index 2603d74..28206e8 100644
+--- a/src/game/player.c
++++ b/src/game/player.c
+@@ -1,6 +1,7 @@
+ #include <ultra64.h>
+ #include "constants.h"
+ #include "game/bondeyespy.h"
++#include "game/rando.h"
+ #include "game/bondmove.h"
+ #include "game/cheats.h"
+ #include "game/chraction.h"
+@@ -4436,6 +4437,7 @@ Gfx *playerRenderHud(Gfx *gdl)
+ 	if (g_Vars.currentplayer->cameramode == CAMERAMODE_THIRDPERSON) {
+ 		gdl = boltbeamsRender(gdl);
+ 		gdl = bgRenderArtifacts(gdl);
++		gdl = randoMirrorEnd(gdl);   /* mirror mode: the world ends here */
+ 		gdl = hudmsgsRender(gdl);
+ 
+ 		if (g_Vars.currentplayer->isdead == false) {
+@@ -4452,7 +4454,9 @@ Gfx *playerRenderHud(Gfx *gdl)
+ 	if (g_Vars.currentplayer->cameramode != CAMERAMODE_EYESPY) {
+ 		bgunTickGameplay2();
+ 		gdl = boltbeamsRender(gdl);
++		gdl = randoMirrorEnd(gdl);     /* mirror mode: the gun stays on the right... */
+ 		bgunRender(&gdl);
++		gdl = randoMirrorBegin(gdl);   /* ...the laser dot and lens flares are in the world */
+ 		gdl = lasersightRenderDot(gdl);
+ 
+ 		if (g_Vars.currentplayer->visionmode != VISIONMODE_XRAY) {
+@@ -4468,6 +4472,7 @@ Gfx *playerRenderHud(Gfx *gdl)
+ 		}
+ 
+ 		gdl = playerRenderShield(gdl);
++		gdl = randoMirrorEnd(gdl);
+ 
+ 		// Adjust eyes shutting
+ 		if (g_Vars.currentplayer->eyesshut) {
+@@ -4507,6 +4512,7 @@ Gfx *playerRenderHud(Gfx *gdl)
+ 		}
+ 	}
+ 
++	gdl = randoMirrorEnd(gdl);   /* the HUD is never mirrored */
+ 	gdl = player0f0baf84(gdl);
+ 
+ 	// Draw menu
+diff --git a/src/game/playerreset.c b/src/game/playerreset.c
+index aed9245..e6df47e 100644
+--- a/src/game/playerreset.c
++++ b/src/game/playerreset.c
+@@ -4,6 +4,7 @@
+ #include "game/bondmove.h"
+ #include "game/cheats.h"
+ #include "game/inv.h"
++#include "game/rando.h"
+ #include "game/playerreset.h"
+ #include "game/chr.h"
+ #include "game/body.h"
+@@ -180,7 +181,7 @@ void playerReset(void)
+ 				cmd = (struct cmd32 *)((uintptr_t)cmd + 8);
+ 				break;
+ 			case INTROCMD_WEAPON:
+-				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti) {
++				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti && !randoSkipIntroLoadout()) {
+ 					modelmgrLoadProjectileModeldefs(cmd->param1);
+ 
+ 					if (cmd->param2 >= 0) {
+@@ -207,7 +208,7 @@ void playerReset(void)
+ 				cmd = (struct cmd32 *)((uintptr_t)cmd + 16);
+ 				break;
+ 			case INTROCMD_AMMO:
+-				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti) {
++				if (cmd->param3 == 0 && g_Vars.currentplayer != g_Vars.anti && !randoSkipIntroLoadout()) {
+ 					bgunSetAmmoQuantity(cmd->param1, cmd->param2);
+ 				}
+ 				cmd = (struct cmd32 *)((uintptr_t)cmd + 16);
+@@ -251,6 +252,16 @@ void playerReset(void)
+ 
+ 	invGiveSingleWeapon(WEAPON_UNARMED);
+ 
++	{
++		s32 right, left;
++		if (randoGiveLoadout(&right, &left)) {
++			g_DefaultWeapons[HAND_RIGHT] = right;
++			g_DefaultWeapons[HAND_LEFT] = left;
++			hasdefaultweapon = true;
++			haseyespy = randoHasEyespy();
++		}
++	}
++
+ 	if (cheatIsActive(CHEAT_TRENTSMAGNUM)) {
+ 		invGiveSingleWeapon(WEAPON_DY357LX);
+ 		bgunSetAmmoQuantity(AMMOTYPE_MAGNUM, 80);
+diff --git a/src/game/propobj.c b/src/game/propobj.c
+index e4e4974..bfd7b5e 100644
+--- a/src/game/propobj.c
++++ b/src/game/propobj.c
+@@ -54,6 +54,7 @@
+ #include "game/mplayer/mplayer.h"
+ #include "game/pad.h"
+ #include "game/options.h"
++#include "game/rando.h"
+ #include "game/propobj.h"
+ #include "game/wallhit.h"
+ #include "game/shards.h"
+@@ -13421,9 +13422,14 @@ void objRenderProp(struct prop *prop, struct modelrenderdata *renderdata, bool x
+ 			gSPMatrix(gdl++, camGetOrthogonalMtxL(), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+ 		}
+ 
+-		renderdata->gdl = gdl;
+-		modelRender(renderdata, model);
+-		gdl = renderdata->gdl;
++		{
++			u32 glow = randoGlow(prop);   /* a randomizer item still to find, or a crate holding one */
++			gdl = randoGlowBegin(gdl, glow);
++			renderdata->gdl = gdl;
++			modelRender(renderdata, model);
++			gdl = renderdata->gdl;
++			gdl = randoGlowEnd(gdl, glow);
++		}
+ 
+ 		if (obj->type == OBJTYPE_DOOR) {
+ 			gSPClearGeometryMode(gdl++, G_CULL_BOTH);
+@@ -14169,6 +14175,10 @@ void objSetDropped(struct prop *prop, u32 droptype)
+ 				&& obj->modelnum != MODEL_CHRDATATHIEF) {
+ 			obj->flags3 |= OBJFLAG3_CANHARDFREE;
+ 		}
++
++		if (parent->type == PROPTYPE_CHR && obj->type == OBJTYPE_WEAPON) {
++			randoOnGuardDrop(obj);   /* "ammo in dropped guns" setting */
++		}
+ 	}
+ }
+ 
+@@ -17017,6 +17027,7 @@ s32 weaponGetPickupAmmoQty(struct weaponobj *weapon)
+ 
+ 		if (qty > 1) {
+ 			qty *= g_AmmoQuantityScale;
++			qty = randoDroppedGunAmmo(&weapon->base, qty);
+ 		}
+ 	}
+ 
+@@ -17145,6 +17156,10 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
+ 		return TICKOP_NONE;
+ 	}
+ 
++	if (randoOnPickup(obj, showhudmsg)) {
++		showhudmsg = false;
++	}
++
+ 	switch (obj->type) {
+ 	case OBJTYPE_KEY:
+ 		if (g_Vars.in_cutscene == false) {
+diff --git a/src/lib/main.c b/src/lib/main.c
+index 91f2157..4737612 100644
+--- a/src/lib/main.c
++++ b/src/lib/main.c
+@@ -3,6 +3,7 @@
+ #include "lib/sched.h"
+ #include "lib/vars.h"
+ #include "constants.h"
++#include "game/rando.h"
+ #include "game/camdraw.h"
+ #include "game/cheats.h"
+ #include "game/debug.h"
+@@ -765,6 +766,7 @@ void mainLoop(void)
+ 
+ 	var8005d9c4 = 0;
+ 	argGetLevel(&g_StageNum);
++	randoBootStage(&g_StageNum); // test ROMs only
+ 
+ 	if (g_DoBootPakMenu) {
+ #if VERSION >= VERSION_NTSC_1_0

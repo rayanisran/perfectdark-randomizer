@@ -84,6 +84,12 @@ LABELS = {
     "BACKUPDISK": "Dr. Caroll's backup", "TARGETAMPLIFIER": "the target amplifiers", "SKEDARBOMB": "the Skedar bomb",
     "BODY ARMOR": "body armor", "AMMO CRATE": "an ammo crate", "REMOTEMINE": "remote mines",
     "TIMEDMINE": "timed mines", "PROXIMITYMINE": "proximity mines", "GRENADE": "grenades", "NBOMB": "N-bombs",
+    "FALCON2": "a Falcon 2", "FALCON2_SILENCER": "a Falcon 2 (silencer)", "FALCON2_SCOPE": "a Falcon 2 (scope)",
+    "AR34": "an AR34", "CMP150": "a CMP150", "CROSSBOW": "a Crossbow", "CYCLONE": "a Cyclone",
+    "DEVASTATOR": "a Devastator", "DRAGON": "a Dragon", "DY357LX": "a DY357-LX", "DY357MAGNUM": "a DY357 Magnum",
+    "FARSIGHT": "a FarSight XR-20", "LAPTOPGUN": "a Laptop Gun", "MAULER": "a Mauler", "PHOENIX": "a Phoenix",
+    "PSYCHOSISGUN": "a Psychosis Gun", "ROCKETLAUNCHER": "a Rocket Launcher", "SLAYER": "a Slayer",
+    "KEYCARD47": "a Rescue keycard", "KEYCARD49": "an Air Force One keycard",
 }
 
 
@@ -162,7 +168,7 @@ def build_pool():
 POOL = build_pool()
 
 # Mission clearances: finding one opens its level, as beating the level before it does.
-POOL += [Item(f"clear_{lv.key}", f"the {lv.name} clearance", lv.key, "CLEARANCE",
+POOL += [Item(f"clear_{lv.key}", f"the {lv.name.removeprefix('The ')} clearance", lv.key, "CLEARANCE",
               diffs=frozenset(DIFF_OF.values()), clearance=lv.key, progression=True, kind_hint="key")
          for lv in levels.ALL]
 

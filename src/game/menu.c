@@ -15,6 +15,7 @@
 #include "game/menugfx.h"
 #include "game/menuitem.h"
 #include "game/menu.h"
+#include "game/rando.h"
 #include "game/filelist.h"
 #include "game/filemgr.h"
 #include "game/credits.h"
@@ -4919,6 +4920,31 @@ void menuProcessInput(void)
 				xtapdir = 1;
 			}
 
+		}
+
+		// randomizer: the list of items found takes this frame's input while it's open
+		{
+			s32 toggle = 0;
+
+#ifdef PLATFORM_N64
+			for (i = 0; i < numcontpads; i++) {
+				toggle |= joyGetButtonsPressedThisFrame(contpadnums[i], L_TRIG) != 0;
+			}
+#else
+			toggle = inputKeyJustPressed(VK_A + 8) && !inputIsTextInputActive();
+#endif
+
+			if (randoListInput(toggle, inputs.select, inputs.back)) {
+				inputs.select = inputs.back = inputs.shoulder = 0;
+				stickx = sticky = 0;
+				xhelddir = yhelddir = xtapdir = ytapdir = 0;
+				starttap = false;
+#ifndef PLATFORM_N64
+				inputs.mouseheld = false;
+				inputs.mousemoved = false;
+				inputs.mousescroll = 0;
+#endif
+			}
 		}
 
 		// Prevent select and going back on the same frame
