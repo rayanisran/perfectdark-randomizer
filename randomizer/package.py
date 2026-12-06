@@ -104,10 +104,15 @@ def add_linux_libs(exe, out):
     if not m:
         raise SystemExit("can't find libSDL2 in ldd's output:\n" + ldd)
     shutil.copy2(Path(m.group(2)).resolve(), out / m.group(1))
+    needs = subprocess.run(["patchelf", "--print-needed", str(out / m.group(1))], capture_output=True, text=True).stdout.split()
+    extra = [n for n in needs if not re.match(r"(libc|libm|libdl|libpthread|librt|ld-linux.*)\.so", n)]
+    if extra:
+        print(f"warning: this SDL2 makes players install {', '.join(extra)}; SDL's own build doesn't (linux-package.yml)")
     run(["patchelf", "--set-rpath", "$ORIGIN", exe])
-    lic = Path("/usr/share/doc/libsdl2-2.0-0/copyright")
-    if lic.exists():
-        shutil.copy2(lic, out / "licenses" / "SDL2.txt")
+    for lic in ("/usr/local/share/licenses/SDL2/LICENSE.txt", "/usr/share/doc/libsdl2-2.0-0/copyright"):
+        if Path(lic).exists():
+            shutil.copy2(lic, out / "licenses" / "SDL2.txt")
+            break
 
 
 def main():

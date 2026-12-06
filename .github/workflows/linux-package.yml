@@ -13,9 +13,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake patchelf libsdl2-dev zlib1g-dev libgl1-mesa-dev python3-venv python3-tk
+          sudo apt-get install -y build-essential cmake patchelf zlib1g-dev libgl1-mesa-dev python3-venv python3-tk             libasound2-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev             libxss-dev libxkbcommon-dev libdrm-dev libgbm-dev libegl1-mesa-dev libgles2-mesa-dev libwayland-dev             wayland-protocols libdecor-0-dev libdbus-1-dev libudev-dev libibus-1.0-dev
           /usr/bin/python3 -m venv .venv
           .venv/bin/pip install pyinstaller certifi
+      # Ubuntu's own SDL2 needs libasound, libpulse and libdecor installed; SDL's
+      # own build loads whichever of them the player's system has.
+      - name: Build SDL2
+        run: |
+          git clone -q --depth 1 -b release-2.30.9 https://github.com/libsdl-org/SDL.git ../SDL
+          cmake -S ../SDL -B ../SDL/build -DCMAKE_BUILD_TYPE=Release -DSDL_STATIC=OFF -DSDL_TEST=OFF
+          cmake --build ../SDL/build -j4 && sudo cmake --install ../SDL/build && sudo ldconfig
       - name: Build the game
         run: cmake -G"Unix Makefiles" -Bbuild . && cmake --build build -j4
       - name: Package
