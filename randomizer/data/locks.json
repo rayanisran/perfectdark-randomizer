@@ -107,19 +107,24 @@
     "room": 58
    }
   ],
-  "used_bits": 2147483878
+  "used_bits": 2147483879
  },
  "ear": {
   "doors": [
    {
-    "idx": 34,
-    "sibling": 33,
+    "idx": 33,
+    "sibling": 34,
     "room": 92
    },
    {
-    "idx": 36,
-    "sibling": 35,
+    "idx": 35,
+    "sibling": 36,
     "room": 92
+   },
+   {
+    "idx": 37,
+    "sibling": 38,
+    "room": 90
    },
    {
     "idx": 39,
@@ -222,6 +227,11 @@
     "room": 85
    },
    {
+    "idx": 93,
+    "sibling": 94,
+    "room": 97
+   },
+   {
     "idx": 99,
     "sibling": 100,
     "room": 105
@@ -245,11 +255,6 @@
     "idx": 38,
     "sibling": null,
     "room": 49
-   },
-   {
-    "idx": 39,
-    "sibling": null,
-    "room": 122
    },
    {
     "idx": 40,
@@ -312,7 +317,7 @@
     "room": 58
    }
   ],
-  "used_bits": 2147483846
+  "used_bits": 2147483847
  },
  "eld": {
   "doors": [
@@ -365,21 +370,6 @@
     "idx": 152,
     "sibling": null,
     "room": 13
-   },
-   {
-    "idx": 182,
-    "sibling": null,
-    "room": 81
-   },
-   {
-    "idx": 183,
-    "sibling": null,
-    "room": 50
-   },
-   {
-    "idx": 184,
-    "sibling": null,
-    "room": 46
    }
   ],
   "used_bits": 2147483781
@@ -417,6 +407,36 @@
  "lue": {
   "doors": [
    {
+    "idx": 158,
+    "sibling": 159,
+    "room": 40
+   },
+   {
+    "idx": 160,
+    "sibling": 161,
+    "room": 42
+   },
+   {
+    "idx": 162,
+    "sibling": 163,
+    "room": 41
+   },
+   {
+    "idx": 164,
+    "sibling": 165,
+    "room": 48
+   },
+   {
+    "idx": 166,
+    "sibling": 167,
+    "room": 54
+   },
+   {
+    "idx": 168,
+    "sibling": 169,
+    "room": 93
+   },
+   {
     "idx": 170,
     "sibling": 171,
     "room": 91
@@ -430,6 +450,11 @@
     "idx": 174,
     "sibling": 175,
     "room": 121
+   },
+   {
+    "idx": 176,
+    "sibling": 177,
+    "room": 165
    },
    {
     "idx": 189,
@@ -452,6 +477,31 @@
  "lip": {
   "doors": [
    {
+    "idx": 196,
+    "sibling": 197,
+    "room": 40
+   },
+   {
+    "idx": 198,
+    "sibling": 199,
+    "room": 42
+   },
+   {
+    "idx": 200,
+    "sibling": 201,
+    "room": 41
+   },
+   {
+    "idx": 202,
+    "sibling": 203,
+    "room": 48
+   },
+   {
+    "idx": 204,
+    "sibling": 205,
+    "room": 54
+   },
+   {
     "idx": 210,
     "sibling": 211,
     "room": 63
@@ -460,6 +510,46 @@
     "idx": 212,
     "sibling": 213,
     "room": 121
+   },
+   {
+    "idx": 214,
+    "sibling": 215,
+    "room": 122
+   },
+   {
+    "idx": 216,
+    "sibling": 217,
+    "room": 123
+   },
+   {
+    "idx": 218,
+    "sibling": 219,
+    "room": 205
+   },
+   {
+    "idx": 248,
+    "sibling": 249,
+    "room": 139
+   },
+   {
+    "idx": 250,
+    "sibling": 251,
+    "room": 142
+   },
+   {
+    "idx": 252,
+    "sibling": 253,
+    "room": 230
+   },
+   {
+    "idx": 254,
+    "sibling": 255,
+    "room": 268
+   },
+   {
+    "idx": 256,
+    "sibling": 257,
+    "room": 269
    },
    {
     "idx": 258,
@@ -517,25 +607,50 @@
     "room": 35
    },
    {
+    "idx": 344,
+    "sibling": 345,
+    "room": 249
+   },
+   {
+    "idx": 355,
+    "sibling": 356,
+    "room": 83
+   },
+   {
     "idx": 357,
     "sibling": 358,
     "room": 83
    },
    {
-    "idx": 504,
-    "sibling": null,
-    "room": 169
+    "idx": 359,
+    "sibling": 360,
+    "room": 86
    },
    {
-    "idx": 505,
-    "sibling": null,
-    "room": 169
+    "idx": 361,
+    "sibling": 362,
+    "room": 87
    }
   ],
   "used_bits": 2147483903
  },
  "tra": {
   "doors": [
+   {
+    "idx": 121,
+    "sibling": 122,
+    "room": 42
+   },
+   {
+    "idx": 127,
+    "sibling": 128,
+    "room": 48
+   },
+   {
+    "idx": 129,
+    "sibling": 130,
+    "room": 54
+   },
    {
     "idx": 135,
     "sibling": 136,
@@ -550,6 +665,46 @@
     "idx": 139,
     "sibling": 140,
     "room": 121
+   },
+   {
+    "idx": 141,
+    "sibling": 142,
+    "room": 122
+   },
+   {
+    "idx": 143,
+    "sibling": 144,
+    "room": 123
+   },
+   {
+    "idx": 157,
+    "sibling": 158,
+    "room": 195
+   },
+   {
+    "idx": 159,
+    "sibling": 160,
+    "room": 191
+   },
+   {
+    "idx": 161,
+    "sibling": 162,
+    "room": 191
+   },
+   {
+    "idx": 167,
+    "sibling": 168,
+    "room": 142
+   },
+   {
+    "idx": 169,
+    "sibling": 170,
+    "room": 230
+   },
+   {
+    "idx": 171,
+    "sibling": 172,
+    "room": 268
    },
    {
     "idx": 177,
@@ -592,9 +747,24 @@
     "room": 138
    },
    {
+    "idx": 255,
+    "sibling": 256,
+    "room": 83
+   },
+   {
     "idx": 257,
     "sibling": 258,
     "room": 83
+   },
+   {
+    "idx": 259,
+    "sibling": 260,
+    "room": 86
+   },
+   {
+    "idx": 261,
+    "sibling": 262,
+    "room": 87
    }
   ],
   "used_bits": 2147483902
@@ -602,8 +772,8 @@
  "cave": {
   "doors": [
    {
-    "idx": 280,
-    "sibling": 279,
+    "idx": 279,
+    "sibling": 280,
     "room": 116
    },
    {
@@ -851,11 +1021,6 @@
     "room": 39
    },
    {
-    "idx": 211,
-    "sibling": null,
-    "room": 18
-   },
-   {
     "idx": 212,
     "sibling": null,
     "room": 34
@@ -884,11 +1049,6 @@
     "idx": 227,
     "sibling": null,
     "room": 118
-   },
-   {
-    "idx": 228,
-    "sibling": null,
-    "room": 105
    },
    {
     "idx": 234,
@@ -1026,7 +1186,7 @@
     "room": 3
    }
   ],
-  "used_bits": 2147483651
+  "used_bits": 2147483779
  },
  "imp": {
   "doors": [
@@ -1211,9 +1371,24 @@
     "room": 38
    },
    {
-    "idx": 212,
-    "sibling": 213,
-    "room": 63
+    "idx": 230,
+    "sibling": 231,
+    "room": 21
+   },
+   {
+    "idx": 232,
+    "sibling": 233,
+    "room": 16
+   },
+   {
+    "idx": 235,
+    "sibling": 234,
+    "room": 22
+   },
+   {
+    "idx": 236,
+    "sibling": 237,
+    "room": 16
    }
   ],
   "used_bits": 2147483854
@@ -1236,7 +1411,7 @@
     "room": 118
    }
   ],
-  "used_bits": 2147483776
+  "used_bits": 2147483778
  },
  "wax": {
   "doors": [
@@ -1351,6 +1526,31 @@
  "sev": {
   "doors": [
    {
+    "idx": 179,
+    "sibling": 180,
+    "room": 40
+   },
+   {
+    "idx": 181,
+    "sibling": 182,
+    "room": 42
+   },
+   {
+    "idx": 183,
+    "sibling": 184,
+    "room": 41
+   },
+   {
+    "idx": 185,
+    "sibling": 186,
+    "room": 48
+   },
+   {
+    "idx": 187,
+    "sibling": 188,
+    "room": 54
+   },
+   {
     "idx": 191,
     "sibling": 192,
     "room": 91
@@ -1364,6 +1564,51 @@
     "idx": 195,
     "sibling": 196,
     "room": 121
+   },
+   {
+    "idx": 197,
+    "sibling": 198,
+    "room": 122
+   },
+   {
+    "idx": 199,
+    "sibling": 200,
+    "room": 123
+   },
+   {
+    "idx": 201,
+    "sibling": 202,
+    "room": 205
+   },
+   {
+    "idx": 203,
+    "sibling": 204,
+    "room": 165
+   },
+   {
+    "idx": 229,
+    "sibling": 230,
+    "room": 139
+   },
+   {
+    "idx": 231,
+    "sibling": 232,
+    "room": 142
+   },
+   {
+    "idx": 233,
+    "sibling": 234,
+    "room": 230
+   },
+   {
+    "idx": 235,
+    "sibling": 236,
+    "room": 268
+   },
+   {
+    "idx": 237,
+    "sibling": 238,
+    "room": 269
    },
    {
     "idx": 239,
@@ -1421,19 +1666,29 @@
     "room": 55
    },
    {
+    "idx": 328,
+    "sibling": 329,
+    "room": 249
+   },
+   {
+    "idx": 333,
+    "sibling": 334,
+    "room": 83
+   },
+   {
     "idx": 335,
     "sibling": 336,
     "room": 83
    },
    {
-    "idx": 491,
-    "sibling": null,
-    "room": 169
+    "idx": 337,
+    "sibling": 338,
+    "room": 86
    },
    {
-    "idx": 492,
-    "sibling": null,
-    "room": 169
+    "idx": 339,
+    "sibling": 340,
+    "room": 87
    }
   ],
   "used_bits": 2147483899

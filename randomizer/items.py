@@ -29,11 +29,11 @@ TYPE_CAPS = {
     "EXPLOSIVES": "explosives", "AUTOSURGEON": "autosurgeon", "TRACERBUG": "tracer_bug",
     "LASER": "laser", "BACKUPDISK": "backup_disk", "TARGETAMPLIFIER": "target_amplifier",
     "SKEDARBOMB": "skedar_bomb",
-    # needed by type: Chicago (remote mine), Air Force One (timed mine), Deep Sea PA (Farsight)
+    # needed by type: G5 (remote mine), Air Force One (timed mine), Deep Sea PA (Farsight)
     "REMOTEMINE": "remote_mine", "TIMEDMINE": "timed_mine", "FARSIGHT": "farsight",
 }
-# Weapons that blow things up, big or small: Extraction's office wall, Rescue's
-# hangar wall. The Dragon (proximity self-destruct), the Super Dragon (grenade
+# Weapons that blow things up, big or small: Extraction's office wall, Chicago's
+# dumpster, Rescue's hangar wall. The Dragon (proximity self-destruct), the Super Dragon (grenade
 # launcher) and the Phoenix (explosive shells) do it with their second function.
 EXPLOSIVE = {"GRENADE", "REMOTEMINE", "TIMEDMINE", "PROXIMITYMINE", "ROCKETLAUNCHER", "DEVASTATOR", "SLAYER",
              "DRAGON", "SUPERDRAGON", "PHOENIX"}
@@ -54,7 +54,8 @@ KEY_ITEMS = {
     ("depo", 140): ("g5_backup", "Dr. Caroll's backup disk"),
     ("lue", 102): ("infiltration_keycard", "the hangar lift keycard"),
     ("lip", 164): ("rescue_labcoat", "the lab technician disguise"),
-    ("lip", 352): ("rescue_keycard", "the autopsy lab keycard"),
+    ("lip", 349): ("rescue_medlab_keycard", "the medlab 2 keycard"),
+    ("lip", 352): ("rescue_keycard", "the operating room keycard"),
     ("cave", 159): ("airbase_suitcase", "the equipment suitcase"),
     ("cave", 164): ("airbase_uniform", "the stewardess uniform"),
     ("cave", 346): ("airbase_flightplans", "the flight plans"),
@@ -89,7 +90,7 @@ LABELS = {
     "DEVASTATOR": "a Devastator", "DRAGON": "a Dragon", "DY357LX": "a DY357-LX", "DY357MAGNUM": "a DY357 Magnum",
     "FARSIGHT": "a FarSight XR-20", "LAPTOPGUN": "a Laptop Gun", "MAULER": "a Mauler", "PHOENIX": "a Phoenix",
     "PSYCHOSISGUN": "a Psychosis Gun", "ROCKETLAUNCHER": "a Rocket Launcher", "SLAYER": "a Slayer",
-    "KEYCARD47": "a Rescue keycard", "KEYCARD49": "an Air Force One keycard",
+    "KEYCARD49": "an Air Force One keycard",
 }
 
 
@@ -123,7 +124,7 @@ KEY_EXPECT = {
     ("ame", 391): "NECKLACE", ("ear", 265): "K7AVENGER", ("ear", 443): "NIGHTVISION", ("ear", 446): "SHIELDTECHITEM",
     ("ark", 328): "KEYCARD4C", ("eld", 543): "KEYCARD4A", ("pete", 95): "REMOTEMINE", ("pete", 106): "DATAUPLINK",
     ("depo", 39): "KEYCARD45", ("depo", 52): "KEYCARD46", ("depo", 140): "BACKUPDISK", ("lue", 102): "KEYCARD4B",
-    ("lip", 164): "DISGUISE40", ("lip", 352): "KEYCARD48", ("cave", 159): "SUITCASE", ("cave", 164): "DISGUISE41",
+    ("lip", 164): "DISGUISE40", ("lip", 349): "KEYCARD47", ("lip", 352): "KEYCARD48", ("cave", 159): "SUITCASE", ("cave", 164): "DISGUISE41",
     ("cave", 346): "FLIGHTPLANS", ("rit", 124): "KEYCARD49", ("rit", 290): "SUITCASE", ("azt", 115): "PRESIDENTSCANNER",
     ("dam", 397): "RESEARCHTAPE", ("dam", 400): "RESEARCHTAPE", ("dam", 403): "RESEARCHTAPE", ("imp", 247): "RCP120",
     ("lee", 140): "NECKLACE",
@@ -151,6 +152,8 @@ def build_pool():
             n = seen[(home, w)] = seen.get((home, w), 0) + 1
             key, label = ki if ki else (f"{home}_{w.lower().replace(' ', '_')}_{n}", LABELS.get(w, w.title()))
             caps = tuple(c for c in (TYPE_CAPS.get(w), "explosive" if w in EXPLOSIVE else None) if c)
+            if ki and o["kind"] != "weapon":
+                caps = ()     # an object, not a gadget: G5's backup disk isn't the one Deep Sea asks for
             pool.append(Item(key, label, home, w, idx=o["idx"], start=start, diffs=frozenset(cats),
                              gives=caps, progression=bool(ki or caps), ammo_crate=(w == "AMMO CRATE"),
                              kind_hint=o["kind"]))

@@ -2,9 +2,10 @@
 
     python -m randomizer.survey.spots [--export randomizer/data/spots.json]
 
-Input: build/propdump/spots-<stage>.txt, written by the game itself
-(PD_RANDO=1 PD_RANDO_SPOTDUMP=1 pd.x86_64.exe --boot-stage 0x<stage>, see
-src/game/rando.c spotDump). Same idea as the GoldenEye randomizer's spots:
+Input: build/propdump/spots-<stage>-<0|1|2>.txt, written by the game itself on
+each difficulty (PD_RANDO=1 PD_RANDO_SPOTDUMP=<1|2|3> pd.x86_64.exe
+--boot-stage 0x<stage>, see src/game/rando.c spotDump): which doors are locked
+depends on it. Same idea as the GoldenEye randomizer's spots:
 
   pad     dead ends of the guards' route network: corners and the far ends of
           side rooms, never the middle of a route
@@ -15,7 +16,8 @@ Every spot is on the route network that starts where the player starts. The
 routes cross doors; a door that needs a key makes every spot behind it need
 that key (its lock bits are matched to the level's key items by the
 generator; bits no key item has mean a script unlocks it), and spots behind
-a door only a script opens ("script") only ever get filler.
+a door only a script opens ("script") only ever get filler. Each spot's locks
+are listed per difficulty; a crate or guard isn't listed where it doesn't exist.
 """
 
 import argparse
@@ -32,12 +34,14 @@ DUMP = ROOT / "build" / "propdump"
 
 OBJFLAG_INVINCIBLE = 0x00020000
 OBJFLAG2_IMMUNETOGUNFIRE = 0x00004000
+OBJFLAG_CANNOT_ACTIVATE = 0x02000000          # a door you can't open by hand
 OBJFLAG2_LOCKS = 0x08000000 | 0x10000000      # LOCKEDFRONT | LOCKEDBACK: a script opens it
+DIFFS = ("agent", "special", "perfect")
 EXCLUDE = {"agent": 0x10, "special": 0x20, "perfect": 0x40}
 SPAWN_ONLY = {"agent": 0x00000001, "special": 0x00000002, "perfect": 0x00000004}   # see chrdiffs below
 CONTAINER = re.compile(r"CRATE|BARREL|WASTEBIN|LAB_CONTAINER")
 MIN_START_DISTANCE = 600.0     # keep spots out of the spawn area
-DOOR_NEAR = 160.0              # a route passes a door when it runs this close to the door's position
+DOOR_MARGIN = 80.0             # a route crosses a door when it goes through it or passes this close to its edge
 TEAM_ALLY, TEAM_NONCOMBAT = 0x10, 0x80
 
 # Levels with no hiding spots of their own in Anywhere mode (
@@ -45,16 +49,19 @@ TEAM_ALLY, TEAM_NONCOMBAT = 0x10, 0x80
 NO_SPOTS = {"duel"}
 
 
-def parse(stage):
+def parse(stage, diff):
     out = dict(start=None, pads={}, waypoints={}, doors=[], objects=[], chrs=[])
-    for line in open(DUMP / f"spots-{stage:02x}.txt", encoding="latin1"):
+    for line in open(DUMP / f"spots-{stage:02x}-{DIFFS.index(diff)}.txt", encoding="latin1"):
         a = line.split()
         if not a:
             continue
         if a[0] == "S":
             out["start"] = (tuple(map(int, a[1:4])), int(a[4]))
         elif a[0] == "P":
-            out["pads"][int(a[1])] = dict(pos=tuple(map(int, a[2:5])), room=int(a[5]), lift=int(a[6]))
+            out["pads"].setdefault(int(a[1]), {}).update(pos=tuple(map(int, a[2:5])), room=int(a[5]), lift=int(a[6]))
+        elif a[0] == "N":
+            v = list(map(float, a[2:8]))
+            out["pads"].setdefault(int(a[1]), {}).update(normal=v[:3], up=v[3:], size=list(map(int, a[8:12])))
         elif a[0] == "W":
             out["waypoints"][int(a[1])] = dict(pad=int(a[2]), nb=[int(x) & 0x3FFFFFFF for x in a[3:]])
         elif a[0] == "D":
@@ -71,18 +78,26 @@ def parse(stage):
     return out
 
 
-def seg_dist(p, a, b):
-    """Distance from p to segment ab, on the floor plane (x, z)."""
-    px, pz, ax, az, bx, bz = p[0], p[2], a[0], a[2], b[0], b[2]
-    dx, dz = bx - ax, bz - az
-    L = dx * dx + dz * dz
-    t = 0.0 if L == 0 else max(0.0, min(1.0, ((px - ax) * dx + (pz - az) * dz) / L))
-    return math.hypot(px - (ax + t * dx), pz - (az + t * dz))
+def crosses(door, a, b):
+    """Does the straight route from a to b go through the door on this pad? A door
+    lies in the plane of its pad's up and look; its position may be a corner."""
+    n, up = door["normal"], door["up"]
+    look = [n[1] * up[2] - n[2] * up[1], n[2] * up[0] - n[0] * up[2], n[0] * up[1] - n[1] * up[0]]
+    dot = lambda p, axis: sum((p[i] - door["pos"][i]) * axis[i] for i in range(3))
+    da, db = dot(a, n), dot(b, n)
+    if da * db > 0 and min(abs(da), abs(db)) > DOOR_MARGIN / 2:
+        return False
+    t = 0.5 if abs(da - db) < 1 else max(0.0, min(1.0, da / (da - db)))
+    p = [a[i] + t * (b[i] - a[i]) for i in range(3)]
+    for axis, lo, hi in ((up, *door["size"][:2]), (look, *door["size"][2:])):
+        if not lo - DOOR_MARGIN < dot(p, axis) < hi + DOOR_MARGIN:
+            return False
+    return True
 
 
 def door_lock(d):
     """None (open), "script" or the key bits it needs."""
-    if d["flags2"] & OBJFLAG2_LOCKS:
+    if d["flags2"] & OBJFLAG2_LOCKS or d["flags"] & OBJFLAG_CANNOT_ACTIVATE:
         return "script"
     return d["keyflags"] or None
 
@@ -92,19 +107,11 @@ def route_needs(lv):
     (fewest locks). A "script" lock may be crossed: the generator only puts
     filler (never a needed item) behind one, since a script may never open it."""
     pads, wps = lv["pads"], lv["waypoints"]
-    doorpos = [(d, pads[d["pad"]]["pos"]) for d in lv["doors"] if d["pad"] in pads]
+    locked = [(pads[d["pad"]], door_lock(d)) for d in lv["doors"] if d["pad"] in pads and door_lock(d) is not None]
 
     def edge_locks(a, b):
-        pa, pb = pads[wps[a]["pad"]], pads[wps[b]["pad"]]
-        locks = set()
-        for d, pos in doorpos:
-            if abs(pos[1] - (pa["pos"][1] + pb["pos"][1]) / 2) > 300:
-                continue
-            if seg_dist(pos, pa["pos"], pb["pos"]) < DOOR_NEAR:
-                lock = door_lock(d)
-                if lock is not None:
-                    locks.add(lock)
-        return frozenset(locks)
+        pa, pb = pads[wps[a]["pad"]]["pos"], pads[wps[b]["pad"]]["pos"]
+        return frozenset(lock for pad, lock in locked if crosses(pad, pa, pb))
 
     # start: the nearest waypoint to where the player stands
     (sx, sy, sz), _ = lv["start"]
@@ -131,8 +138,27 @@ def chr_diffs(c):
 
 
 def find(lv_key):
+    """The level's spots, each with its locks per difficulty."""
+    out, stats = dict(pads=[], inside=[], guards=[]), {}
+    for diff in DIFFS:
+        r = find_on(lv_key, diff)
+        stats = stats or r["stats"]
+        for kind, name in (("pads", "pad"), ("inside", "idx"), ("guards", "idx")):
+            have = {s[name]: s for s in out[kind]}
+            for s in r[kind]:
+                locks = s.pop("locks")
+                if s[name] not in have:
+                    have[s[name]] = s
+                    s["locks"] = {}
+                    out[kind].append(s)
+                have[s[name]]["locks"][diff] = locks
+    out["stats"] = stats
+    return out
+
+
+def find_on(lv_key, diff):
     lv_def = levels.BY_KEY[lv_key]
-    lv = parse(lv_def.stage)
+    lv = parse(lv_def.stage, diff)
     if lv_key in NO_SPOTS or not lv["waypoints"] or not lv["start"]:
         return dict(pads=[], inside=[], guards=[], stats={})
     pads, wps = lv["pads"], lv["waypoints"]
@@ -169,19 +195,20 @@ def find(lv_key):
         locks = room_needs(o["rooms"][0], pos)
         if locks is None or math.dist(pos, start_pos) < MIN_START_DISTANCE:
             continue
-        diffs = [d for d, bit in EXCLUDE.items() if not o["flags2"] & bit]
+        if o["flags2"] & EXCLUDE[diff]:
+            continue
         out["inside"].append(dict(idx=o["idx"], model=model.replace("MODEL_", "").lower(), room=o["rooms"][0],
-                                  diffs=diffs, locks=sorted(locks, key=str)))
+                                  locks=sorted(locks, key=str)))
 
     for c in lv["chrs"]:
-        if not c["live"] or not c["armed"] or c["team"] & (TEAM_ALLY | TEAM_NONCOMBAT) or not c["rooms"]:
+        if diff not in chr_diffs(c) or not c["live"] or not c["armed"] or c["team"] & (TEAM_ALLY | TEAM_NONCOMBAT) or not c["rooms"]:
             continue
         pos = pads[c["pad"]]["pos"] if c["pad"] in pads else start_pos
         locks = room_needs(c["rooms"][0], pos)
         if locks is None:
             continue
         out["guards"].append(dict(chrnum=c["chrnum"], idx=c["idx"], body=c["body"], room=c["rooms"][0],
-                                  diffs=chr_diffs(c), locks=sorted(locks, key=str)))
+                                  locks=sorted(locks, key=str)))
 
     out["stats"] = dict(waypoints=len(wps), reached=len(best), doors=len(lv["doors"]),
                         keyed=sorted({hex(d["keyflags"]) for d in lv["doors"] if d["keyflags"]}),
@@ -198,12 +225,12 @@ def main():
         r = find(lv.key)
         data[lv.setup] = {k: v for k, v in r.items() if k != "stats"}
         s = r.get("stats", {})
-        locked = sum(1 for p in r["pads"] if p["locks"])
+        locked = sum(1 for p in r["pads"] if any(p["locks"].values()))
         print(f"{lv.key:13} pads {len(r['pads']):3} ({locked} behind keys)  inside {len(r['inside']):3}  "
               f"guards {len(r['guards']):3}  | routes {s.get('reached', 0)}/{s.get('waypoints', 0)} "
               f"doors {s.get('doors', 0)} keyed {s.get('keyed')} script {s.get('scripted')}")
     if a.export:
-        Path(a.export).write_text(json.dumps(data, indent=1), encoding="utf-8")
+        Path(a.export).write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

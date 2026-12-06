@@ -25,7 +25,7 @@ from . import levels, logic
 from .items import EXPLOSIVE, GOAL_WORD, POOL, PLAIN_START, Item, SPOT_CATS, DIFF_OF, WORLD
 from .rng import SeedRNG
 
-LOGIC_VERSION = 6             # bump whenever generation can change for the same code
+LOGIC_VERSION = 7             # bump whenever generation can change for the same code
 DIFFS = ("agent", "special", "perfect", "ltk", "dltk")
 DIFF_CHARS = "ASPLD"
 DIFF_LABELS = {"agent": "Agent", "special": "Special Agent", "perfect": "Perfect Agent", "ltk": "LTK", "dltk": "DLTK"}
@@ -65,6 +65,7 @@ NEW_KINDS = set(KIND_WEIGHT)   # spots that are not an original item location
 SPOTS = Path(__file__).resolve().parent / "data" / "spots.json"
 LOCKS = Path(__file__).resolve().parent / "data" / "locks.json"
 NEW_LOCKS_MAX = 10
+MAX_TRIES = 2000
 CHAIN = [lv.key for lv in levels.CHAIN]
 BONUS = [lv.key for lv in levels.BONUS]
 GOAL = levels.GOAL
@@ -125,7 +126,8 @@ def _b36(n):
 
 
 def fingerprint():
-    return hashlib.sha256(Path(WORLD).read_bytes() + SPOTS.read_bytes() + LOCKS.read_bytes()).hexdigest()
+    """The data the generator works from, whatever line endings the files have."""
+    return hashlib.sha256(b"".join(Path(p).read_bytes().replace(b"\r\n", b"\n") for p in (WORLD, SPOTS, LOCKS))).hexdigest()
 
 
 def version_tag():
@@ -195,22 +197,12 @@ FIXED_CATS = set()     # nothing pinned any more
 # keycard, the stewardess uniform) gets anything but a gun, body armor or a crate.
 GUNS = PLAIN_START | {"LASER"}
 
-# Original spots behind none / only some of their level's gates (the rest assume
-# every gate, which is safe). A keycard's carrier is met before the door it opens.
-VANILLA_NEEDS = {
-    "g5": {"g5_keycard_1": [], "g5_keycard_2": ["g5_keycard_1"]},
-    "infiltration": {"infiltration_keycard": []},
-    "rescue": {"rescue_keycard": []},
-    "af1": {"af1_keycard": []},
-}
-
 
 def original_spots(pool, diff, enabled, settings):
     """Every original place of a pooled item that has one on this difficulty
     (start items have none: they take other items' places)."""
     world = json.load(open(WORLD, encoding="utf-8"))
     d = {v: k for k, v in DIFF_OF.items()}[diff]
-    gates_by_level = {lv: sorted(logic.gates(lv, diff)) for lv in enabled}
     spots, own = [], {}
     for it in pool:
         if it.idx < 0 or not it.home or it.home not in enabled:
@@ -224,11 +216,12 @@ def original_spots(pool, diff, enabled, settings):
             continue
         if it.ammo_crate and not settings.ammo_crates:
             continue
-        table = VANILLA_NEEDS.get(it.home, {})
-        needs = table.get(it.key)
-        skip = tuple(sorted(set(gates_by_level[it.home]) - set(needs))) if needs is not None else ()
-        sp = Spot(it.home, cat, it.idx, f"where {it.label} is in the original game", skip,
-                  tuple(logic.SPOT_NEEDS.get((it.home, it.idx), ())), row["kind"], oweapon=row["item"])
+        place = (it.home, it.idx)
+        if diff in logic.SHUT_SPOTS.get(place, ()):
+            continue
+        sp = Spot(it.home, cat, it.idx, f"where {it.label} is in the original game",
+                  tuple(logic.SKIP_GATES.get(place, ())), logic.spot_needs(*place, diff), row["kind"],
+                  oweapon=row["item"], filler=place in logic.FILLER_SPOTS)
         spots.append(sp)
         own[it.key] = sp
     return spots, own
@@ -278,19 +271,19 @@ def new_spots(diff, enabled, settings, kinds):
         d = data.get(levels.BY_KEY[lv].setup, {})
         if "pad" in kinds:
             for s in d.get("pads", []):
-                needs = lock_needs(lv, s["locks"])
+                needs = lock_needs(lv, s["locks"][diff])
                 out.append(Spot(lv, "pad", s["pad"], f"on the floor in room {s['room']} (pad {s['pad']})",
                                 needs=needs or (), filler=needs is None))
         if "inside" in kinds:
             for s in d.get("inside", []):
-                if diff in s["diffs"]:
-                    needs = lock_needs(lv, s["locks"])
+                if diff in s["locks"]:       # it exists on this difficulty
+                    needs = lock_needs(lv, s["locks"][diff])
                     out.append(Spot(lv, "inside", s["idx"], f"inside a {s['model'].replace('_', ' ')} (#{s['idx']})",
                                     needs=needs or (), filler=needs is None))
         if "guard (any)" in kinds:
             for s in d.get("guards", []):
-                if diff in s["diffs"]:
-                    needs = lock_needs(lv, s["locks"])
+                if diff in s["locks"]:
+                    needs = lock_needs(lv, s["locks"][diff])
                     out.append(Spot(lv, "guard (any)", s["idx"], f"carried by a guard (character {s['chrnum']})",
                                     needs=needs or (), filler=True))
     return out
@@ -372,18 +365,20 @@ class World:
 
 # ------------------------------------------------------------------ generation
 
-def pick_new_locks(seed, settings, enabled):
+def pick_new_locks(seed, settings, enabled, room=NEW_LOCKS_MAX):
     """Extra locks: up to `new_locks` normally open doors get locked, one per
     level, spread over random levels (randomizer/data/locks.json). Each gets a
     key, "the <Level> key", shuffled like any item; the lock gates its level.
+    Never more than `room`: the keys need places to lie in.
     From its own random stream: the same seed and count lock the same doors.
     Returns ([(level, door cmd idx, lock bit)], [key items])."""
-    if not settings.new_locks:
+    count = min(settings.new_locks, room)
+    if count <= 0:
         return [], []
     data = json.loads(LOCKS.read_text(encoding="utf-8"))
     rng = SeedRNG(seed ^ 0x4C4F434B53)
     eligible = [lv for lv in enabled if data.get(levels.BY_KEY[lv].setup, {}).get("doors")]
-    chosen = rng.sample(eligible, min(settings.new_locks, len(eligible)))
+    chosen = rng.sample(eligible, min(count, len(eligible)))
     locks, keys = [], []
     for lv in sorted(chosen, key=lambda k: levels.BY_KEY[k].stage):
         d = data[levels.BY_KEY[lv].setup]
@@ -477,12 +472,9 @@ def generate(seed, settings):
 
     pool = [it for it in POOL if (not it.home or it.home in enabled)
             and (diff in it.diffs or (settings.jp_armor and it.weapon == "BODY ARMOR"))
-            and (it.letter < 0 or settings.goal == "letters") and (not it.ammo_crate or settings.ammo_crates)]
-    locks, lock_keys = pick_new_locks(seed, settings, enabled)
-    pool += lock_keys
-    extra_gates = {it.newlock: [it.key] for it in lock_keys}
-    needed = logic.required_capabilities(diff, enabled) | {it.key for it in pool if it.clearance or it.letter >= 0} \
-        | {it.key for it in lock_keys}
+            and (it.letter < 0 or settings.goal == "letters") and (not it.ammo_crate or settings.ammo_crates)
+            and diff not in logic.SHUT_SPOTS.get((it.home, it.idx), ())]
+    needed = logic.required_capabilities(diff, enabled) | {it.key for it in pool if it.clearance or it.letter >= 0}
     must = [it for it in pool if it.key in needed]      # needed as this very object
     shared = sorted(c for c in needed if not any(c in it.capabilities() for it in must))
     providers = {c: [it for it in pool if c in it.capabilities()] for c in shared}
@@ -494,10 +486,17 @@ def generate(seed, settings):
     anywhere = settings.placement == "anywhere"
     kinds = ({"pad", "guard (any)"} if anywhere else set()) | ({"inside"} if settings.containers else set())
     all_spots += new_spots(diff, enabled, settings, kinds)
+    # Extra locks: as many as there are sure places for their keys. Perfect Agent
+    # with original locations only has room for two or three, plus some when there are no letters.
+    room = sum(not s.filler for s in all_spots) - (len(must) - START_LEVELS + len(shared))
+    locks, lock_keys = pick_new_locks(seed, settings, enabled, room)
+    pool += lock_keys
+    must += lock_keys
+    extra_gates = {it.newlock: [it.key] for it in lock_keys}
     fixed = {own[it.key]: it for it in pool if it.key in own and own[it.key].kind in FIXED_CATS}
     all_spots = [s for s in all_spots if s not in fixed]
     fixed_keys = {it.key for it in fixed.values()}
-    for attempt in range(2000):
+    for attempt in range(MAX_TRIES):
         # a capability many items give (any explosive, any data uplink...) needs
         # one of them placed by the logic; the others go wherever, as spares
         prog = list(must)

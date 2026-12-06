@@ -2,7 +2,7 @@
 
     python -m randomizer.survey.locks [--export randomizer/data/locks.json]
 
-From the game's own dump (build/propdump/spots-<stage>.txt, see spots.py) and
+From the game's own dump (build/propdump/spots-<stage>-<difficulty>.txt, see spots.py) and
 the setup sources. A door qualifies when it is normally open to the player:
 no key, no one-way lock, not deactivated or unusable, not a lift's door, not
 one a script refers to (tagged), an ordinary sliding/swinging/vertical door,
@@ -16,7 +16,6 @@ so a new lock gets a bit nothing else in the level opens.
 
 import argparse
 import json
-import math
 import re
 from pathlib import Path
 
@@ -81,8 +80,18 @@ def source_facts(setup):
 
 
 def find(lv_key):
+    """Doors that qualify on every difficulty; bits used on any."""
+    per = [find_on(lv_key, d) for d in spots.DIFFS]
+    common = set.intersection(*({d["idx"] for d in r["doors"]} for r in per))
+    used = 0
+    for r in per:
+        used |= r["used_bits"]
+    return dict(doors=[d for d in per[0]["doors"] if d["idx"] in common], used_bits=used)
+
+
+def find_on(lv_key, diff):
     lv_def = levels.BY_KEY[lv_key]
-    lv = spots.parse(lv_def.stage)
+    lv = spots.parse(lv_def.stage, diff)
     if not lv["waypoints"] or not lv["start"]:
         return dict(doors=[], used_bits=0)
     tagged, lift, sibling = source_facts(lv_def.setup)
@@ -92,13 +101,12 @@ def find(lv_key):
     def on_route(d):
         if d["pad"] not in pads:
             return False
-        pos = pads[d["pad"]]["pos"]
         for w in best:
             for n in wps[w]["nb"]:
                 if n not in best:
                     continue
                 pa, pb = pads[wps[w]["pad"]]["pos"], pads[wps[n]["pad"]]["pos"]
-                if abs(pos[1] - (pa[1] + pb[1]) / 2) < 300 and spots.seg_dist(pos, pa, pb) < spots.DOOR_NEAR:
+                if spots.crosses(pads[d["pad"]], pa, pb):
                     return True
         return False
 
@@ -142,7 +150,7 @@ def main():
         free = 31 - bin(r["used_bits"] & 0x7FFFFFFF).count("1")
         print(f"{lv.key:13} lockable doors {len(r['doors']):3}  free lock bits {free}")
     if a.export:
-        Path(a.export).write_text(json.dumps(data, indent=1), encoding="utf-8")
+        Path(a.export).write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

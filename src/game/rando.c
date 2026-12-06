@@ -24,6 +24,8 @@
 #include "game/rando.h"
 #include "game/setuputils.h"
 #include "game/inv.h"
+#include "game/lv.h"
+#include "game/objectives.h"
 #include "game/bondgun.h"
 #include "game/game_0b0fd0.h"
 #include "game/hudmsg.h"
@@ -54,7 +56,6 @@
 #include "lib/dma.h"
 #include "game/pak.h"
 #include "game/options.h"
-#include "game/lv.h"
 void *memset(void *str, s32 c, size_t n);
 #define memcmp(a, b, n) bcmp((a), (b), (n))
 #define rngRandom() random()
@@ -941,26 +942,70 @@ static void kingDoorsUnlock(void)
 	RLOG("Skedar King's door unlocked");
 }
 
-/* Running out of Devastator grenades never fails Skedar Ruins: its
- * check (ailist 0x1024) is renumbered below 0x1000, so the level never starts
- * it as a background script (game_00b820.c starts every id >= 0x1000). */
-static void skedarNoGrenadeFail(void)
+/* Turn off one of a level's background scripts: it is renumbered below 0x1000,
+ * so the level never starts it (game_00b820.c starts every id >= 0x1000). */
+static s32 scriptOff(s32 id, const char *what)
 {
 	s32 i;
 
-	if (!g_StageSetup.ailists) {
-		return;
-	}
-
-	for (i = 0; g_StageSetup.ailists[i].list != NULL; i++) {
-		if (g_StageSetup.ailists[i].id == 0x1024) {
+	for (i = 0; g_StageSetup.ailists && g_StageSetup.ailists[i].list != NULL; i++) {
+		if (g_StageSetup.ailists[i].id == id) {
 			g_StageSetup.ailists[i].id = 0x0ffe;
-			RLOG("Skedar Ruins: grenade-wasted check off");
-			return;
+			RLOG("script off: %s", what);
+			return 1;
 		}
 	}
 
-	RLOG("Skedar Ruins: grenade-wasted check not found");
+	RLOG("script not found: %s", what);
+	return 0;
+}
+
+#define G5_BACKUPDISK_TAG     0x0c
+#define G5_BACKUP_COLLECTED   0x08000000   /* setupdepo.c's stage flags */
+#define G5_MEETING_RECORDED   0x10000000
+
+static s32 s_g5Backup;   /* watching for the backup disk (g5BackupTick) */
+
+/* Scripts that punish having an item before the original game could give it to you. */
+static void scriptFixes(s32 stagenum)
+{
+	s_g5Backup = 0;
+
+	switch (stagenum) {
+	case STAGE_SKEDARRUINS:
+		/* running out of Devastator grenades failed the level */
+		scriptOff(0x1024, "Skedar Ruins' grenade-wasted check");
+		break;
+	case STAGE_RESCUE:
+		/* a countdown from the moment you have the lab coat, then the disguise
+		 * is uncovered and the objective fails: it ran from the first second
+		 * for a coat found in another level */
+		scriptOff(0x1009, "Rescue's disguise countdown");
+		break;
+	case STAGE_G5BUILDING:
+		/* having the backup disk ends the infiltration (Agent: the escape doors
+		 * blow up, the alarm goes off, the meeting is called off): now only
+		 * once the meeting is recorded (g5BackupTick) */
+		s_g5Backup = scriptOff(0x100b, "G5's backup disk check");
+		break;
+	}
+}
+
+/* G5's own check for the backup disk, once the meeting is recorded. */
+static void g5BackupTick(void)
+{
+	struct defaultobj *obj;
+
+	if (!s_g5Backup || (g_StageFlags & G5_BACKUP_COLLECTED) || !(g_StageFlags & G5_MEETING_RECORDED)) {
+		return;
+	}
+
+	obj = objFindByTagId(G5_BACKUPDISK_TAG);
+
+	if (obj && obj->prop && invHasProp(obj->prop)) {
+		g_StageFlags |= G5_BACKUP_COLLECTED;
+		RLOG("G5: the meeting is recorded and the backup disk is yours");
+	}
 }
 
 /* ------------------------------------------------------------ item placement */
@@ -1608,11 +1653,13 @@ static void propDump(s32 stagenum)
 	exit(0);
 }
 
-/* test/data: PD_RANDO_SPOTDUMP=1 writes $S/propdump/spots-<stage>.txt once the
- * level's objects exist, then quits. Raw material for Anywhere-mode hiding
+/* test/data: PD_RANDO_SPOTDUMP=1, 2 or 3 (Agent, Special Agent, Perfect Agent)
+ * writes $S/propdump/spots-<stage>-<0|1|2>.txt once the level's scripts have
+ * locked their doors, then quits. Raw material for Anywhere-mode hiding
  * spots (randomizer/survey/spots.py):
  *   S x y z room                      where the player starts
  *   P pad x y z room lift flags       every pad
+ *   N pad nx ny nz ux uy uz y1 y2 z1 z2   its normal (which side of a door is its front), up and size
  *   W wp pad n1 n2 ...                guard route network (neighbour = waypoint index | flag bits)
  *   D idx pad keyflags flags flags2 doorflags doortype r1 r2 ...   doors (rooms they touch)
  *   O idx type model pad flags flags2 flags3 maxdamage live r1 ... every other object
@@ -1625,7 +1672,7 @@ static void spotDump(s32 stagenum)
 	FILE *f;
 	struct pad pad;
 
-	snprintf(path, sizeof(path), "$S/propdump/spots-%02x.txt", stagenum);
+	snprintf(path, sizeof(path), "$S/propdump/spots-%02x-%d.txt", stagenum, lvGetDifficulty());
 	fsCreateDir("$S/propdump");
 	f = fsFileOpenWrite(path);
 	if (!f || !p || !g_PadsFile) {
@@ -1638,7 +1685,10 @@ static void spotDump(s32 stagenum)
 	}
 
 	for (i = 0; i < g_PadsFile->numpads; i++) {
-		padUnpack(i, PADFIELD_POS | PADFIELD_ROOM | PADFIELD_LIFT | PADFIELD_FLAGS, &pad);
+		padUnpack(i, PADFIELD_POS | PADFIELD_ROOM | PADFIELD_LIFT | PADFIELD_FLAGS | PADFIELD_NORMAL | PADFIELD_UP | PADFIELD_BBOX, &pad);
+		fprintf(f, "N %d %f %f %f %f %f %f %d %d %d %d\n", i, pad.normal.f[0], pad.normal.f[1], pad.normal.f[2],
+				pad.up.f[0], pad.up.f[1], pad.up.f[2], (s32)pad.bbox.ymin, (s32)pad.bbox.ymax, (s32)pad.bbox.zmin,
+				(s32)pad.bbox.zmax);
 		fprintf(f, "P %d %d %d %d %d %d %x\n", i, (s32)pad.pos.x, (s32)pad.pos.y, (s32)pad.pos.z, pad.room,
 				pad.liftnum, pad.flags);
 	}
@@ -1700,6 +1750,10 @@ void randoPatchSetup(s32 stagenum)
 	if (dump && dump[0] == '1' && !g_Vars.normmplayerisrunning) {
 		propDump(stagenum);
 	}
+	dump = getenv("PD_RANDO_SPOTDUMP");
+	if (dump && dump[0] >= '1' && dump[0] <= '3') {
+		lvSetDifficulty(dump[0] - '1');
+	}
 	if (getenv("PD_RANDO_UNLOCKDUMP")) {
 		unlockDump();
 	}
@@ -1713,14 +1767,13 @@ void randoPatchSetup(s32 stagenum)
 	s_numtrack = 0;
 	s_kingLocked = 0;
 	s_kingdoor[0] = s_kingdoor[1] = NULL;
+	s_g5Backup = 0;
 
 	if (!randoActive() || g_Vars.normmplayerisrunning) {
 		return;
 	}
 
-	if (stagenum == STAGE_SKEDARRUINS) {
-		skedarNoGrenadeFail();
-	}
+	scriptFixes(stagenum);
 
 	pdModeApply();
 	mirrorStageStart(stagenum);
@@ -1901,7 +1954,7 @@ static void topUp(void)
 			starterAmmo(it->weaponnum);
 		}
 	}
-	if (stagenum == STAGE_CHICAGO && invHasSingleWeaponExcAllGuns(WEAPON_REMOTEMINE)) {
+	if ((stagenum == STAGE_CHICAGO || stagenum == STAGE_G5BUILDING) && invHasSingleWeaponExcAllGuns(WEAPON_REMOTEMINE)) {
 		ammoAtLeast(AMMOTYPE_REMOTE_MINE, 1);
 	}
 	if (stagenum == STAGE_AIRFORCEONE && invHasSingleWeaponExcAllGuns(WEAPON_TIMEDMINE)) {
@@ -1910,7 +1963,7 @@ static void topUp(void)
 	if (stagenum == STAGE_DEEPSEA && invHasSingleWeaponExcAllGuns(WEAPON_FARSIGHT)) {
 		ammoAtLeast(AMMOTYPE_FARSIGHT, 8);
 	}
-	if (stagenum == STAGE_EXTRACTION) {   /* the office wall */
+	if (stagenum == STAGE_EXTRACTION || stagenum == STAGE_CHICAGO) {   /* the office wall, the dumpster */
 		for (i = 0; i < ARRAYCOUNT(s_explosives); i++) {
 			if (invHasSingleWeaponExcAllGuns(s_explosives[i][0])) {
 				ammoAtLeast(ammoTypeOf(s_explosives[i][0], s_explosives[i][1]), s_explosives[i][2]);
@@ -2332,9 +2385,9 @@ void randoTick(void)
 {
 #ifndef PLATFORM_N64
 	{
-		/* data: PD_RANDO_SPOTDUMP=1 dumps the level a few frames into play (everything exists by then) */
+		/* data: dump the level a second into play (everything exists by then) */
 		const char *dump = getenv("PD_RANDO_SPOTDUMP");
-		if (dump && dump[0] == '1' && g_Vars.lvframenum > 3 && g_Vars.currentplayer && g_Vars.currentplayer->prop
+		if (dump && dump[0] >= '1' && dump[0] <= '3' && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop
 				&& g_Vars.stagenum < STAGE_TITLE) {
 			spotDump(g_Vars.stagenum);
 		}
@@ -2342,6 +2395,9 @@ void randoTick(void)
 #endif
 	if (s_givePending && g_Vars.lvupdate240 > 0 && g_Vars.currentplayer && !g_Vars.normmplayerisrunning) {
 		giveOwnItems();
+	}
+	if (g_Vars.lvupdate240 > 0 && g_Vars.currentplayer) {
+		g5BackupTick();
 	}
 	carryTick();
 

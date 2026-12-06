@@ -61,7 +61,7 @@ code.
 |---|---|---|
 | **Difficulty** | Agent / Special Agent / Perfect Agent / LTK / DLTK | The game difficulty. Harder ones have more objectives and so need more items. **LTK** and **DLTK** are the game's Perfect Dark difficulty on Perfect Agent's levels, with fixed enemy settings so every racer plays the same: LTK has enemy health at the minimum and enemy damage, accuracy and reaction speed at the maximum; DLTK has all four at the maximum. |
 | **Logic** | Easy / Advanced | Which tricks a seed is allowed to *require*. **Easy:** none. **Advanced:** known tricks, such as getting into Cassandra's office without the keycard. |
-| **Item locations** | Anywhere / Original locations only (default) | **Original:** items go only where the original game has an item (about 109 places on Agent, 93 on Special Agent, 79 on Perfect Agent). **Anywhere:** hiding spots all over each level, and any armed guard. |
+| **Item locations** | Anywhere / Original locations only (default) | **Original:** items go only where the original game has an item (about 106 places on Agent, 90 on Special Agent, 79 on Perfect Agent). **Anywhere:** hiding spots all over each level, and any armed guard. |
 | **Shuffle ammo crates too** | on / off | Ammo crates join the shuffle. |
 | **Hide items inside crates and barrels (boxsanity)** | on / off | Crates and barrels can hold items too. Shoot them open. |
 | **Ammo in dropped guns** | Normal / 1-30 / Random | Rounds in a gun picked up from a guard. |
@@ -71,7 +71,7 @@ code.
 | **Use JP auto-aim** | on / off | The Japanese release's more generous auto-aim on the harder difficulties. |
 | **Goal** | Find the SKEDAR letters / Beat every level | See above. |
 | **Include the special missions** | on / off | Adds the four special missions and their items to the run. |
-| **Extra locks** | 0-10 | Locks doors that are normally open. Each gets a new key, hidden like any other item. |
+| **Extra locks** | 0-10 | Locks doors that are normally open. Each gets a new key, hidden like any other item. You get fewer when there aren't enough places for the keys: about 3 on Perfect Agent with original locations and the letters goal. |
 | **Mirror mode** (PC only) | Off / 50% of levels / Every level | Flips the world left to right. |
 | **Keys and gadgets glow gold** (PC only) | on / off | Items still to find glow until you pick them up. |
 | **Announce carried items** | on / off | When a level starts, tells you which items it hands you. |

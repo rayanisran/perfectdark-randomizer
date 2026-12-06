@@ -10,6 +10,44 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
+## [r2](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r2) (2026-12-06)
+
+**Most r1 seeds can't be finished.** Needed items could lie where you can't get
+them. Start a new seed with r2. Race codes from r1 don't work in it.
+
+### Fixed
+
+- Needed items no longer go to places that are locked for good, that open only
+  once the goal is met, or that you can miss. The launcher's logic now also
+  knows places that need the data uplink, a disguise, the CamSpy or an
+  explosive. Its door data now comes from the running game, per difficulty.
+- Items some levels can't be beaten without are now guaranteed:
+  - **Chicago:** both items from the drop point.
+  - **G5 Building:** a remote mine on Special and Perfect Agent.
+  - **Area 51: Rescue:** the medlab 2 keycard, now told apart from the
+    operating room's.
+  - **Air Force One:** the equipment case on Agent too.
+  - **Carrington Institute: Defense:** the data uplink.
+- **Deep Sea** on Perfect Agent asked for its own backup disk, but the logic
+  took the G5 Building's disk for it.
+- **G5 Building:** carrying the backup disk in from another level failed the
+  meeting objective.
+- **Area 51: Rescue:** carrying the lab coat in from another level started the
+  disguise's countdown.
+- Windows and Linux could give the same seed different race codes.
+
+### Changed
+
+- **Extra locks** are limited to the number of places left for their keys. With
+  original locations only, Perfect Agent has room for about 3, or 8-9 with the
+  goal "beat every level". All 10 fit with ammo crates, crates and barrels, or
+  items anywhere.
+- **N64:** the fixes are in the game too, so build the base ROM again.
+
+A separate program checked 3,600 generated seeds (nine mixes of settings on four
+difficulties), following doors, scripts and items, and could finish all of them. Nobody has played a full run on r2 yet, so please
+report anything that gets one stuck.
+
 ## [r1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r1) (2026-12-06)
 
 The first release. You need your own *Perfect Dark* US V1.1 ROM
