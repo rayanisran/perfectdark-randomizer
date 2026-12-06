@@ -28,7 +28,7 @@ from . import levels, logic
 from .items import EXPLOSIVE, GOAL_WORD, POOL, PLAIN_START, Item, SPOT_CATS, DIFF_OF, WORLD
 from .rng import SeedRNG
 
-LOGIC_VERSION = 5             # bump whenever generation can change for the same code
+LOGIC_VERSION = 6             # bump whenever generation can change for the same code
 DIFFS = ("agent", "special", "perfect", "ltk", "dltk")
 DIFF_CHARS = "ASPLD"
 DIFF_LABELS = {"agent": "Agent", "special": "Special Agent", "perfect": "Perfect Agent", "ltk": "LTK", "dltk": "DLTK"}
@@ -102,6 +102,7 @@ class Settings:
     jp_armor: bool = False
     jp_autoaim: bool = False
     ammo_crates: bool = False       # PD option (off by default): ammo crates join the shuffle
+    keep_ammo: bool = False         # a level you don't beat gives back the ammo you came in with
 
     def flags(self):
         return (1 if self.bonus else 0) | (TIERS.index(self.tier) << 1) | (8 if self.containers else 0) | \
@@ -110,7 +111,8 @@ class Settings:
                (PLACEMENTS.index(self.placement) << 11) | (GOALS.index(self.goal) << 12) | \
                (("off", "on", "all").index(self.mirror) << 13) | ((self.drop_ammo & 31) << 15) | \
                (1 << 20 if self.armor_respawn else 0) | (1 << 21 if self.jp_armor else 0) | \
-               (1 << 22 if self.jp_autoaim else 0) | (1 << 23 if self.ammo_crates else 0)
+               (1 << 22 if self.jp_autoaim else 0) | (1 << 23 if self.ammo_crates else 0) | \
+               (1 << 24 if self.keep_ammo else 0)
 
 
 # ------------------------------------------------------------------ race codes
@@ -145,7 +147,7 @@ def parse_race_code(code):
     if tag.lower() != version_tag().lower():
         raise ValueError(f"this code is for randomizer version {tag}, this copy is {version_tag().upper()}")
     d, flags = parts[2][0], int(parts[2][1:] or "0", 16)
-    if flags >> 24:
+    if flags >> 25:
         raise ValueError("this code has settings this copy doesn't know: both racers need the same version")
     if d not in DIFF_CHARS or (flags >> 1) & 3 == 3 or (flags >> 13) & 3 == 3:
         raise ValueError("this code has settings this copy doesn't know: both racers need the same version")
@@ -155,7 +157,8 @@ def parse_race_code(code):
                  carriers=("greyer", "same")[(flags >> 10) & 1], placement=PLACEMENTS[(flags >> 11) & 1],
                  goal=GOALS[(flags >> 12) & 1], mirror=("off", "on", "all")[(flags >> 13) & 3],
                  drop_ammo=(flags >> 15) & 31, armor_respawn=bool(flags >> 20 & 1),
-                 jp_armor=bool(flags >> 21 & 1), jp_autoaim=bool(flags >> 22 & 1), ammo_crates=bool(flags >> 23 & 1))
+                 jp_armor=bool(flags >> 21 & 1), jp_autoaim=bool(flags >> 22 & 1), ammo_crates=bool(flags >> 23 & 1),
+                 keep_ammo=bool(flags >> 24 & 1))
     return int(parts[3], 36), s
 
 
@@ -218,6 +221,8 @@ def original_spots(pool, diff, enabled, settings):
         setup = levels.BY_KEY[it.home].setup
         row = next(o for o in world[setup]["objects"] if o["idx"] == it.idx)
         cat = row["cat"].get(d)
+        if cat is None and settings.jp_armor and row["kind"] == "shield":
+            cat = next((c for c in row["cat"].values() if c in SPOT_CATS), None)   # on every difficulty
         if cat not in SPOT_CATS:
             continue
         if it.ammo_crate and not settings.ammo_crates:
@@ -473,7 +478,8 @@ def generate(seed, settings):
     rng = SeedRNG(seed)
     enabled = CHAIN + (BONUS if settings.bonus else [])
 
-    pool = [it for it in POOL if (not it.home or it.home in enabled) and diff in it.diffs
+    pool = [it for it in POOL if (not it.home or it.home in enabled)
+            and (diff in it.diffs or (settings.jp_armor and it.weapon == "BODY ARMOR"))
             and (it.letter < 0 or settings.goal == "letters") and (not it.ammo_crate or settings.ammo_crates)]
     locks, lock_keys = pick_new_locks(seed, settings, enabled)
     pool += lock_keys
@@ -551,8 +557,15 @@ def generate(seed, settings):
         rest = [s for s in all_spots if s not in placement]
         rng.shuffle(filler)
         # ammo crates first (when they're on, they ARE the shuffle: the option
-        # must not just pull in more guns), body armor last
-        filler.sort(key=lambda it: (it.weapon != "AMMO CRATE") + (it.weapon == "BODY ARMOR"))
+        # must not just pull in more guns), then one of each gadget; body armor,
+        # guns and spare gadgets share what's left, as in the GoldenEye randomizer
+        # (health never comes back on its own, so a run needs some armor)
+        have, rank = {it.weapon for it in prog}, {}
+        for it in filler:
+            spare = it.weapon == "BODY ARMOR" or it.weapon in GUNS or it.weapon in have
+            rank[it.key] = 0 if it.weapon == "AMMO CRATE" else 2 if spare else 1
+            have.add(it.weapon)
+        filler.sort(key=lambda it: rank[it.key])
         left_out = []
         for item in filler:
             free = [s for s in rest if allowed(item, s, own, prog_keys)]
@@ -634,6 +647,9 @@ def describe(settings):
             f"extra locks {s.new_locks}, glowing items {onoff(s.glow_items)}, announce carried items {onoff(s.show_handover)}, "
             f"guards carrying items: {CARRIER_LABELS[s.carriers].lower()}, "
             f"ammo in dropped guns: {'normal' if not s.drop_ammo else 'random' if s.drop_ammo == DROP_AMMO_RANDOM else s.drop_ammo}, "
+            + ("body armors respawn, " if s.armor_respawn else "")
+            + ("ammo comes back if a level isn't beaten, " if s.keep_ammo else "")
+            + ("JP body armors, " if s.jp_armor else "") + ("JP auto-aim, " if s.jp_autoaim else "") +
             f"special missions {onoff(s.bonus)}, "
             f"goal: {GOAL_LABELS[s.goal][:1].lower()}{GOAL_LABELS[s.goal][1:]}")
 
@@ -669,6 +685,10 @@ def main(argv=None):
     ap.add_argument("--mirror", choices=MIRRORS, default="off", help="on: about half the levels; all: every level")
     ap.add_argument("--new-locks", type=int, default=0, help="extra locks on normally open doors (0-10)")
     ap.add_argument("--drop-ammo", default="normal", help="ammo in a gun a guard drops: normal, random or 1-30")
+    ap.add_argument("--keep-ammo", action="store_true", help="a level you don't beat gives back the ammo you came in with")
+    ap.add_argument("--armor-respawn", action="store_true", help="body armors lie there again on every visit")
+    ap.add_argument("--jp-armor", action="store_true", help="every body armor on every difficulty (Japanese version)")
+    ap.add_argument("--jp-autoaim", action="store_true", help="the Japanese version's stronger auto-aim")
     ap.add_argument("--race")
     ap.add_argument("--out", default="build/rando")   # the game reads <its folder>/rando
     a = ap.parse_args(argv)
@@ -678,7 +698,8 @@ def main(argv=None):
         seed = a.seed if a.seed is not None else new_seed()
         settings = Settings(difficulty=a.difficulty, placement=a.placement, goal=a.goal,
                             bonus=not a.no_bonus, ammo_crates=a.ammo_crates, containers=a.containers, mirror=a.mirror,
-                            new_locks=min(max(a.new_locks, 0), NEW_LOCKS_MAX),
+                            new_locks=min(max(a.new_locks, 0), NEW_LOCKS_MAX), keep_ammo=a.keep_ammo,
+                            armor_respawn=a.armor_respawn, jp_armor=a.jp_armor, jp_autoaim=a.jp_autoaim,
                             drop_ammo=DROP_AMMO if a.drop_ammo == "normal" else DROP_AMMO_RANDOM
                             if a.drop_ammo == "random" else min(max(int(a.drop_ammo), 1), 30))
     result = generate(seed, settings)

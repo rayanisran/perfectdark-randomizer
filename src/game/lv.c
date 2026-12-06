@@ -437,6 +437,7 @@ void lvReset(s32 stagenum)
 			playerLoadDefaults();
 			playerReset();
 			playerSpawn();
+			randoPlayerReady();
 			bheadReset();
 
 			if (g_Vars.normmplayerisrunning && (g_MpSetup.options & MPOPTION_TEAMSENABLED)) {
@@ -1940,7 +1941,7 @@ void lvUpdateSoloHandicaps(void)
 #if VERSION >= VERSION_JPN_FINAL
 			g_AutoAimScale = 0.75f;
 #else
-			g_AutoAimScale = g_Jpn ? 1.1f : 0.75f;
+			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 1.1f : 0.75f;
 #endif
 			g_AmmoQuantityScale = 1.5f;
 			g_AttackWalkDurationScale = 0.5f;
@@ -1957,7 +1958,7 @@ void lvUpdateSoloHandicaps(void)
 #if VERSION >= VERSION_JPN_FINAL
 			g_AutoAimScale = 0.2f;
 #else
-			g_AutoAimScale = g_Jpn ? 0.75f : 0.2f;
+			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 0.75f : 0.2f;
 #endif
 			g_AmmoQuantityScale = 1;
 			g_AttackWalkDurationScale = 1;
@@ -2002,7 +2003,7 @@ void lvUpdateSoloHandicaps(void)
 #if VERSION >= VERSION_JPN_FINAL
 			g_AutoAimScale = 0.75f;
 #else
-			g_AutoAimScale = g_Jpn ? 1.1f : 0.75f;
+			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 1.1f : 0.75f;
 #endif
 			g_AmmoQuantityScale = 1.5f;
 			g_AttackWalkDurationScale = 0.5f;
@@ -2019,7 +2020,7 @@ void lvUpdateSoloHandicaps(void)
 #if VERSION >= VERSION_JPN_FINAL
 			g_AutoAimScale = 0.2f;
 #else
-			g_AutoAimScale = g_Jpn ? 0.75f : 0.2f;
+			g_AutoAimScale = (g_Jpn || randoJpAutoAim()) ? 0.75f : 0.2f;
 #endif
 			g_AmmoQuantityScale = 1;
 			g_AttackWalkDurationScale = 1;

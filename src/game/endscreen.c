@@ -1510,6 +1510,16 @@ void endscreenPrepare(void)
 			g_GameFile.autostageindex = g_MissionConfig.stageindex;
 			g_GameFile.autodifficulty = g_MissionConfig.difficulty;
 
+			// randomizer: LTK and DLTK seeds play in Perfect Dark mode, which counts too
+			if (g_CheatsActiveBank0 == 0
+					&& g_CheatsActiveBank1 == 0
+					&& g_Vars.currentplayer->isdead == false
+					&& g_Vars.currentplayer->aborted == false
+					&& objectiveIsAllComplete()) {
+				secs = playerGetMissionTime() / 60;
+				randoStageCompleted(g_MissionConfig.stageindex, secs < 1 ? 1 : secs > 0xffff ? 0xffff : secs);
+			}
+
 #if VERSION >= VERSION_NTSC_1_0 && defined(DEBUG)
 			if (g_CheatsActiveBank0 == 0
 					&& g_CheatsActiveBank1 == 0
@@ -1550,7 +1560,6 @@ void endscreenPrepare(void)
 				}
 
 				// Set best time
-				randoStageCompleted(g_MissionConfig.stageindex);
 				prevbest = g_GameFile.besttimes[g_MissionConfig.stageindex][g_MissionConfig.difficulty];
 
 				if (prevbest == 0) {

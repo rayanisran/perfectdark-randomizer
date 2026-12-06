@@ -251,7 +251,16 @@ void playerReset(void)
 	}
 
 	invGiveSingleWeapon(WEAPON_UNARMED);
-	randoGiveLoadout();
+
+	{
+		s32 right, left;
+		if (randoGiveLoadout(&right, &left)) {
+			g_DefaultWeapons[HAND_RIGHT] = right;
+			g_DefaultWeapons[HAND_LEFT] = left;
+			hasdefaultweapon = true;
+			haseyespy = randoHasEyespy();
+		}
+	}
 
 	if (cheatIsActive(CHEAT_TRENTSMAGNUM)) {
 		invGiveSingleWeapon(WEAPON_DY357LX);

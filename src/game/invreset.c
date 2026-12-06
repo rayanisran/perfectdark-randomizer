@@ -5,6 +5,7 @@
 #include "game/inv.h"
 #include "bss.h"
 #include "lib/memp.h"
+#include "game/rando.h"
 #include "data.h"
 #include "types.h"
 
@@ -29,7 +30,7 @@ void invReset(void)
 
 void invInit(s32 numdoubles)
 {
-	g_Vars.currentplayer->equipmaxitems = numdoubles + 30;
+	g_Vars.currentplayer->equipmaxitems = numdoubles + 30 + randoInventorySlots();
 	g_Vars.currentplayer->equipment = mempAlloc(ALIGN16(g_Vars.currentplayer->equipmaxitems * sizeof(struct invitem)), MEMPOOL_STAGE);
 	invClear();
 }

@@ -2,9 +2,7 @@
 
     python -m randomizer.launcher          (or the bundled "Perfect Dark Randomizer" app)
 
-Same window as the GoldenEye randomizer's launcher. Settings the game doesn't
-act on yet are shown greyed out, at their GoldenEye defaults, so the layout and
-the race codes stay the same as they get built.
+Same window as the GoldenEye randomizer's launcher.
 
 Looks for the game next to itself: the bundle layout (pd.x86_64[.exe], data/
 and rando/ in one folder) or the dev tree (build/).
@@ -19,9 +17,11 @@ import threading
 import tkinter as tk
 import webbrowser
 from pathlib import Path
+from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
 from . import generate as gen
+from . import stats as runstats
 from . import updater
 from .version import RELEASE
 
@@ -80,6 +80,246 @@ def read_progress(rando):
     code = " ".join(c if n in letters and found(letters[n]) else "_"
                     for n, c in enumerate(gen.GOAL_WORD)) if letters else None
     return (bin(beaten).count("1"), len(gen.CHAIN) + nbonus, sum(1 for i in placed if found(i)), len(placed), code)
+
+
+def seed_items(b):
+    """{item number: (kind, name)} of a seed.bin, for the stats window."""
+    out = {}
+    for i in range(struct.unpack_from("<H", b, 32)[0]):
+        rec = b[36 + i * 64:100 + i * 64]
+        kind = "clearance" if rec[1] == 1 else "letter" if rec[1] == 2 else "armor" if rec[5] == 0x15 else "item"
+        name = rec[32:].split(b"\0")[0].decode("ascii", "replace")
+        out[i] = (kind, name[:1].upper() + name[1:])
+    return out
+
+
+class StatsWindow(tk.Toplevel):
+    """A finished (or ongoing) run at a glance: four numbers, the SKEDAR
+    letters on a timeline, and time per level.
+
+    Everything is placed from measured text sizes, so bigger fonts (Linux,
+    display scaling) push things apart instead of drawing them on top of
+    each other.  Pickups close together in a level share one icon per kind
+    with a count; hovering it lists them all."""
+
+    W = 680
+    BG, INK, DIM, LINE = "#ffffff", "#1d1d1f", "#8a8a8e", "#e3e3e6"
+    GOLD, BAR, DONE, RED = "#d4a017", "#c3ccd6", "#7cc47f", "#e0453a"
+    CLEAR, ARMOR, ITEM = "#3b7dd8", "#1f9e8f", "#4a5260"
+    R = 13      # radius of a timeline letter disc
+    STEP = 17   # pickups closer than this (pixels) on a level bar are drawn as one group
+
+    def __init__(self, master, run, found, total, code, items=None):
+        super().__init__(master)
+        self.title("Seed stats")
+        self.items = items or {}
+        self.resizable(False, False)
+        self.configure(background=self.BG)
+        families = set(tkfont.families(self))
+        fam = "Segoe UI" if "Segoe UI" in families else tkfont.nametofont("TkDefaultFont").actual("family")
+        sym = "Segoe UI Symbol" if "Segoe UI Symbol" in families else fam
+        font = lambda size, weight="normal": tkfont.Font(self, family=fam, size=size, weight=weight)
+        self.f_title, self.f_big, self.f_text = font(13, "bold"), font(24, "bold"), font(9)
+        self.f_small, self.f_small_bold, self.f_letter = font(8), font(8, "bold"), font(11, "bold")
+        self.f_glyph = font(7, "bold")
+        self.f_flag = tkfont.Font(self, family=sym, size=15)
+        c = tk.Canvas(self, width=self.W, height=400, background=self.BG, highlightthickness=0)
+        c.pack()
+        self.c = c
+        x0, x1 = 28, self.W - 28
+        small_h = self.f_small.metrics("linespace")
+
+        # header
+        head = c.create_text(x0, 16, anchor="nw", text="SEED COMPLETE" if run.finished_at is not None else "SEED IN PROGRESS",
+                             fill=self.INK, font=self.f_title)
+        hb = c.bbox(head)
+        c.create_text(x1, (hb[1] + hb[3]) / 2, anchor="e", text=code, fill=self.DIM, font=self.f_text)
+        y = hb[3] + 16
+
+        # four numbers, each with its label underneath
+        pct = round(100 * found / total) if total else None
+        beaten = sum(1 for lv in run.levels.values() if lv.beaten)
+        letters, finish, span = run.timeline()
+        tiles = [(runstats.clock(run.run_total), "time") if run.run_total else (runstats.clock(run.seconds), "play time"),
+                 (str(run.deaths), "deaths"),
+                 (f"{pct}%" if pct is not None else str(found), f"{found} / {total} items" if total else "items"),
+                 (str(beaten), "levels beaten")]
+        tw = (x1 - x0) / len(tiles)
+        bottom = y
+        for i, (big, small) in enumerate(tiles):
+            cx = x0 + tw * i + tw / 2
+            colour = self.RED if small == "deaths" and run.deaths else self.INK
+            b = c.create_text(cx, y, anchor="n", text=big, fill=colour, font=self.f_big)
+            t = c.create_text(cx, c.bbox(b)[3] + 1, anchor="n", text=small, fill=self.DIM, font=self.f_text)
+            bottom = max(bottom, c.bbox(t)[3])
+        y = bottom
+        if pct is not None:   # a thin bar under the item count
+            i = 2
+            bx0, bx1 = x0 + tw * i + tw * 0.2, x0 + tw * (i + 1) - tw * 0.2
+            c.create_rectangle(bx0, y + 5, bx1, y + 8, fill=self.LINE, width=0)
+            c.create_rectangle(bx0, y + 5, bx0 + (bx1 - bx0) * found / total, y + 8, fill=self.GOLD, width=0)
+            y += 8
+        y += 16
+        c.create_line(x0, y, x1, y, fill=self.LINE)
+        y += 14
+
+        # SKEDAR timeline: discs never overlap, times go below or (if crowded) above
+        R, gap = self.R, 2 * self.R + 4
+        end = max(finish or 0, span or 0, max((t for _, t in letters), default=0), 1)
+        lx0, lx1 = x0 + R + 2, x1 - 40
+        xs = [lx0 + (lx1 - lx0) * t / end for _, t in letters]
+        for i in range(1, len(xs)):
+            xs[i] = max(xs[i], xs[i - 1] + gap)
+        if xs and xs[-1] > lx1:   # pushed past the end: squeeze back from the right
+            xs[-1] = lx1
+            for i in range(len(xs) - 2, -1, -1):
+                xs[i] = min(xs[i], xs[i + 1] - gap)
+        fx = lx0 + (lx1 - lx0) * finish / end if finish is not None else None
+        if fx is not None and xs:
+            fx = max(fx, xs[-1] + R + 2)
+        labels = [(x, runstats.clock(t), self.DIM, self.f_small, "center") for (_, t), x in zip(letters, xs)]
+        if fx is not None:
+            labels.append((fx + 6, runstats.clock(finish), self.DONE, self.f_small_bold, "w"))
+        lane_right, lane_of = [float("-inf"), float("-inf")], []    # lane 0 below the line, 1 above
+        for x, text, _, f, how in labels:
+            w = f.measure(text)
+            left = x - w / 2 if how == "center" else x
+            lane = next((k for k in (0, 1) if lane_right[k] + 6 <= left), 0 if lane_right[0] <= lane_right[1] else 1)
+            lane_right[lane] = left + w
+            lane_of.append(lane)
+        cy = y + R + (small_h + 4 if 1 in lane_of else 0)
+        c.create_line(lx0, cy, lx1, cy, fill=self.LINE, width=3, capstyle="round")
+        if xs:   # lines first, so the letter discs sit on top of them
+            c.create_line(lx0, cy, xs[-1], cy, fill=self.GOLD, width=3)
+        if fx is not None:
+            c.create_line(xs[-1] if xs else lx0, cy, fx, cy, fill=self.DIM, width=1, dash=(3, 3))
+            c.create_text(fx + 6, cy, anchor="w", text="⚑", fill=self.DONE, font=self.f_flag)
+        for (letter, _), x in zip(letters, xs):
+            c.create_oval(x - R, cy - R, x + R, cy + R, fill=self.GOLD, outline=self.BG, width=2)
+            c.create_text(x, cy, text=letter, fill="#ffffff", font=self.f_letter)
+        for (x, text, colour, f, how), lane in zip(labels, lane_of):
+            ly = cy + R + 3 if lane == 0 else cy - R - 3
+            anchor = ("n" if lane == 0 else "s") if how == "center" else ("nw" if lane == 0 else "sw")
+            c.create_text(x, ly, anchor=anchor, text=text, fill=colour, font=f)
+        y = cy + R + 3 + small_h + 14
+        c.create_line(x0, y, x1, y, fill=self.LINE)
+
+        # time per level, with what was found there and when
+        levels_shown = sorted(run.levels.values(), key=lambda lv: -lv.seconds)
+        row = max(26, self.f_text.metrics("linespace") + 12)
+        y += 10 + row / 2
+        longest = max((lv.seconds for lv in levels_shown), default=1) or 1
+        nx = x0 + max((self.f_text.measure(lv.name) for lv in levels_shown), default=60)
+        bx0, bx1 = nx + 10, x1 - 118
+        for lv in levels_shown:
+            c.create_text(nx, y, anchor="e", text=lv.name, fill=self.INK, font=self.f_text)
+            bw = max((bx1 - bx0) * lv.seconds / longest, 2)
+            c.create_rectangle(bx0, y - 4, bx0 + bw, y + 4, fill=self.DONE if lv.beaten else self.BAR, width=0)
+            right = self.pickups(lv, bx0, bw, y)
+            t = c.create_text(max(bx0 + bw, right) + 8, y, anchor="w", text=runstats.clock(lv.seconds),
+                              fill=self.DIM, font=self.f_small)
+            dx = c.bbox(t)[2] + 9
+            for d in range(lv.deaths):   # a red dot per death
+                c.create_oval(dx - 3, y - 3, dx + 3, y + 3, fill=self.RED, width=0)
+                dx += 9
+            y += row
+
+        # legend, wrapping if the labels don't fit on one line
+        ly, lx = y - row / 2 + 14, x0
+        for draw, label in ((lambda x, y: c.create_rectangle(x, y - 4, x + 12, y + 4, fill=self.DONE, width=0), "beaten"),
+                            (lambda x, y: c.create_oval(x + 3, y - 3, x + 9, y + 3, fill=self.RED, width=0), "death"),
+                            (lambda x, y: self.glyph(x + 6, y, "letter", "S"), "Skedar letter"),
+                            (lambda x, y: self.glyph(x + 6, y, "clearance"), "clearance"),
+                            (lambda x, y: self.glyph(x + 6, y, "item"), "item"),
+                            (lambda x, y: self.glyph(x + 6, y, "armor"), "body armor")):
+            w = 17 + self.f_small.measure(label)
+            if lx > x0 and lx + w > x1:
+                lx, ly = x0, ly + small_h + 8
+            draw(lx, ly)
+            c.create_text(lx + 17, ly, anchor="w", text=label, fill=self.DIM, font=self.f_small)
+            lx += w + 18
+        c.configure(height=ly + small_h + 8)
+
+        # the names of what's under the pointer
+        self.tip_bg = c.create_rectangle(0, 0, 0, 0, fill=self.INK, width=0, state="hidden")
+        self.tip = c.create_text(0, 0, anchor="sw", text="", fill="#ffffff", font=self.f_small, state="hidden")
+        if master is not None and master.winfo_viewable():
+            self.transient(master)
+            self.geometry(f"+{master.winfo_rootx() + 60}+{master.winfo_rooty() + 30}")
+
+    def pickups(self, lv, bx0, bw, y):
+        """Draw a level's pickups along its bar; returns the right edge of the last one."""
+        c, right = self.c, bx0
+        clusters = []          # runs of pickups each within STEP pixels of the one before
+        for t, num, how in sorted(lv.items):
+            x = bx0 + bw * min(t / lv.seconds, 1.0) if lv.seconds else bx0
+            if clusters and x - clusters[-1][-1][0] <= self.STEP:
+                clusters[-1].append((x, t, num, how))
+            else:
+                clusters.append([(x, t, num, how)])
+        for cluster in clusters:
+            groups = {}        # one icon per kind (per letter), in the order they were found
+            for x, t, num, how in cluster:
+                kind, name = self.kind_of(num, how)
+                letter = name.strip()[-1:].upper() if kind == "letter" else ""
+                groups.setdefault((kind, letter), []).append((t, name))
+            gx = max(cluster[0][0], right + 9 if right > bx0 else bx0)
+            for (kind, letter), found in groups.items():
+                ids = self.glyph(gx, y, kind, letter)
+                right = gx + 7
+                if len(found) > 1:
+                    n = c.create_text(gx + 9, y, anchor="w", text=f"×{len(found)}", fill=self.INK, font=self.f_small_bold)
+                    ids.append(n)
+                    right = c.bbox(n)[2]
+                tip = "\n".join(f"{runstats.clock(t)}  {name}" for t, name in found)
+                for i in ids:
+                    c.tag_bind(i, "<Enter>", lambda e, s=tip, x=gx, y=y: self.show_tip(s, x, y))
+                    c.tag_bind(i, "<Leave>", lambda e: self.hide_tip())
+                gx = right + 10
+        return right
+
+    def kind_of(self, num, how):
+        kind, name = self.items.get(num, (None, ""))
+        if how == "armor":
+            return "armor", "Body armor"
+        if kind in ("letter", "clearance", "armor"):
+            return kind, name
+        return "item", name
+
+    def glyph(self, x, y, kind, letter=""):
+        c = self.c
+        if kind == "letter":
+            ids = [c.create_oval(x - 7, y - 7, x + 7, y + 7, fill=self.GOLD, outline=self.BG, width=1),
+                   c.create_text(x, y, text=letter, fill="#ffffff", font=self.f_glyph)]
+        elif kind == "clearance":
+            ids = [c.create_rectangle(x - 5, y - 6, x + 5, y + 6, fill=self.CLEAR, outline=self.BG, width=1),
+                   c.create_line(x - 2, y - 2, x + 3, y - 2, fill="#ffffff"),
+                   c.create_line(x - 2, y + 1, x + 3, y + 1, fill="#ffffff")]
+        elif kind == "armor":
+            ids = [c.create_polygon(x - 5, y - 6, x + 5, y - 6, x + 5, y, x, y + 7, x - 5, y,
+                                    fill=self.ARMOR, outline=self.BG, width=1)]
+        else:
+            ids = [c.create_polygon(x, y - 6, x + 6, y, x, y + 6, x - 6, y, fill=self.ITEM, outline=self.BG, width=1)]
+        return ids
+
+    def show_tip(self, text, x, y):
+        c = self.c
+        c.itemconfigure(self.tip, text=text, state="normal")
+        c.coords(self.tip, x + 10, y - 10)
+        bx0, by0, bx1, by1 = c.bbox(self.tip)
+        if bx1 > self.W - 8:   # keep it inside the window
+            c.move(self.tip, self.W - 8 - bx1, 0)
+        if by0 < 6:            # no room above: show it under the icon
+            c.move(self.tip, 0, (y + 12) - by0)
+        bx0, by0, bx1, by1 = c.bbox(self.tip)
+        c.coords(self.tip_bg, bx0 - 5, by0 - 2, bx1 + 5, by1 + 2)
+        c.itemconfigure(self.tip_bg, state="normal")
+        c.tag_raise(self.tip_bg)
+        c.tag_raise(self.tip)
+
+    def hide_tip(self):
+        self.c.itemconfigure(self.tip, state="hidden")
+        self.c.itemconfigure(self.tip_bg, state="hidden")
 
 
 class ProgressWindow(tk.Toplevel):
@@ -169,6 +409,7 @@ class Launcher(tk.Tk):
         self.armor_respawn = tk.BooleanVar(value=False)
         self.jp_armor = tk.BooleanVar(value=False)
         self.jp_autoaim = tk.BooleanVar(value=False)
+        self.keep_ammo = tk.BooleanVar(value=False)
         self.show_timer = tk.BooleanVar(value=self.load_prefs().get("show_timer", True))
         self.show_timer.trace_add("write", lambda *_: self.save_prefs(show_timer=self.show_timer.get()))
         self.new_locks = tk.IntVar(value=0)
@@ -191,7 +432,7 @@ class Launcher(tk.Tk):
         ttk.Button(cur, text="Copy race code", command=self.copy_code).grid(row=1, column=0, sticky="w", padx=(8, 4), pady=(0, 6))
         ttk.Button(cur, text="Spoiler log...", command=self.open_spoiler).grid(row=1, column=1, sticky="w", padx=(0, 4), pady=(0, 6))
         ttk.Button(cur, text="Load N64 ROM", state="disabled").grid(row=1, column=2, sticky="w", padx=(0, 4), pady=(0, 6))
-        ttk.Button(cur, text="Stats", state="disabled").grid(row=1, column=3, sticky="w", pady=(0, 6))
+        ttk.Button(cur, text="Stats", command=self.open_stats).grid(row=1, column=3, sticky="w", pady=(0, 6))
         ttk.Button(cur, text="PLAY", command=self.play).grid(row=1, column=5, sticky="e", padx=8, pady=(0, 6))
 
         note = ("Each level opens when you find its clearance, or when you beat the level before it.\n"
@@ -213,7 +454,6 @@ class Launcher(tk.Tk):
         left.grid(row=0, column=0, sticky="nsew", padx=(6, 3))
         right.grid(row=0, column=1, sticky="nsew", padx=(3, 6))
         gap = dict(sticky="nsew", pady=(0, 4))
-        later = dict(state="disabled")   # a GoldenEye setting that isn't built for Perfect Dark yet
 
         box = ttk.LabelFrame(left, text="Difficulty")
         box.grid(row=0, column=0, **gap)
@@ -243,11 +483,13 @@ class Launcher(tk.Tk):
 
         box = ttk.LabelFrame(left, text="Handicaps")
         box.grid(row=3, column=0, **gap)
-        ttk.Checkbutton(box, text="Body armors respawn when you re-enter a level", variable=self.armor_respawn,
-                        **later).grid(row=0, column=0, sticky="w", padx=8)
-        ttk.Checkbutton(box, text="Use JP BAs", variable=self.jp_armor, **later).grid(row=1, column=0, sticky="w", padx=8)
-        ttk.Checkbutton(box, text="Use JP auto-aim", variable=self.jp_autoaim, **later).grid(
-            row=2, column=0, sticky="w", padx=8, pady=(0, 4))
+        ttk.Checkbutton(box, text="Body armors respawn when you re-enter a level", variable=self.armor_respawn).grid(
+            row=0, column=0, sticky="w", padx=8)
+        ttk.Checkbutton(box, text="Restart a level with the ammo you entered with", variable=self.keep_ammo).grid(
+            row=1, column=0, sticky="w", padx=8)
+        ttk.Checkbutton(box, text="Use JP BAs", variable=self.jp_armor).grid(row=2, column=0, sticky="w", padx=8)
+        ttk.Checkbutton(box, text="Use JP auto-aim", variable=self.jp_autoaim).grid(
+            row=3, column=0, sticky="w", padx=8, pady=(0, 4))
 
         box = ttk.LabelFrame(right, text="Goal and locks")
         box.grid(row=0, column=0, **gap)
@@ -326,8 +568,36 @@ class Launcher(tk.Tk):
             self.update_button.state(["disabled"] if busy else ["!disabled"])
         if busy or getattr(self, "_game_was_running", False):
             self.refresh()
+        if getattr(self, "_game_was_running", False) and not busy and not self._finished_before_play:
+            run = self.run_stats()
+            if run and run[0].finished_at is not None:   # this session ended the run
+                self._finished_before_play = True
+                self.open_stats()
         self._game_was_running = busy
         self.after(1000, self.watch_game)
+
+    def run_stats(self):
+        """(RunStats, items found, items total, race code, item names) for the current seed, or None."""
+        code, _ = self.current()
+        seed_path = self.rando / "seed.bin"
+        if not code or not seed_path.exists():
+            return None
+        blob = seed_path.read_bytes()
+        flags, lo, hi = struct.unpack_from("<III", blob, 8)
+        log = self.rando / f"log-{hi:08x}{lo:08x}-{flags:x}.txt"
+        if not log.exists():
+            return None
+        run = runstats.parse(log.read_text(encoding="utf-8", errors="replace"))
+        prog = read_progress(self.rando)
+        found, total = (prog[2], prog[3]) if prog else (run.found, 0)
+        return run, found, total, code, seed_items(blob)
+
+    def open_stats(self):
+        data = self.run_stats()
+        if data is None:
+            messagebox.showinfo(APP_TITLE, "No stats yet: play this seed first.")
+            return
+        StatsWindow(self, *data)
 
     def run_in_background(self, work, done, tick=None):
         """work() in a thread; done(result, error) back on the Tk thread."""
@@ -428,7 +698,7 @@ class Launcher(tk.Tk):
                             carriers=self.carriers.get(), placement=self.placement.get(), goal=self.goal.get(),
                             mirror=self.mirror.get(), drop_ammo=self.ammo_drop(),
                             armor_respawn=self.armor_respawn.get(), jp_armor=self.jp_armor.get(),
-                            jp_autoaim=self.jp_autoaim.get(), ammo_crates=self.ammo_crates.get())
+                            jp_autoaim=self.jp_autoaim.get(), ammo_crates=self.ammo_crates.get(), keep_ammo=self.keep_ammo.get())
 
     def ammo_drop(self):
         """Normal (the game's own amounts), Random, or a typed 1-30."""
@@ -540,6 +810,8 @@ class Launcher(tk.Tk):
         if self.game_running():
             messagebox.showinfo(APP_TITLE, "The game is already running.")
             return
+        run = self.run_stats()
+        self._finished_before_play = bool(run and run[0].finished_at is not None)
         env = dict(os.environ, PD_RANDO_TIMER="1" if self.show_timer.get() else "0")
         self.game = subprocess.Popen([str(exe)], cwd=str(self.root), env=env)
 

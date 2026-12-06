@@ -32,8 +32,11 @@ TYPE_CAPS = {
     # needed by type: Chicago (remote mine), Air Force One (timed mine), Deep Sea PA (Farsight)
     "REMOTEMINE": "remote_mine", "TIMEDMINE": "timed_mine", "FARSIGHT": "farsight",
 }
-# Weapons that blow things up (e.g. Extraction's office wall).
-EXPLOSIVE = {"GRENADE", "REMOTEMINE", "TIMEDMINE", "PROXIMITYMINE", "ROCKETLAUNCHER", "DEVASTATOR", "SLAYER"}
+# Weapons that blow things up, big or small: Extraction's office wall, Rescue's
+# hangar wall. The Dragon (proximity self-destruct), the Super Dragon (grenade
+# launcher) and the Phoenix (explosive shells) do it with their second function.
+EXPLOSIVE = {"GRENADE", "REMOTEMINE", "TIMEDMINE", "PROXIMITYMINE", "ROCKETLAUNCHER", "DEVASTATOR", "SLAYER",
+             "DRAGON", "SUPERDRAGON", "PHOENIX"}
 
 # (setup, cmd idx) -> (key, label): objective items the game checks as "this object",
 # and keys/keycards (gates).

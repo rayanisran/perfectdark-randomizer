@@ -1173,7 +1173,8 @@ MenuItemHandlerResult menuhandlerPdMode(s32 operation, struct menuitem *item, un
 
 char *soloMenuTextBestTime(struct menuitem *item)
 {
-	u16 time = g_GameFile.besttimes[g_MissionConfig.stageindex][item->param];
+	s32 best = randoBestTime(g_MissionConfig.stageindex, item->param);   // randomizer: this seed's own times
+	u16 time = best >= 0 ? best : g_GameFile.besttimes[g_MissionConfig.stageindex][item->param];
 	s32 hours = time / 3600;
 
 	if (time == 0) {

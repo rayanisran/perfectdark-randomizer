@@ -24,6 +24,7 @@
 #include "game/hudmsg.h"
 #include "game/prop.h"
 #include "game/propobj.h"
+#include "lib/main.h"
 #include "lib/memp.h"
 #include "lib/rng.h"
 #include "game/chr.h"
@@ -31,8 +32,13 @@
 #include "game/stagetable.h"
 #include "game/pad.h"
 #include "game/mplayer/mplayer.h"
+#include "game/player.h"
+#include "game/playerreset.h"
+#include "game/stagetable.h"
 #include "lib/vi.h"
 #include <stdio.h>
+#include <stdarg.h>
+#include <time.h>
 
 #ifndef PLATFORM_N64
 #include "fs.h"
@@ -118,14 +124,62 @@ static void droppedReset(void);
 #define SETTING_NO_GLOW       0x0200    /* keys and gadgets don't glow */
 #define SETTING_CARRIER_SAME  0x0400    /* guards carrying an item look like the rest */
 
+static s32 s_numplaced;         /* items in this level */
 static s32 s_objchecks;         /* objective checks since this level loaded */
 static u32 s_mirrormask;      /* mirror mode: mirrored levels, one bit per solo stage index */
 static s32 soloIndexOfStage(s32 stagenum);
 static void mirrorStageStart(s32 stagenum);
 static s32 seedMenuDifficulty(void) { return s_difficulty >= SEEDDIFF_LTK ? DIFF_PA : s_difficulty; }
 static void pdModeApply(void);
+static void inventoryLog(const char *what);
+static s32 randoCarries(void);
 
 static s32 found(s32 i) { return i >= 0 && i < s_numitems && (s_found[i >> 5] >> (i & 31)) & 1; }
+
+/* ------------------------------------------------------------ what you carry
+ *
+ * There is no resupply between levels: health, shield, ammo, weapons and the
+ * gun in hand go with you. Weapons and ammo are kept as they change, through
+ * death and quitting too; health and shield when a level is completed or left
+ * (dying returns you with what you came in with). */
+#define CARRY_AMMO    36                       /* ammo types (AMMOTYPE_*, the last is 0x20) */
+#define CARRY_GUNS    (WEAPON_PSYCHOSISGUN + 1)   /* guns and throwables; gadgets come from the found items */
+#define CARRY_STAGES  21
+#define CARRY_WORDS   64                       /* in the save, see carryPack() */
+
+struct carry {
+	s32 valid;              /* 0: nothing played yet */
+	f32 health, shield;     /* 0-1 */
+	u32 weapons[2], duals[2];
+	s16 ammo[CARRY_AMMO];
+	s8 held[2];             /* right, left */
+	u16 best[CARRY_STAGES]; /* best time per solo stage in seconds, 0: not beaten */
+};
+
+static struct carry s_carry;
+static s32 s_visit = -1;        /* solo stage index of the level being played, -1: none */
+static s32 s_died, s_completed;
+static s32 s_visitsecs;
+static s16 s_entryAmmo[CARRY_AMMO];
+static s16 s_findFrom[CARRY_AMMO];   /* ammo just before this frame's finds */
+static s32 s_findPending;
+static s32 s_snapValid;
+static struct carry s_snap;
+static s32 s_playerReady;
+
+static const char *const s_stagenames[CARRY_STAGES] = {
+	"Defection", "Investigation", "Extraction", "Villa", "Chicago", "G5 Building", "Infiltration", "Rescue",
+	"Escape", "Air Base", "Air Force One", "Crash Site", "Pelagic II", "Deep Sea", "Defense", "Attack Ship",
+	"Skedar Ruins", "Mr. Blonde's Revenge", "Maian SOS", "WAR!", "The Duel",
+};
+
+static s32 bitGet(const u32 *bits, s32 i) { return (bits[i >> 5] >> (i & 31)) & 1; }
+static void bitSet(u32 *bits, s32 i) { bits[i >> 5] |= 1u << (i & 31); }
+
+#define SETTING_ARMOR_RESPAWN 0x00100000   /* shields lie there again on every visit */
+#define SETTING_JP_ARMOR      0x00200000   /* every shield on every difficulty (Japanese version) */
+#define SETTING_JP_AUTOAIM    0x00400000   /* the Japanese version's stronger auto-aim */
+#define SETTING_KEEP_AMMO     0x01000000   /* a level not beaten gives back the ammo you came in with */
 
 static u16 rd16(const u8 *p) { return (u16)(p[0] | (p[1] << 8)); }
 static u32 rd32(const u8 *p) { return (u32)p[0] | ((u32)p[1] << 8) | ((u32)p[2] << 16) | ((u32)p[3] << 24); }
@@ -135,13 +189,16 @@ static u32 rd32(const u8 *p) { return (u32)p[0] | ((u32)p[1] << 8) | ((u32)p[2] 
 /* $S/rando/save-<seed>.bin: "PDRV" u16 version u16 item count, then the found
  * bits (one per seed item, u32 words). Written on every find.
  * 2: + u32 beaten-stage mask after the found bits
- * 3: + u32 run time (ms) + u32 run flags (version 2 saves still load) */
-#define SAVE_VERSION 3
+ * 3: + u32 run time (ms) + u32 run flags
+ * 4: + CARRY_WORDS u32: what you carry (older saves still load: carried things
+ *    then start over with two clips for every gun found) */
+#define SAVE_VERSION 4
 
 #define RUN_STARTED  1   /* the first mission started: the run timer counts */
 #define RUN_FINISHED 2   /* Skedar Ruins beaten: the timer stopped */
 
 static u32 s_runms, s_runflags;
+static void visitLeave(void);
 
 /* ------------------------------------------------------------ run timer */
 
@@ -180,6 +237,49 @@ static const char *savePath(void)
 	return path;
 }
 
+static void carryPack(u32 *w)
+{
+	s32 i;
+
+	for (i = 0; i < CARRY_WORDS; i++) {
+		w[i] = 0;
+	}
+	w[0] = (u32)(s_carry.health * 65536.0f + 0.5f);
+	w[1] = (u32)(s_carry.shield * 65536.0f + 0.5f);
+	for (i = 0; i < 2; i++) {
+		w[2 + i] = s_carry.weapons[i];
+		w[4 + i] = s_carry.duals[i];
+	}
+	for (i = 0; i < CARRY_AMMO; i++) {
+		w[6 + i] = (u16)s_carry.ammo[i];
+	}
+	w[42] = (u32)(u8)s_carry.held[0] | ((u32)(u8)s_carry.held[1] << 8) | (s_carry.valid ? 0x80000000u : 0);
+	for (i = 0; i < CARRY_STAGES; i++) {
+		w[43 + i] = s_carry.best[i];
+	}
+}
+
+static void carryUnpack(const u32 *w)
+{
+	s32 i;
+
+	s_carry.valid = (w[42] >> 31) & 1;
+	s_carry.health = w[0] / 65536.0f;
+	s_carry.shield = w[1] / 65536.0f;
+	for (i = 0; i < 2; i++) {
+		s_carry.weapons[i] = w[2 + i];
+		s_carry.duals[i] = w[4 + i];
+	}
+	for (i = 0; i < CARRY_AMMO; i++) {
+		s_carry.ammo[i] = (s16)w[6 + i];
+	}
+	s_carry.held[0] = (s8)(w[42] & 0xff);
+	s_carry.held[1] = (s8)((w[42] >> 8) & 0xff);
+	for (i = 0; i < CARRY_STAGES; i++) {
+		s_carry.best[i] = (u16)w[43 + i];
+	}
+}
+
 static void saveLoad(void)
 {
 #ifndef PLATFORM_N64
@@ -193,7 +293,7 @@ static void saveLoad(void)
 	}
 
 	if (size >= 12 + words * 4 && memcmp(buf, "PDRV", 4) == 0
-			&& (rd16(buf + 4) == SAVE_VERSION || rd16(buf + 4) == 2) && rd16(buf + 6) == s_numitems) {
+			&& rd16(buf + 4) >= 2 && rd16(buf + 4) <= SAVE_VERSION && rd16(buf + 6) == s_numitems) {
 		for (i = 0; i < words; i++) {
 			s_found[i] = rd32(buf + 8 + i * 4);
 		}
@@ -201,6 +301,13 @@ static void saveLoad(void)
 		if (rd16(buf + 4) >= 3 && size >= 20 + words * 4) {
 			s_runms = rd32(buf + 12 + words * 4);
 			s_runflags = rd32(buf + 16 + words * 4);
+		}
+		if (rd16(buf + 4) >= 4 && size >= 20 + words * 4 + CARRY_WORDS * 4) {
+			u32 w[CARRY_WORDS];
+			for (i = 0; i < CARRY_WORDS; i++) {
+				w[i] = rd32(buf + 20 + words * 4 + i * 4);
+			}
+			carryUnpack(w);
 		}
 		RLOG("save loaded (run %d s%s)", (s32)(s_runms / 1000),
 				(s_runflags & RUN_FINISHED) ? ", finished" : (s_runflags & RUN_STARTED) ? "" : ", not started");
@@ -216,6 +323,7 @@ static void saveWrite(void)
 {
 #ifndef PLATFORM_N64
 	FILE *f;
+	u32 carried[CARRY_WORDS];
 	s32 i, words = (s_numitems + 31) / 32;
 	u8 hdr[8] = { 'P', 'D', 'R', 'V', SAVE_VERSION, 0, (u8)s_numitems, (u8)(s_numitems >> 8) };
 
@@ -227,8 +335,10 @@ static void saveWrite(void)
 		return;
 	}
 	fwrite(hdr, 1, 8, f);
-	for (i = 0; i < words + 3; i++) {
-		u32 v = i < words ? s_found[i] : i == words ? s_beaten : i == words + 1 ? s_runms : s_runflags;
+	carryPack(carried);
+	for (i = 0; i < words + 3 + CARRY_WORDS; i++) {
+		u32 v = i < words ? s_found[i] : i == words ? s_beaten : i == words + 1 ? s_runms
+				: i == words + 2 ? s_runflags : carried[i - words - 3];
 		u8 w[4] = { (u8)v, (u8)(v >> 8), (u8)(v >> 16), (u8)(v >> 24) };
 		fwrite(w, 1, 4, f);
 	}
@@ -237,14 +347,58 @@ static void saveWrite(void)
 }
 
 #ifndef PLATFORM_N64
-/* closing the game: keep the time counted since the last save write */
+/* closing the game: the level is left, and the time counted since the last save write is kept */
 static void saveAtExit(void)
 {
-	if (s_timerLive) {
+	if (s_visit >= 0) {
+		visitLeave();
+	} else if (s_timerLive) {
 		saveWrite();
 	}
 }
 #endif
+
+/* ------------------------------------------------------------ progress log */
+
+/* $S/rando/log-<seed>.txt, one per seed: what the launcher's Stats window reads
+ * (randomizer/stats.py). Same lines as the GoldenEye randomizer's. */
+#ifndef PLATFORM_N64
+static void runLog(const char *fmt, ...)
+{
+	static FILE *f;
+	static s32 tried;
+	char line[512], stamp[32];
+	time_t now = time(NULL);
+	va_list ap;
+
+	va_start(ap, fmt);
+	vsnprintf(line, sizeof(line), fmt, ap);
+	va_end(ap);
+	sysLogPrintf(LOG_NOTE, "rando: %s", line);
+	if (!s_seedLoaded) {
+		return;
+	}
+	if (!f && !tried) {
+		char path[96];
+		tried = 1;
+		snprintf(path, sizeof(path), "$S/rando/log-%08x%08x-%x.txt", s_seedhi, s_seedlo, s_seedflags);
+		f = fopen(fsFullPath(path), "a");
+	}
+	if (f) {
+		strftime(stamp, sizeof(stamp), "%Y-%m-%d %H:%M:%S", localtime(&now));
+		fprintf(f, "%s  %s\n", stamp, line);
+		fflush(f);
+	}
+}
+#else
+#define runLog(...)
+#endif
+
+static s32 runSeconds(void)
+{
+	timerFold();
+	return (s32)(s_runms / 1000);
+}
 
 static void seedLoad(void)
 {
@@ -350,7 +504,17 @@ static void seedLoad(void)
 		timerStart();   /* a run in progress: the game being open counts */
 	}
 	atexit(saveAtExit);
-	RLOG("seed loaded: %d items, %d placements, difficulty %d", s_numitems, s_numplaces, s_difficulty);
+	{
+		s32 have = 0, beaten = 0;
+		for (i = 0; i < s_numitems; i++) {
+			have += found(i);
+		}
+		for (i = 0; i < CARRY_STAGES; i++) {
+			beaten += (s_beaten >> i) & 1;
+		}
+		runLog("=== seed %08x%08x loaded (difficulty %d, %d items). Items found %d, levels beaten %d", s_seedhi, s_seedlo,
+				s_difficulty, s_numitems, have, beaten);
+	}
 #endif
 }
 
@@ -400,6 +564,9 @@ static s32 goalMet(void)
 
 	/* "beat every level": every other solo stage beaten */
 	for (k = 0; k <= SOLOSTAGEINDEX_DUEL; k++) {
+		if (k > SOLOSTAGEINDEX_SKEDARRUINS && !(s_seedflags & 1)) {
+			break;   /* the special missions aren't part of this seed */
+		}
 		if (k != SOLOSTAGEINDEX_SKEDARRUINS && !(s_beaten & (1u << k))) {
 			return 0;
 		}
@@ -503,6 +670,21 @@ static void skedarNoGrenadeFail(void)
 #define SPOT_INSIDE 0xf1   /* spot = cmd index of a breakable crate/bin/barrel (boxsanity) */
 #define SPOT_GUARD  0xf2   /* spot = cmd index of a character: carried, dropped when he dies */
 
+/* Is item k gone from where it was placed? Found items are, except shields when
+ * they respawn (they still count as found). */
+static s32 gone(s32 k)
+{
+	return found(k) && !((s_seedflags & SETTING_ARMOR_RESPAWN) && s_items[k].objtype == OBJTYPE_SHIELD);
+}
+
+/* One of the level's own items, found earlier, is handed over when you enter:
+ * keys, gadgets and objective items. Shields and ammo are used up. */
+static s32 handedOver(s32 k)
+{
+	return s_items[k].objtype == OBJTYPE_WEAPON || s_items[k].objtype == OBJTYPE_KEY
+		|| s_items[k].objtype == OBJTYPE_BASIC;
+}
+
 static s16 *s_placeIdx;    /* per placement: its command index in this level's props, -1 if not here */
 
 static s32 isNewSpot(u8 spottype)
@@ -558,7 +740,9 @@ static u32 makeItem(u32 *dst, const struct randoitem *it, const struct defaultob
 			break;
 		}
 		case OBJTYPE_KEY:
-			((struct keyobj *)obj)->keyflags = it->extra;
+			/* another level's key opens nothing here: its lock bits mean other
+			 * doors in this level (at home its own object, above, has them) */
+			((struct keyobj *)obj)->keyflags = 0;
 			break;
 		case OBJTYPE_AMMOCRATE:
 			((struct ammocrateobj *)obj)->ammotype = it->extra;
@@ -708,6 +892,9 @@ static void patchItems(s32 stagenum)
 	p = g_StageSetup.props;
 	for (i = 0; i <= n; i++) {
 		orig[i] = p;
+		if (i < n && (s_seedflags & SETTING_JP_ARMOR) && ((struct defaultobj *)p)->type == OBJTYPE_SHIELD) {
+			((struct defaultobj *)p)->flags2 &= ~EXCLFLAGS;   /* the Japanese version has them on every difficulty */
+		}
 		if (i < n) {
 			p += setupGetCmdLength(p);
 			placeOf[i] = -1;
@@ -886,8 +1073,8 @@ static void patchItems(s32 stagenum)
 		if (placeOf[i] >= 0) {
 			k = placeOf[i];
 			makeItem(dst, &s_items[k], (struct defaultobj *)orig[i], i, orig, n, stagenum);
-			if (found(k)) {
-				if (s_items[k].homestage == stagenum && s_numgive < MAX_GIVE) {
+			if (gone(k)) {
+				if (s_items[k].homestage == stagenum && handedOver(k) && s_numgive < MAX_GIVE) {
 					s_giveIdx[s_numgive++] = i;   /* own item found elsewhere: handed over */
 				} else {
 					((struct defaultobj *)dst)->flags2 |= EXCLFLAGS;   /* already yours */
@@ -902,7 +1089,7 @@ static void patchItems(s32 stagenum)
 			memcpy(dst, orig[i], len * sizeof(u32));
 			if (homeAt[i] >= 0) {
 				k = homeAt[i];
-				if (found(k) && homeNew[k] < 0 && s_numgive < MAX_GIVE) {
+				if (found(k) && homeNew[k] < 0 && handedOver(k) && s_numgive < MAX_GIVE) {
 					s_giveIdx[s_numgive++] = i;
 				} else {
 					((struct defaultobj *)dst)->flags2 |= EXCLFLAGS;
@@ -918,7 +1105,7 @@ static void patchItems(s32 stagenum)
 			if (appendedAt[k] == i) {
 				u32 len = setupGetCmdLength(orig[s_items[k].homeidx]);
 				memcpy(dst, orig[s_items[k].homeidx], len * sizeof(u32));
-				if (found(k) && s_numgive < MAX_GIVE) {
+				if (found(k) && handedOver(k) && s_numgive < MAX_GIVE) {
 					s_giveIdx[s_numgive++] = i;
 				} else {
 					((struct defaultobj *)dst)->flags2 |= EXCLFLAGS;
@@ -955,8 +1142,8 @@ static void patchItems(s32 stagenum)
 		if (s_places[j].spottype == SPOT_PAD) {
 			((struct defaultobj *)dst)->flags |= OBJFLAG_FALL;   /* settle on the floor */
 		}
-		if (found(k)) {
-			if (s_items[k].homestage == stagenum && s_numgive < MAX_GIVE) {
+		if (gone(k)) {
+			if (s_items[k].homestage == stagenum && handedOver(k) && s_numgive < MAX_GIVE) {
 				s_giveIdx[s_numgive++] = at;
 			} else {
 				((struct defaultobj *)dst)->flags2 |= EXCLFLAGS;
@@ -1033,6 +1220,7 @@ static void patchItems(s32 stagenum)
 	}
 
 	g_StageSetup.props = buf;
+	s_numplaced = placed;
 	RLOG("stage 0x%02x: %d items placed (%d in new spots), %d own items moved out, %d hidden copies, %d tags/renames followed",
 		stagenum, placed, nnew, excluded, nappend, retargeted);
 
@@ -1185,6 +1373,9 @@ void randoPatchSetup(s32 stagenum)
 	if (getenv("PD_RANDO_UNLOCKDUMP")) {
 		unlockDump();
 	}
+	if (s_visit >= 0) {
+		visitLeave();
+	}
 	s_numgive = 0;
 	s_objchecks = 0;
 	droppedReset();
@@ -1204,6 +1395,13 @@ void randoPatchSetup(s32 stagenum)
 	mirrorStageStart(stagenum);
 
 	patchItems(stagenum);
+
+	if (randoCarries()) {
+		s_visit = soloIndexOfStage(stagenum);
+		s_died = s_completed = s_snapValid = s_playerReady = s_findPending = 0;
+		s_visitsecs = 0;
+		runLog("--> Enter %s (%d items placed here)", s_stagenames[s_visit], s_numplaced);
+	}
 }
 
 /* Extra locks: lock this level's chosen doors (both halves of a double door). */
@@ -1275,14 +1473,25 @@ void randoStageStarted(s32 stagenum)
 static void giveOwnItems(void)
 {
 	s32 i;
+	s32 ammo[ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr)];
+
+	/* a gun handed over again brings no ammo: you carry your own */
+	for (i = 0; i < ARRAYCOUNT(ammo); i++) {
+		ammo[i] = g_Vars.currentplayer->ammoheldarr[i];
+	}
 
 	for (i = 0; i < s_numgive; i++) {
 		struct defaultobj *obj = setupGetObjByCmdIndex(s_giveIdx[i]);
 		if (obj && obj->prop) {
 			/* "Announce carried items when a level starts" */
-			s32 op = propPickupByPlayer(obj->prop, (s_seedflags & SETTING_SHOW_HANDOVER) != 0);
-			propExecuteTickOperation(obj->prop, op);
+			struct prop *prop = obj->prop;   /* the pickup of a used-up object clears obj->prop */
+			s32 op = propPickupByPlayer(prop, (s_seedflags & SETTING_SHOW_HANDOVER) != 0);
+			propExecuteTickOperation(prop, op);
 		}
+	}
+
+	for (i = 0; i < ARRAYCOUNT(ammo); i++) {
+		g_Vars.currentplayer->ammoheldarr[i] = ammo[i];
 	}
 
 	RLOG("handed over %d of this level's own items found elsewhere", s_numgive);
@@ -1294,55 +1503,393 @@ static void giveOwnItems(void)
 	s_givePending = 0;
 }
 
-s32 randoSkipIntroLoadout(void)
+/* One of the run's levels, played alone (not the Institute, co-op or multiplayer). */
+static s32 randoCarries(void)
 {
-	return randoActive() && s_seedLoaded && !g_Vars.normmplayerisrunning;
+	return randoActive() && s_seedLoaded && !g_Vars.normmplayerisrunning
+		&& g_Vars.coopplayernum < 0 && g_Vars.antiplayernum < 0
+		&& soloIndexOfStage(g_Vars.stagenum) >= 0;
 }
 
-/* Instead of the level's start loadout: every weapon and gadget found so far. */
-void randoGiveLoadout(void)
+s32 randoSkipIntroLoadout(void)
 {
-	s32 k, n = 0;
+	return randoActive() && s_seedLoaded && !g_Vars.normmplayerisrunning && soloIndexOfStage(g_Vars.stagenum) >= 0;
+}
+
+/* These two levels set your health themselves (a hit kills you in The Duel,
+ * Maian SOS starts at half): what you carry is left alone there. */
+static s32 ownHealth(s32 soloindex)
+{
+	return g_SoloStages[soloindex].stagenum == STAGE_DUEL || g_SoloStages[soloindex].stagenum == STAGE_MAIANSOS;
+}
+
+static s32 ammoTypeOf(s32 weaponnum, s32 func)
+{
+	struct weapon *w = weaponFindById(weaponnum);
+	s32 type = w && w->ammos[func] ? w->ammos[func]->type : 0;
+
+	return type > 0 && type < CARRY_AMMO && type < ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr) ? type : 0;
+}
+
+static void ammoAtLeast(s32 type, s32 want)
+{
+	if (type > 0 && g_Vars.currentplayer->ammoheldarr[type] < want) {
+		bgunSetAmmoQuantity(type, want);
+	}
+}
+
+/* two clips, the amount a gun starts the run with */
+static void starterAmmo(s32 weaponnum)
+{
+	struct weapon *w = weaponFindById(weaponnum);
+
+	if (ammoTypeOf(weaponnum, 0)) {
+		s32 want = w->ammos[0]->clipsize * 2;
+		ammoAtLeast(w->ammos[0]->type, want < 3 ? 3 : want);
+	}
+}
+
+/* The weapons that blow things up (randomizer/items.py EXPLOSIVE) and the function that does. */
+static const u8 s_explosives[][3] = {   /* weapon, function, rounds */
+	{ WEAPON_GRENADE, 0, 1 }, { WEAPON_REMOTEMINE, 0, 1 }, { WEAPON_TIMEDMINE, 0, 1 }, { WEAPON_PROXIMITYMINE, 0, 1 },
+	{ WEAPON_ROCKETLAUNCHER, 0, 1 }, { WEAPON_DEVASTATOR, 0, 1 }, { WEAPON_SLAYER, 0, 1 },
+	{ WEAPON_SUPERDRAGON, 1, 1 }, { WEAPON_PHOENIX, 0, 8 },
+};
+
+/* What a level's objectives use up comes back when you enter it, however many
+ * you spent elsewhere: otherwise a wasted mine would end the run. */
+static void topUp(void)
+{
+	s32 stagenum = g_Vars.stagenum;
+	s32 i, k;
+
+	for (k = 0; k < s_numitems; k++) {   /* gadgets: ECM mines, target amplifiers... */
+		const struct randoitem *it = &s_items[k];
+		if (found(k) && it->kind == RKIND_ITEM && it->objtype == OBJTYPE_WEAPON && it->weaponnum >= CARRY_GUNS
+				&& it->weaponnum != WEAPON_CLOAKINGDEVICE) {
+			starterAmmo(it->weaponnum);
+		}
+	}
+	if (stagenum == STAGE_CHICAGO && invHasSingleWeaponExcAllGuns(WEAPON_REMOTEMINE)) {
+		ammoAtLeast(AMMOTYPE_REMOTE_MINE, 1);
+	}
+	if (stagenum == STAGE_AIRFORCEONE && invHasSingleWeaponExcAllGuns(WEAPON_TIMEDMINE)) {
+		ammoAtLeast(AMMOTYPE_TIMED_MINE, 1);
+	}
+	if (stagenum == STAGE_DEEPSEA && invHasSingleWeaponExcAllGuns(WEAPON_FARSIGHT)) {
+		ammoAtLeast(AMMOTYPE_FARSIGHT, 8);
+	}
+	if (stagenum == STAGE_EXTRACTION) {   /* the office wall */
+		for (i = 0; i < ARRAYCOUNT(s_explosives); i++) {
+			if (invHasSingleWeaponExcAllGuns(s_explosives[i][0])) {
+				ammoAtLeast(ammoTypeOf(s_explosives[i][0], s_explosives[i][1]), s_explosives[i][2]);
+			}
+		}
+	}
+}
+
+/* can this gun be drawn and fired? */
+static s32 usable(s32 weaponnum)
+{
+	s32 type;
+
+	if (weaponnum < WEAPON_FALCON2 || weaponnum >= CARRY_GUNS || weaponnum == WEAPON_COMBATBOOST
+			|| !invHasSingleWeaponExcAllGuns(weaponnum)) {
+		return 0;
+	}
+	type = ammoTypeOf(weaponnum, 0);
+	return type == 0 || g_Vars.currentplayer->ammoheldarr[type] > 0;
+}
+
+/* Instead of the level's start loadout: what you carry. Returns 1 when it chose
+ * the gun in hand (right / left). */
+s32 randoGiveLoadout(s32 *right, s32 *left)
+{
+	s32 k;
 
 	if (!randoSkipIntroLoadout()) {
+		return 0;
+	}
+
+	for (k = WEAPON_FALCON2; k < CARRY_GUNS; k++) {
+		if (bitGet(s_carry.weapons, k)) {
+			modelmgrLoadProjectileModeldefs(k);
+			invGiveSingleWeapon(k);
+		}
+		if (bitGet(s_carry.duals, k)) {
+			invGiveDoubleWeapon(k, k);
+		}
+	}
+	for (k = 0; k < s_numloadout; k++) {
+		modelmgrLoadProjectileModeldefs(s_loadout[k]);
+		invGiveSingleWeapon(s_loadout[k]);
+	}
+	for (k = 0; k < s_numitems; k++) {
+		if (found(k) && s_items[k].kind == RKIND_ITEM && s_items[k].objtype == OBJTYPE_WEAPON) {
+			modelmgrLoadProjectileModeldefs(s_items[k].weaponnum);
+			invGiveSingleWeapon(s_items[k].weaponnum);
+		}
+	}
+
+	if (s_carry.valid) {
+		for (k = 1; k < CARRY_AMMO && k < ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr); k++) {
+			g_Vars.currentplayer->ammoheldarr[k] = s_carry.ammo[k];   /* (loaded rounds included: may top the limit) */
+		}
+	} else {
+		/* the run starts (or its save is from before ammo was kept) */
+		s_carry.health = 1;
+		s_carry.shield = 0;
+		for (k = 0; k < s_numloadout; k++) {
+			starterAmmo(s_loadout[k]);
+		}
+		for (k = 0; k < s_numitems; k++) {
+			if (found(k) && s_items[k].kind == RKIND_ITEM && s_items[k].objtype == OBJTYPE_WEAPON) {
+				starterAmmo(s_items[k].weaponnum);
+			}
+		}
+	}
+	for (k = 0; k < CARRY_AMMO; k++) {
+		s_entryAmmo[k] = k < ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr) ? g_Vars.currentplayer->ammoheldarr[k] : 0;
+	}
+	topUp();
+
+	/* the gun you held, else the first that can fire (start weapons first) */
+	*left = WEAPON_NONE;
+	if (s_carry.valid && (s_carry.held[0] == WEAPON_UNARMED || usable(s_carry.held[0]))) {
+		*right = s_carry.held[0];
+		if (s_carry.held[1] == s_carry.held[0] && s_carry.held[0] >= WEAPON_FALCON2 && bitGet(s_carry.duals, s_carry.held[0])) {
+			*left = s_carry.held[1];
+		}
+	} else {
+		*right = WEAPON_UNARMED;
+		for (k = s_numloadout - 1; k >= 0; k--) {
+			if (usable(s_loadout[k])) {
+				*right = s_loadout[k];
+			}
+		}
+		for (k = WEAPON_FALCON2; k < WEAPON_COMBATBOOST && *right == WEAPON_UNARMED; k++) {
+			if (usable(k)) {
+				*right = k;
+			}
+		}
+	}
+	if (*right == WEAPON_UNARMED) {
+		*left = WEAPON_NONE;
+	}
+
+	return 1;
+}
+
+/* lv.c: the player exists and stands at the start */
+void randoPlayerReady(void)
+{
+	if (s_visit < 0 || !randoCarries()) {
 		return;
 	}
+	if (!ownHealth(s_visit)) {
+		g_Vars.currentplayer->bondhealth = s_carry.health;
+		g_Vars.currentplayer->oldhealth = s_carry.health;
+		g_Vars.currentplayer->apparenthealth = s_carry.health;
+		playerSetShieldFrac(s_carry.shield);
+		g_Vars.currentplayer->oldarmour = s_carry.shield;
+		g_Vars.currentplayer->apparentarmour = s_carry.shield;
+	}
+	s_playerReady = 1;
+	inventoryLog("carried in");
+}
 
-	/* the seed's start weapons, every time, with a little ammo */
-	for (k = 0; k < s_numloadout; k++) {
-		struct weapon *w = weaponFindById(s_loadout[k]);
-		invGiveSingleWeapon(s_loadout[k]);
-		if (w && w->ammos[0] && w->ammos[0]->type > 0
-				&& g_Vars.currentplayer->ammoheldarr[w->ammos[0]->type] < w->ammos[0]->clipsize * 2) {
-			bgunSetAmmoQuantity(w->ammos[0]->type, w->ammos[0]->clipsize * 2);
+s32 randoHasEyespy(void)
+{
+	return randoSkipIntroLoadout() && invHasSingleWeaponExcAllGuns(WEAPON_EYESPY);
+}
+
+/* invInit: room for everything a run can hold (the game's own levels never need more than 30 slots) */
+s32 randoInventorySlots(void)
+{
+	return randoActive() && s_seedLoaded && !g_Vars.normmplayerisrunning ? 110 : 0;
+}
+
+/* "weapons 2 10 | ammo 1:21 4:30 | holding 10 | health 75% shield 0%" */
+static void inventoryLog(const char *what)
+{
+#ifndef PLATFORM_N64
+	char line[400];
+	s32 i, n = 0;
+
+	for (i = WEAPON_FALCON2; i < WEAPON_SUITCASE && n < 180; i++) {
+		if (invHasSingleWeaponExcAllGuns(i)) {
+			n += snprintf(line + n, sizeof(line) - n, " %d%s", i,
+					i < CARRY_GUNS && invHasDoubleWeaponExcAllGuns(i, i) ? "x2" : "");
 		}
 	}
-
-	for (k = 0; k < s_numitems; k++) {
-		const struct randoitem *it = &s_items[k];
-		struct weapon *w;
-
-		if (!found(k) || it->kind != RKIND_ITEM || it->objtype != OBJTYPE_WEAPON) {
-			continue;
+	n += snprintf(line + n, sizeof(line) - n, " | ammo");
+	for (i = 1; i < ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr) && n < 360; i++) {
+		if (bgunGetAmmoCount(i) > 0) {
+			n += snprintf(line + n, sizeof(line) - n, " %d:%d", i, bgunGetAmmoCount(i));
 		}
+	}
+	runLog("    %s: weapons%s | holding %d/%d | health %d%% shield %d%%", what, line, g_DefaultWeapons[HAND_RIGHT],
+			g_DefaultWeapons[HAND_LEFT], (s32)(g_Vars.currentplayer->bondhealth * 100 + 0.5f),
+			(s32)(playerGetShieldFrac() * 100 + 0.5f));
+#endif
+}
 
-		invGiveSingleWeapon(it->weaponnum);
-		n++;
-		w = weaponFindById(it->weaponnum);
+/* ------------------------------------------------------------ keeping it */
 
-		if (w && w->ammos[0]) {
-			s32 type = w->ammos[0]->type;
-			s32 want = w->ammos[0]->clipsize * 2;
-			if (want < 3) {
-				want = 3;   /* throwables: ECM mines need 2, target amplifiers 3 */
-			}
-			if (type > 0 && g_Vars.currentplayer->ammoheldarr[type] < want) {
-				bgunSetAmmoQuantity(type, want);
+static void snapshot(void)
+{
+	struct player *player = g_Vars.currentplayer;
+	s32 i, right, left;
+
+	s_snap.weapons[0] = s_snap.weapons[1] = s_snap.duals[0] = s_snap.duals[1] = 0;
+	for (i = WEAPON_FALCON2; i < CARRY_GUNS; i++) {
+		if (invHasSingleWeaponExcAllGuns(i)) {
+			bitSet(s_snap.weapons, i);
+		}
+		if (invHasDoubleWeaponExcAllGuns(i, i)) {
+			bitSet(s_snap.duals, i);
+		}
+	}
+	for (i = 1; i < CARRY_AMMO; i++) {
+		s_snap.ammo[i] = i < ARRAYCOUNT(player->ammoheldarr) ? bgunGetAmmoCount(i) : 0;
+	}
+	s_snap.health = player->bondhealth;
+	s_snap.shield = playerGetShieldFrac();
+
+	/* The gun in hand while you're in control. Not a gadget (the gun from
+	 * before it is kept), not on the hoverbike or pushing a crate (the game
+	 * puts the gun away), not in a cutscene. Mid-switch: the one being drawn. */
+	if (!s_snapValid) {
+		s_snap.held[0] = g_DefaultWeapons[HAND_RIGHT];
+		s_snap.held[1] = g_DefaultWeapons[HAND_LEFT];
+	}
+	right = bgunGetSwitchToWeapon(HAND_RIGHT);
+	left = bgunGetSwitchToWeapon(HAND_LEFT);
+	if (g_Vars.tickmode == TICKMODE_NORMAL && !g_Vars.in_cutscene && player->bondmovemode == MOVEMODE_WALK
+			&& right >= WEAPON_UNARMED && right < CARRY_GUNS && right != WEAPON_COMBATBOOST) {
+		s_snap.held[0] = right;
+		s_snap.held[1] = left == right && right > WEAPON_UNARMED ? left : 0;
+	}
+	s_snapValid = 1;
+}
+
+static void commit(s32 withhealth)
+{
+	s32 i;
+
+	if (!s_snapValid) {
+		return;
+	}
+	if (!s_carry.valid) {
+		s_carry.health = 1;
+		s_carry.shield = 0;
+	}
+	s_carry.valid = 1;
+
+	/* weapons only ever add up: one a level took away stays yours */
+	for (i = 0; i < 2; i++) {
+		s_carry.weapons[i] |= s_snap.weapons[i];
+		s_carry.duals[i] |= s_snap.duals[i];
+	}
+	for (i = 0; i < CARRY_AMMO; i++) {
+		s_carry.ammo[i] = s_snap.ammo[i];
+		if ((s_seedflags & SETTING_KEEP_AMMO) && !s_completed && s_carry.ammo[i] < s_entryAmmo[i]) {
+			s_carry.ammo[i] = s_entryAmmo[i];
+		}
+	}
+	s_carry.held[0] = s_snap.held[0];
+	s_carry.held[1] = s_snap.held[1];
+
+	if (withhealth && s_visit >= 0 && !ownHealth(s_visit)) {
+		s_carry.health = s_snap.health > 0.01f ? s_snap.health : 0.01f;
+		s_carry.shield = s_snap.shield;
+	}
+}
+
+/* The level is left: completed, aborted, died, or the game was closed. */
+static void visitLeave(void)
+{
+	s32 visit = s_visit;
+
+	commit(s_completed || !s_died);
+	s_visit = -1;
+	saveWrite();
+	runLog("<-- Leave %s: %s [%d s]", s_stagenames[visit], s_completed ? "COMPLETED"
+			: s_died ? "died (health and shield as they were on entry)" : "left without completing (health and shield kept)",
+			s_visitsecs);
+	runLog("    kept: health %d%% shield %d%%, holding %d/%d", (s32)(s_carry.health * 100 + 0.5f),
+			(s32)(s_carry.shield * 100 + 0.5f), s_carry.held[0], s_carry.held[1]);
+	s_snapValid = s_playerReady = 0;
+}
+
+/* Ammo that comes with an item you find is yours even when the rest is given
+ * back (SETTING_KEEP_AMMO). The pickup adds it right after randoOnPickup, so
+ * it's counted on the next frame. */
+static void findAmmoStart(void)
+{
+	s32 i;
+
+	if (!s_findPending) {
+		for (i = 1; i < ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr); i++) {
+			s_findFrom[i] = bgunGetAmmoCount(i);
+		}
+		s_findPending = 1;
+	}
+}
+
+static void findAmmoTick(void)
+{
+	s32 i;
+
+	if (s_findPending) {
+		s_findPending = 0;
+		for (i = 1; i < ARRAYCOUNT(g_Vars.currentplayer->ammoheldarr); i++) {
+			s32 gained = bgunGetAmmoCount(i) - s_findFrom[i];
+			if (gained > 0) {
+				s_entryAmmo[i] += gained;
 			}
 		}
 	}
+}
 
-	RLOG("loadout: %d start weapons, %d weapons and gadgets you have found", s_numloadout, n);
+static void carryTick(void)
+{
+	static s32 frames;
+	struct carry before;
+
+	if (s_visit < 0 || !s_playerReady || g_Vars.lvupdate240 <= 0 || !g_Vars.currentplayer
+			|| !g_Vars.currentplayer->prop || !g_Vars.currentplayer->prop->chr) {
+		return;
+	}
+	if (g_Vars.currentplayer->isdead && !s_died && !s_completed) {
+		s_died = 1;
+		runLog("    DIED on %s", s_stagenames[s_visit]);
+	}
+	findAmmoTick();
+	if (s_completed || s_givePending || ++frames % 15 != 0) {
+		return;
+	}
+	s_visitsecs = playerGetMissionTime() / 60;
+	snapshot();
+	before = s_carry;
+	commit(0);
+	if (memcmp(&before, &s_carry, sizeof(before)) != 0) {
+		saveWrite();
+	}
+}
+
+s32 randoJpAutoAim(void)
+{
+	return s_seedLoaded && (s_seedflags & SETTING_JP_AUTOAIM) && !g_Vars.normmplayerisrunning;
+}
+
+/* Best time of a level in this seed, in seconds (0: not beaten); -1: not a randomizer game. */
+s32 randoBestTime(s32 stageindex, s32 difficulty)
+{
+	if (!randoMissionListAll() || stageindex < 0 || stageindex >= CARRY_STAGES) {
+		return -1;
+	}
+	return difficulty == seedMenuDifficulty() ? s_carry.best[stageindex] : 0;
 }
 
 /* propPickupByPlayer: one of the randomized pickups? Returns 1 when it showed
@@ -1362,9 +1909,13 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 			s_found[k >> 5] |= 1u << (k & 31);
 			s_trackObj[i] = NULL;
 			if (!wasfound) {
+				findAmmoStart();
 				saveWrite();
+				runLog("    FOUND item #%d on %s: %s [run %d s]", k, s_visit >= 0 ? s_stagenames[s_visit] : "?",
+						s_items[k].name, runSeconds());
+			} else if (s_items[k].objtype == OBJTYPE_SHIELD) {
+				runLog("    picked up #%d on %s again (respawned armor)", k, s_visit >= 0 ? s_stagenames[s_visit] : "?");
 			}
-			RLOG("FOUND %s", s_items[k].name);
 			if (showhudmsg) {
 				static char text[64];
 				snprintf(text, sizeof(text), "Picked up %s.\n", s_items[k].name);
@@ -1377,8 +1928,6 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 
 	return 0;
 }
-
-static s32 soloIndexOfStage(s32 stagenum);
 
 void randoTick(void)
 {
@@ -1395,8 +1944,53 @@ void randoTick(void)
 	if (s_givePending && g_Vars.lvupdate240 > 0 && g_Vars.currentplayer && !g_Vars.normmplayerisrunning) {
 		giveOwnItems();
 	}
+	carryTick();
 
 #ifndef PLATFORM_N64
+	{
+		/* test: PD_RANDO_TESTCARRY=<stage> (hex). Two visits, then Defection: changes
+		 * what you carry, leaves; loses some and dies, leaves; the log shows what was kept. */
+		static s32 ticks, leg, laststage;
+		const char *t = getenv("PD_RANDO_TESTCARRY");
+		if (t && s_playerReady && g_Vars.lvupdate240 > 0) {
+			struct player *pl = g_Vars.currentplayer;
+			if (laststage != g_Vars.stagenum) {
+				laststage = g_Vars.stagenum;
+				ticks = 0;
+				leg++;
+			}
+			if (g_Vars.in_cutscene || g_Vars.tickmode != TICKMODE_NORMAL) {
+				g_CutsceneSkipRequested = true;
+			} else {
+				ticks++;
+			}
+			if (leg == 1 && ticks == 120) {
+				pl->bondhealth = 0.5f;
+				playerSetShieldFrac(0.25f);
+				invGiveSingleWeapon(WEAPON_CMP150);
+				invGiveDoubleWeapon(WEAPON_CMP150, WEAPON_CMP150);
+				bgunSetAmmoQuantity(AMMOTYPE_SMG, 100);
+				bgunEquipWeapon2(HAND_RIGHT, WEAPON_CMP150);
+				bgunEquipWeapon2(HAND_LEFT, WEAPON_CMP150);
+			} else if (leg == 2 && ticks == 120) {
+				pl->bondhealth = 0.2f;
+				bgunSetAmmoQuantity(AMMOTYPE_SMG, 5);
+			} else if (leg == 2 && ticks == 300) {
+				playerDie(true);
+			} else if (leg == 3 && ticks == 120) {
+				inventoryLog("third level");
+			}
+			if (ticks == 60 || ticks == 290) {
+				inventoryLog("test");
+			}
+			if (ticks == 600) {
+				if (leg == 3) {
+					exit(0);
+				}
+				mainChangeToStage(leg == 1 ? (s32)strtol(t, NULL, 16) : STAGE_DEFECTION);
+			}
+		}
+	}
 	{
 		/* test: PD_RANDO_TESTPICKUP=n collects tracked pickup n ~2 s into play */
 		static s32 frames;
@@ -1559,7 +2153,7 @@ Gfx *randoGlowEnd(Gfx *gdl, u32 tint)
  * they're mirrored every time. The renderer flips everything between
  * randoMirrorBegin and randoMirrorEnd (G_MIRROR_EXT, port/fast3d/gfx_pc.cpp):
  * the world, its effects and the crosshair. The gun, the HUD and all text stay
- * as they are (his GoldenEye choice). Turning and strafing are flipped so left
+ * as they are . Turning and strafing are flipped so left
  * is still left on screen, and so are the stereo channels. */
 static s32 s_mirrorNow;
 
@@ -1916,12 +2510,27 @@ static void unlockDump(void)
 }
 #endif
 
-void randoStageCompleted(s32 stageindex)
+void randoStageCompleted(s32 stageindex, s32 secs)
 {
+	s32 i, nbeaten = 0;
+
 	if (!randoMissionListAll() || stageindex < 0 || stageindex > SOLOSTAGEINDEX_DUEL) {
 		return;
 	}
 	s_beaten |= 1u << stageindex;
+	if (s_carry.best[stageindex] == 0 || secs < s_carry.best[stageindex]) {
+		s_carry.best[stageindex] = secs;
+	}
+	if (stageindex == s_visit && s_playerReady) {
+		s_visitsecs = playerGetMissionTime() / 60;
+		snapshot();
+		s_completed = 1;
+		commit(1);
+	}
+	for (i = 0; i < CARRY_STAGES; i++) {
+		nbeaten += (s_beaten >> i) & 1;
+	}
+	runLog("*** MISSION COMPLETE: %s (%d levels beaten) [run %d s]", s_stagenames[stageindex], nbeaten, runSeconds());
 	if (g_SoloStages[stageindex].stagenum == STAGE_SKEDARRUINS && (s_runflags & RUN_STARTED)
 			&& !(s_runflags & RUN_FINISHED)) {
 		timerFold();
@@ -1929,8 +2538,7 @@ void randoStageCompleted(s32 stageindex)
 #ifndef PLATFORM_N64
 		s_timerLive = 0;
 #endif
-		RLOG("*** SKEDAR RUINS BEATEN: seed finished [run %d s]", (s32)(s_runms / 1000));
+		runLog("*** SKEDAR RUINS BEATEN: seed finished [run %d s]", (s32)(s_runms / 1000));
 	}
 	saveWrite();
-	RLOG("BEATEN %s (stage index %d)", g_SoloStages[stageindex].stagenum == STAGE_SKEDARRUINS ? "Skedar Ruins" : "", stageindex);
 }

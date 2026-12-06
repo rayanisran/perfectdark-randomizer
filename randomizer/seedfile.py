@@ -18,6 +18,7 @@
      (Anywhere spots: objtype 0xF0 pad / 0xF1 inside a crate / 0xF2 on a guard, see NEW_SPOTS)
 """
 
+import json
 import re
 import struct
 from functools import lru_cache
@@ -28,7 +29,9 @@ from .items import POOL
 
 VERSION = 1
 ITEM_BYTES = 64
-ROOT = Path(__file__).resolve().parent.parent
+# The game's numbers the seed needs (constants, pickup models), taken from the
+# source by `python -m randomizer.survey.consts`: the packaged launcher has no source.
+GAMEDATA = Path(__file__).resolve().parent / "data" / "gamedata.json"
 POSITIONAL = 0x00004000 | 0x00008000          # OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_INSIDEANOTHEROBJ
 EXCLUDE2 = 0x10 | 0x20 | 0x40 | 0x80            # OBJFLAG2_EXCLUDE_A/SA/PA/PD
 UNCOLLECTABLE = 0x00080000                      # see constants.h, checked at load below
@@ -44,28 +47,17 @@ OBJTYPES = {"stdobject": 0x03, "key": 0x04, "ammocrate": 0x07, "weapon": 0x08, "
 
 
 @lru_cache(None)
+def gamedata():
+    return json.loads(GAMEDATA.read_text(encoding="utf-8"))
+
+
 def constants():
-    out = {}
-    text = (ROOT / "src/include/constants.h").read_text(encoding="latin1")
-    for line in text.splitlines():
-        m = re.match(r"#define\s+(\w+)\s+(0x[0-9a-fA-F]+|\d+)\b", line)
-        if m:
-            out[m.group(1)] = int(m.group(2), 0)
-    # enums (weapon numbers): members count up from 0 or an explicit "= n"
-    for body in re.findall(r"\benum\s+\w*\s*\{(.*?)\}", text, re.S):
-        n = 0
-        for entry in re.sub(r"/\*.*?\*/|//[^\n]*", "", body, flags=re.S).split(","):
-            entry = entry.strip()
-            if not entry or entry.startswith("#"):
-                continue
-            m = re.match(r"(\w+)\s*(?:=\s*(\S+))?$", entry)
-            if not m:
-                continue
-            if m.group(2):
-                n = int(m.group(2), 0) if re.match(r"-?(0x[0-9a-fA-F]+|\d+)$", m.group(2)) else out.get(m.group(2), n)
-            out.setdefault(m.group(1), n)
-            n += 1
-    return out
+    return gamedata()["constants"]
+
+
+def weapon_models():
+    """WEAPON_x -> most used pickup model across the solo setups (for loadout gadgets)."""
+    return gamedata()["weapon_models"]
 
 
 def value(expr):
@@ -77,18 +69,6 @@ def value(expr):
         part = part.strip()
         total |= int(part, 0) if re.match(r"-?(0x[0-9a-fA-F]+|\d+)$", part) else constants()[part]
     return total
-
-
-@lru_cache(None)
-def weapon_models():
-    """WEAPON_x -> most used pickup model across the solo setups (for loadout gadgets)."""
-    counts = {}
-    for lv in levels.ALL:
-        text = (ROOT / f"src/setups/setup{lv.setup}.c").read_text(encoding="latin1")
-        for m in re.finditer(r"weapon\(0x[0-9a-f]+,\s*(MODEL_\w+),[^\n]*WEAPON_(\w+)\)", text):
-            counts.setdefault(m.group(2), {}).setdefault(m.group(1), 0)
-            counts[m.group(2)][m.group(1)] += 1
-    return {w: max(ms, key=ms.get) for w, ms in counts.items()}
 
 
 def spec(item, world):

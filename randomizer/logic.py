@@ -59,7 +59,11 @@ LEVELS = {
     "infiltration":  {"gates": ["infiltration_keycard"],
                       "needs": {A: ["explosives"], S: ["explosives", "comms_rider"],
                                 P: ["explosives", "comms_rider"]}},
-    # No data uplink on any difficulty, not even on PA.
+    # No data uplink on any difficulty, not even on PA. The wall at the end of
+    # the corridor after the second lift (the way into the hangar) is blown up
+    # with the explosive crate standing next to you at the start, or with any
+    # explosive you have, big or small. The crate is there on every difficulty,
+    # so the hangar never needs an item.
     "rescue":        {"gates": ["rescue_keycard"],
                       "needs": {A: ["rescue_labcoat"],
                                 S: ["rescue_labcoat", "xray_scanner"],
