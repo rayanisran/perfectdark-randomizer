@@ -8,4 +8,4 @@ Bump it before building the next release: the launcher's update check
 compares it with the newest release that has a package for its platform.
 """
 
-RELEASE = "r2"
+RELEASE = "r2.1"

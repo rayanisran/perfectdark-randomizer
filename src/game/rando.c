@@ -3033,7 +3033,7 @@ static s32 soloIndexOfStage(s32 stagenum)
 
 /* A level opens when it's a start level, its clearance is found, the level
  * before it in the chain is beaten, or (special missions) its parent is beaten. */
-static s32 stageOpen(s32 stageindex)
+static s32 stageOpenNow(s32 stageindex)
 {
 	s32 stagenum = g_SoloStages[stageindex].stagenum;
 	s32 i, k;
@@ -3064,6 +3064,40 @@ static s32 stageOpen(s32 stageindex)
 	}
 
 	return 0;
+}
+
+/* The open levels, one bit per solo index. The mission list asks about every
+ * level many times a frame and each answer goes through all of the seed's
+ * items, which made the list crawl on the N64: they're only worked out again
+ * when an item was found or a level beaten. */
+static u32 openStages(void)
+{
+	static u32 open, beaten, items[8];
+	static s32 valid;
+	s32 i, words = (s_numitems + 31) / 32, same = valid && beaten == s_beaten && words <= ARRAYCOUNT(items);
+
+	for (i = 0; same && i < words; i++) {
+		same = items[i] == s_found[i];
+	}
+	if (!same) {
+		open = 0;
+		for (i = 0; i <= SOLOSTAGEINDEX_DUEL; i++) {
+			if (stageOpenNow(i)) {
+				open |= 1u << i;
+			}
+		}
+		for (i = 0; i < words && i < ARRAYCOUNT(items); i++) {
+			items[i] = s_found[i];
+		}
+		beaten = s_beaten;
+		valid = 1;
+	}
+	return open;
+}
+
+static s32 stageOpen(s32 stageindex)
+{
+	return (openStages() >> stageindex) & 1;
 }
 
 /* isStageDifficultyUnlocked: -1 = not a rando game (use the game's rule). */
@@ -3128,64 +3162,71 @@ s32 randoMissionListAll(void)
 /* The mission list shows only what you can play now (as in the GoldenEye
  * randomizer, where a locked level isn't on the list at all): the open
  * missions in order, then the open special missions. */
-static s32 listOpen(s32 stageindex)
+static u32 listOpen(void)
 {
-	return stageUnlocked(stageindex, seedMenuDifficulty()) == 1;
+#ifndef PLATFORM_N64
+	if (getenv("PD_RANDO_ALLOPEN")) {
+		return 0xffffffff;
+	}
+#endif
+	return randoMissionListAll() ? openStages() : 0;
+}
+
+static s32 listCount(s32 first, s32 last)
+{
+	u32 open = listOpen();
+	s32 i, n = 0;
+	for (i = first; i <= last; i++) {
+		n += (open >> i) & 1;
+	}
+	return n;
+}
+
+/* the pos-th open level from first to last, or `first` */
+static s32 listStage(s32 first, s32 last, s32 pos)
+{
+	u32 open = listOpen();
+	s32 i;
+	for (i = first; i <= last; i++) {
+		if (((open >> i) & 1) && pos-- == 0) {
+			return i;
+		}
+	}
+	return first;
 }
 
 s32 randoListMainCount(void)
 {
-	s32 i, n = 0;
-	for (i = 0; i <= SOLOSTAGEINDEX_SKEDARRUINS; i++) {
-		n += listOpen(i);
-	}
-	return n;
+	return listCount(0, SOLOSTAGEINDEX_SKEDARRUINS);
 }
 
 s32 randoListMainStage(s32 pos)
 {
-	s32 i;
-	for (i = 0; i <= SOLOSTAGEINDEX_SKEDARRUINS; i++) {
-		if (listOpen(i) && pos-- == 0) {
-			return i;
-		}
-	}
-	return 0;
+	return listStage(0, SOLOSTAGEINDEX_SKEDARRUINS, pos);
 }
 
 s32 randoListSpecialCount(void)
 {
-	s32 i, n = 0;
-	for (i = SOLOSTAGEINDEX_SKEDARRUINS + 1; i <= SOLOSTAGEINDEX_DUEL; i++) {
-		n += listOpen(i);
-	}
-	return n;
+	return listCount(SOLOSTAGEINDEX_SKEDARRUINS + 1, SOLOSTAGEINDEX_DUEL);
 }
 
 s32 randoListSpecialStage(s32 pos)
 {
-	s32 i;
-	for (i = SOLOSTAGEINDEX_SKEDARRUINS + 1; i <= SOLOSTAGEINDEX_DUEL; i++) {
-		if (listOpen(i) && pos-- == 0) {
-			return i;
-		}
-	}
-	return SOLOSTAGEINDEX_SKEDARRUINS + 1;
+	return listStage(SOLOSTAGEINDEX_SKEDARRUINS + 1, SOLOSTAGEINDEX_DUEL, pos);
 }
 
 /* list position of a main mission, or -1 when it isn't listed */
 s32 randoListPosOfStage(s32 stageindex)
 {
-	s32 i, pos = 0;
-	for (i = 0; i <= SOLOSTAGEINDEX_SKEDARRUINS; i++) {
-		if (listOpen(i)) {
-			if (i == stageindex) {
-				return pos;
-			}
-			pos++;
-		}
+	u32 open = listOpen();
+	s32 pos = 0;
+	if (stageindex < 0 || stageindex > SOLOSTAGEINDEX_SKEDARRUINS || !((open >> stageindex) & 1)) {
+		return -1;
 	}
-	return -1;
+	for (open &= (1u << stageindex) - 1; open; open &= open - 1) {
+		pos++;
+	}
+	return pos;
 }
 
 #ifndef PLATFORM_N64

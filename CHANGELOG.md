@@ -10,6 +10,16 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
+## [r2.1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r2.1) (2026-12-06)
+
+Race codes and saves from r2 keep working.
+
+- **N64:** the mission list was very slow, about 9 frames a second. It now runs
+  at about 30 (measured in an emulator). Build the base ROM again and save your
+  seed's ROM again to get this.
+
+Nothing else changed. On PC, r2 and r2.1 play the same.
+
 ## [r2](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r2) (2026-12-06)
 
 **Most r1 seeds can't be finished.** Needed items could lie where you can't get
