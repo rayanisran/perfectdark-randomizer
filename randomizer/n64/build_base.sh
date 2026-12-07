@@ -73,6 +73,8 @@ make -j"${JOBS:-$(nproc)}" ROMID=ntsc-final MATCHING=0 COMPILER=gcc > "$WORK/bui
 
 mkdir -p "$(dirname "$OUT")"
 cp build/ntsc-final/pd.z64 "$OUT"
+# which version it's for
+(cd "$REPO" && python3 -c 'import sys; from randomizer import n64rom; n64rom.stamp(sys.argv[1])' "$OUT")
 rm -f src/game/rando.c src/include/game/rando.h
 git checkout -q -f "$UPSTREAM"
 echo "$OUT"

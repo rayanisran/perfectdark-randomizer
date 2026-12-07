@@ -24,23 +24,36 @@ MAX_ITEMS = 256            # rando.c N64_MAX_ITEMS
 MAX_PLACES = 256           # rando.c N64_MAX_PLACES
 FLAG_TIMER, FLAG_LOG, FLAG_BOOT, FLAG_FOUND, FLAG_LIST = 1, 2, 4, 8, 16
 BASE_NAME = "pd-rando-base.z64"
+BASE_VERSION = 3           # bump when rando.c or game.patch change: older base ROMs are refused
+STAMP_OFF = ROM_SIZE - 16  # build_base.sh's mark: "PDRB", u32 BASE_VERSION
 
 # A new agent starts with these (rando.c randoDefaultSettings has the same order).
 CONTROL_STYLES = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4"]
 SCREENS = ["Full", "Wide", "Cinema"]
 N64_DEFAULTS = {
-    "control": "1.2", "screen": "Full", "ratio_16_9": False, "hires": False,
+    "control": "1.2", "screen": "Wide", "ratio_16_9": False, "hires": False,
     "look_reverse": True, "auto_aim": True, "aim_toggle": False, "sight": True, "look_ahead": False,
-    "ammo": True, "head_roll": True, "gun_function": True, "show_target": True, "zoom_range": True,
-    "mission_time": False,
+    "ammo": True, "head_roll": False, "gun_function": True, "show_target": True, "zoom_range": True,
 }
+
+
+def saved_settings(prefs):
+    """The launcher's saved N64 settings. Saved before r3: head roll and the
+    full screen were the defaults then, not a choice."""
+    d = dict(prefs.get("n64_settings") or {})
+    if d and prefs.get("n64_settings_v", 1) < 2:
+        if d.get("screen") == "Full":
+            del d["screen"]
+        if d.get("head_roll") is True:
+            del d["head_roll"]
+    return d
 
 
 def settings_bytes(d=None):
     """"S", control style, u16 on/off bits."""
     d = {**N64_DEFAULTS, **(d or {})}
     on = [not d["look_reverse"], d["auto_aim"], d["aim_toggle"], d["sight"], d["look_ahead"], d["ammo"],
-          d["head_roll"], d["gun_function"], d["show_target"], d["zoom_range"], d["mission_time"],
+          d["head_roll"], d["gun_function"], d["show_target"], d["zoom_range"], True,   # mission time
           d["screen"] == "Wide", d["screen"] == "Cinema", d["ratio_16_9"], d["hires"]]
     style = CONTROL_STYLES.index(d["control"]) if d["control"] in CONTROL_STYLES else 0
     return b"S" + bytes([style]) + struct.pack(">H", sum(1 << i for i, v in enumerate(on) if v))
@@ -78,9 +91,21 @@ def check_base(base):
         return "not a big-endian N64 ROM (.z64)"
     if len(base) != ROM_SIZE:
         return f"{len(base) / 0x100000:.0f} MB, the base ROM is 32 MB"
-    if base[RANDO_ROM:] .strip(b"\xff") != b"":
+    mark = base[STAMP_OFF:STAMP_OFF + 4]
+    if base[RANDO_ROM:STAMP_OFF].strip(b"\xff") != b"" or mark not in (b"PDRB", b"\xff" * 4):
         return "its last 64 KB aren't free: this isn't the randomizer's base ROM (the original game's ROM won't do)"
+    made = int.from_bytes(base[STAMP_OFF + 4:STAMP_OFF + 8], "big") if mark == b"PDRB" else 0
+    if made != BASE_VERSION:
+        return (f"this base ROM is from {'an older' if made < BASE_VERSION else 'a newer'} version of the randomizer: "
+                "build it again with this version's randomizer/n64/build_base.sh (see the README)")
     return None
+
+
+def stamp(path):
+    """build_base.sh: marks a fresh base ROM with the version it was built from."""
+    with open(path, "r+b") as f:
+        f.seek(STAMP_OFF)
+        f.write(b"PDRB" + struct.pack(">I", BASE_VERSION))
 
 
 def patch(base, seed_blob, settings=None, timer=True, test=None, emulator=False):
@@ -93,7 +118,7 @@ def patch(base, seed_blob, settings=None, timer=True, test=None, emulator=False)
     if bad:
         raise ValueError(bad)
     items, places = struct.unpack_from("<HH", seed_blob, 32)
-    if items > MAX_ITEMS or places > MAX_PLACES or SEED_OFF + len(seed_blob) > ROM_SIZE - RANDO_ROM:
+    if items > MAX_ITEMS or places > MAX_PLACES or SEED_OFF + len(seed_blob) > STAMP_OFF - RANDO_ROM:
         raise ValueError(f"this seed is too big for the N64 ({items} items, {places} places)")
     stage, diff, flags = test or (0, 0, 0)
     flags |= FLAG_TIMER if timer else 0

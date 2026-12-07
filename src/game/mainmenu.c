@@ -2132,7 +2132,9 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
 #endif
 
 			for (k = 0; k < 3; k++) {
-				if (g_GameFile.besttimes[stageindex][k] != 0) {
+				s32 best = randoBestTime(stageindex, k);   // randomizer: beaten in this seed
+
+				if (best > 0 || (best < 0 && g_GameFile.besttimes[stageindex][k] != 0)) {
 					incompleteindex = k + 1;
 				}
 			}

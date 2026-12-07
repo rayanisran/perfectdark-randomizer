@@ -143,17 +143,19 @@ SKIP_GATES = {
 }
 
 # FILLER_SPOTS: places you can miss, or that nothing guarantees: never a needed
-# item. (Villa's, Escape's and the Ruins' hidden guns aren't here: what takes
-# their place lies there from the start, see rando.c makeItem.)
+# item. (Escape's and the Ruins' hidden guns aren't here: what takes their place
+# lies there from the start, see rando.c makeItem.)
 FILLER_SPOTS = {
+    ("villa", 39), ("villa", 60),               # only if the first sniper dies within 38 seconds
     ("extraction", 328), ("extraction", 357),   # rooms no script opens for certain
     ("extraction", 275),                        # Mr Blonde: depends on whether you're seen
     ("g5", 34), ("g5", 242),                    # gone with its guard; behind the escape doors
     ("investigation", 497),                     # the weapon cache: only if you aren't seen
     ("airbase", 397),
-    ("crashsite", 123),                         # Elvis: only before any objective is complete
     ("defense", 359),                           # a hostage: depends on your kills
     ("attackship", 351),
+    ("infiltration", 152),                      # in the minefield
+    ("escape", 462), ("airbase", 65), ("pelagic", 445),   # a character who may be gone
     # in the King's hall: his door only opens once the goal is met
     ("skedarruins", 93), ("skedarruins", 240), ("skedarruins", 242), ("skedarruins", 244), ("skedarruins", 246),
     ("mbr", 438), ("mbr", 440), ("mbr", 442), ("mbr", 448),   # a door nothing opens
@@ -164,6 +166,7 @@ FILLER_SPOTS = {
 # the original one isn't part of the shuffle.
 SHUT_SPOTS = {
     ("investigation", 476): {A}, ("investigation", 478): {A}, ("investigation", 484): {A}, ("investigation", 486): {A},
+    ("af1", 28): {A, S, P},                     # Trent: can't be hurt, then he's gone
     ("pelagic", 397): {A, S}, ("pelagic", 400): {A, S}, ("pelagic", 403): {A, S},
 }
 

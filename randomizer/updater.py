@@ -38,7 +38,8 @@ def release_number(tag):
     return (int(m.group(1)), int(m.group(2) or 0)) if m else None
 
 
-CURRENT = release_number(RELEASE)
+# a test version ("r3-alpha") comes before its release: the launcher offers r3 once it's out
+CURRENT = release_number(RELEASE) or (release_number(RELEASE.split("-")[0])[0] - 1, 999)
 
 
 def package_suffix():

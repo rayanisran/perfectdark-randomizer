@@ -17,6 +17,7 @@
 #include "game/game_0b0fd0.h"
 #include "game/tex.h"
 #include "game/camera.h"
+#include "game/rando.h"
 #include "game/player.h"
 #include "game/bondcutscene.h"
 #include "game/bondhead.h"
@@ -1904,7 +1905,7 @@ void bmoveProcessInput(bool allowc1x, bool allowc1y, bool allowc1buttons, bool i
 				&& g_Vars.currentplayer->insightaimmode
 				&& (movedata.farsighttempautoseek || g_Vars.currentplayer->hands[HAND_RIGHT].gset.weaponfunc == FUNC_SECONDARY)
 				&& g_Vars.currentplayer->autoeraserdist > 0) {
-			eraserfov = cam0f0b49b8(500.0f / g_Vars.currentplayer->autoeraserdist);
+			eraserfov = cam0f0b49b8(randoFarsightDist() / g_Vars.currentplayer->autoeraserdist);
 
 			if (eraserfov > PLAYER_DEFAULT_FOV) {
 				eraserfov = PLAYER_DEFAULT_FOV;

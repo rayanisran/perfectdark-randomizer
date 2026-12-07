@@ -232,7 +232,7 @@ class StatsWindow(tk.Toplevel):
                             (lambda x, y: self.glyph(x + 6, y, "letter", "S"), "Skedar letter"),
                             (lambda x, y: self.glyph(x + 6, y, "clearance"), "clearance"),
                             (lambda x, y: self.glyph(x + 6, y, "item"), "item"),
-                            (lambda x, y: self.glyph(x + 6, y, "armor"), "body armor")):
+                            (lambda x, y: self.glyph(x + 6, y, "armor"), "shield")):
             w = 17 + self.f_small.measure(label)
             if lx > x0 and lx + w > x1:
                 lx, ly = x0, ly + small_h + 8
@@ -282,7 +282,7 @@ class StatsWindow(tk.Toplevel):
     def kind_of(self, num, how):
         kind, name = self.items.get(num, (None, ""))
         if how == "armor":
-            return "armor", "Body armor"
+            return "armor", "Shield"
         if kind in ("letter", "clearance", "armor"):
             return kind, name
         return "item", name
@@ -486,11 +486,11 @@ class Launcher(tk.Tk):
 
         box = ttk.LabelFrame(left, text="Handicaps")
         box.grid(row=3, column=0, **gap)
-        ttk.Checkbutton(box, text="Body armors respawn when you re-enter a level", variable=self.armor_respawn).grid(
+        ttk.Checkbutton(box, text="Shields respawn when you re-enter a level", variable=self.armor_respawn).grid(
             row=0, column=0, sticky="w", padx=8)
         ttk.Checkbutton(box, text="Restart a level with the ammo you entered with", variable=self.keep_ammo).grid(
             row=1, column=0, sticky="w", padx=8)
-        ttk.Checkbutton(box, text="Use JP BAs", variable=self.jp_armor).grid(row=2, column=0, sticky="w", padx=8)
+        ttk.Checkbutton(box, text="Use JP shields", variable=self.jp_armor).grid(row=2, column=0, sticky="w", padx=8)
         ttk.Checkbutton(box, text="Use JP auto-aim", variable=self.jp_autoaim).grid(
             row=3, column=0, sticky="w", padx=8, pady=(0, 4))
 
@@ -810,12 +810,17 @@ class Launcher(tk.Tk):
             messagebox.showerror(APP_TITLE, "The current seed was made by a different randomizer version.")
             return
         prefs = self.load_prefs()
-        base = n64rom.find_base(self.root) or n64rom.find_base(self.root.parent)
-        if base is None and prefs.get("n64_base") and Path(prefs["n64_base"]).exists():
-            base = Path(prefs["n64_base"])
+        base, old = None, ""
+        for p in (n64rom.find_base(self.root), n64rom.find_base(self.root.parent), prefs.get("n64_base")):
+            if base is None and p and Path(p).exists():
+                bad = n64rom.check_base(Path(p).read_bytes())
+                if bad is None:
+                    base = Path(p)
+                else:
+                    old = f"{p} can't be used: {bad}.\n\n"
         if base is None:
             if not messagebox.askokcancel(
-                    APP_TITLE, f"Pick the N64 base ROM ({n64rom.BASE_NAME}).\n\nIt's built once from your own Perfect "
+                    APP_TITLE, f"{old}Pick the N64 base ROM ({n64rom.BASE_NAME}).\n\nIt's built from your own Perfect "
                                "Dark ROM with randomizer/n64/build_base.sh (Linux or WSL), see the README."):
                 return
             picked = filedialog.askopenfilename(title="N64 base ROM", filetypes=[("N64 ROM", "*.z64")])
@@ -834,7 +839,7 @@ class Launcher(tk.Tk):
             if Path(out).exists() and Path(out).samefile(base):
                 raise ValueError("that would overwrite the base ROM, pick another name")
             rom = n64rom.patch(base.read_bytes(), gen.seed_bytes(gen.generate(seed, settings)),
-                               settings=prefs.get("n64_settings"), timer=self.show_timer.get(), emulator=emulator)
+                               settings=n64rom.saved_settings(prefs), timer=self.show_timer.get(), emulator=emulator)
             Path(out).write_bytes(rom)
         except (gen.GenerationError, ValueError, OSError) as e:
             messagebox.showerror(APP_TITLE, f"Could not make the N64 ROM: {e}")
@@ -842,14 +847,14 @@ class Launcher(tk.Tk):
         finally:
             self.config(cursor="")
         self.save_prefs(n64_base=str(base))
-        messagebox.showinfo(APP_TITLE, f"Saved {out}\n\nExperimental, not yet tested on a real N64. It needs an "
+        messagebox.showinfo(APP_TITLE, f"Saved {out}\n\nIt needs an "
                                        "Expansion Pak, and the save type set to EEPROM 16K. Items don't glow and "
                                        "levels aren't mirrored on the N64.")
 
     def open_n64_settings(self):
         """The options a new agent starts with on the N64 (rando.c randoDefaultSettings)."""
         prefs = self.load_prefs()
-        cur = {**n64rom.N64_DEFAULTS, **(prefs.get("n64_settings") or {})}
+        cur = {**n64rom.N64_DEFAULTS, **n64rom.saved_settings(prefs)}
         win = tk.Toplevel(self)
         win.title("N64 Controller Settings")
         win.resizable(False, False)
@@ -884,7 +889,7 @@ class Launcher(tk.Tk):
                 ("auto_aim", "Auto-aim"), ("sight", "Sight on screen"), ("ammo", "Ammo on screen"),
                 ("look_ahead", "Look ahead"), ("head_roll", "Head roll"), ("gun_function", "Show gun function"),
                 ("show_target", "Always show target"), ("zoom_range", "Show zoom range"),
-                ("mission_time", "Show mission time"), ("look_reverse", "Reverse pitch"))):
+                ("look_reverse", "Reverse pitch"))):
             ttk.Checkbutton(box, text=name, variable=v[key]).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 14), pady=1)
         radios("ROM for", made_for, [("Flash cart", "cart"), ("Emulator", "emulator")])
         ttk.Label(frame, text="Every new agent starts with these.\nApplies to the next ROM you make with Save Seed as ROM.",
@@ -897,7 +902,7 @@ class Launcher(tk.Tk):
             made_for.set("cart")
 
         def save():
-            self.save_prefs(n64_settings={key: var.get() for key, var in v.items()}, n64_for=made_for.get())
+            self.save_prefs(n64_settings={key: var.get() for key, var in v.items()}, n64_settings_v=2, n64_for=made_for.get())
             win.destroy()
 
         buttons = ttk.Frame(frame)

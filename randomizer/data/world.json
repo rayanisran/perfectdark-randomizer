@@ -1596,6 +1596,26 @@
     ]
    },
    {
+    "idx": 152,
+    "tag": 83,
+    "kind": "weapon",
+    "item": "ROCKETLAUNCHER",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDYROCKET",
+     "0x0034",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_DEACTIVATED",
+     "0",
+     "0",
+     "WEAPON_ROCKETLAUNCHER"
+    ]
+   },
+   {
     "idx": 219,
     "tag": 8,
     "kind": "weapon",
@@ -1904,6 +1924,26 @@
     ]
    },
    {
+    "idx": 462,
+    "tag": 57,
+    "kind": "weapon",
+    "item": "FALCON2_SCOPE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2SCOPE",
+     "0x0023",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_FALCON2_SCOPE"
+    ]
+   },
+   {
     "idx": 466,
     "tag": 59,
     "kind": "weapon",
@@ -1933,6 +1973,26 @@
    "EYESPY"
   ],
   "objects": [
+   {
+    "idx": 65,
+    "tag": 48,
+    "kind": "weapon",
+    "item": "DY357MAGNUM",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRDY357",
+     "0x0012",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_DY357MAGNUM"
+    ]
+   },
    {
     "idx": 159,
     "tag": 0,
@@ -2510,6 +2570,26 @@
      "0",
      "1000"
     ]
+   },
+   {
+    "idx": 445,
+    "tag": 39,
+    "kind": "weapon",
+    "item": "FALCON2_SILENCER",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0100",
+     "MODEL_CHRFALCON2SCOPE",
+     "0x0034",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_FALCON2_SILENCER"
+    ]
    }
   ]
  },
@@ -2598,6 +2678,26 @@
      "OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD",
      "0",
      "1000"
+    ]
+   },
+   {
+    "idx": 513,
+    "tag": 176,
+    "kind": "weapon",
+    "item": "PROXIMITYMINE",
+    "cat": {
+     "A": "guard",
+     "SA": "guard",
+     "PA": "guard"
+    },
+    "args": [
+     "0x0080",
+     "MODEL_MULTI_AMMO_CRATE",
+     "0x0008",
+     "OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_WEAPON_AICANNOTUSE",
+     "0",
+     "0",
+     "WEAPON_PROXIMITYMINE"
     ]
    }
   ]

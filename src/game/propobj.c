@@ -17595,7 +17595,7 @@ s32 objTestForPickup(struct prop *prop)
 				}
 			}
 
-			if (maybe) {
+			if (maybe && !randoWants(obj)) {
 				if (weapon->dualweapon || weapon->dualweaponnum >= 0) {
 					if (weapon->dualweapon) {
 						leftweaponnum = rightweaponnum = weapon->dualweapon->weaponnum;

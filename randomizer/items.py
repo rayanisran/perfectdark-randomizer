@@ -61,7 +61,7 @@ KEY_ITEMS = {
     ("cave", 346): ("airbase_flightplans", "the flight plans"),
     ("rit", 124): ("af1_keycard", "the Air Force One lift keycard"),
     ("rit", 290): ("af1_equipment", "Jo's equipment case"),
-    ("azt", 115): ("medical_scanner", "the Presidential medical scanner"),
+    ("azt", 115): ("medical_scanner", "the President's medical scanner"),
     ("dam", 397): ("pelagic_research_1", "research data 1 of 3"),
     ("dam", 400): ("pelagic_research_2", "research data 2 of 3"),
     ("dam", 403): ("pelagic_research_3", "research data 3 of 3"),
@@ -81,9 +81,9 @@ LABELS = {
     "XRAYSCANNER": "an X-ray scanner", "IRSCANNER": "an IR scanner", "NIGHTVISION": "night vision",
     "HORIZONSCANNER": "a horizon scanner", "RTRACKER": "an R-Tracker", "CLOAKINGDEVICE": "a cloaking device",
     "COMBATBOOST": "combat boosts", "COMMSRIDER": "the comms rider", "EXPLOSIVES": "the explosive",
-    "AUTOSURGEON": "the autosurgeon", "TRACERBUG": "the tracer bug", "LASER": "the laser",
+    "AUTOSURGEON": "the alien medpack", "TRACERBUG": "the tracer bug", "LASER": "the laser",
     "BACKUPDISK": "Dr. Caroll's backup", "TARGETAMPLIFIER": "the target amplifiers", "SKEDARBOMB": "the Skedar bomb",
-    "BODY ARMOR": "body armor", "AMMO CRATE": "an ammo crate", "REMOTEMINE": "remote mines",
+    "BODY ARMOR": "a shield", "AMMO CRATE": "an ammo crate", "REMOTEMINE": "remote mines",
     "TIMEDMINE": "timed mines", "PROXIMITYMINE": "proximity mines", "GRENADE": "grenades", "NBOMB": "N-bombs",
     "FALCON2": "a Falcon 2", "FALCON2_SILENCER": "a Falcon 2 (silencer)", "FALCON2_SCOPE": "a Falcon 2 (scope)",
     "AR34": "an AR34", "CMP150": "a CMP150", "CROSSBOW": "a Crossbow", "CYCLONE": "a Cyclone",
@@ -171,7 +171,8 @@ def build_pool():
 POOL = build_pool()
 
 # Mission clearances: finding one opens its level, as beating the level before it does.
-POOL += [Item(f"clear_{lv.key}", f"the {lv.name.removeprefix('The ')} clearance", lv.key, "CLEARANCE",
+# ("the" is left out where the name would be too long for the seed file.)
+POOL += [Item(f"clear_{lv.key}", f"the {lv.name.removeprefix('The ')} clearance"[0 if len(lv.name) < 18 else 4:], lv.key, "CLEARANCE",
               diffs=frozenset(DIFF_OF.values()), clearance=lv.key, progression=True, kind_hint="key")
          for lv in levels.ALL]
 
@@ -182,3 +183,4 @@ POOL += [Item(f"letter_{n}_{c.lower()}", f"Skedar letter {c}", None, "LETTER",
          for n, c in enumerate(GOAL_WORD)]
 
 BY_KEY = {it.key: it for it in POOL}
+assert all(len(it.label) <= 31 for it in POOL), "a name is too long for the seed file"

@@ -30,6 +30,9 @@ COOPCHRS = {"CHR_COOP", "CHR_ANTI"}
 EXCLUDE = {("sho", t) for t in range(0x47, 0x4c)}
 KEEP_DESPITE_DISABLE = {("depo", 0x3e), ("cave", 0x2b), ("lip", 0x00)}  # crossbow handed to a cloaked guard; mine that blows if shot; the one lab coat
 EXTRA_OBJECTIVE = {("depo", 0x0c)}  # G5 backup disk (collectable stdobject, objective via flags)
+# Guns a character only carries, and the R-Tracker shows as special: pickups like any other.
+# (Infiltration's rocket launcher: its guard lies dead in the minefield when you get there.)
+CARRIED = {("lue", 0x53)}
 SKIPW = {"NONE", "NOAMMO", "AICANNOTUSE", "UNARMED"}
 
 
@@ -136,6 +139,8 @@ def survey(s):
             only = {d for d, f in (("A", "SPAWNFLAG_ONLYONA"), ("SA", "SPAWNFLAG_ONLYONSA"),
                                    ("PA", "SPAWNFLAG_ONLYONPA")) if f in ca[0]}
             chrdiffs[num] = only or set(DIFFS)
+    blue = {defs[t] if t in defs else int(t, 0)
+            for t in re.findall(r"set_object_flag3\((\w+),\s*OBJFLAG3_RTRACKED_BLUE", " ".join(lines))}
     objtags = set()
     for st in cmds:
         m = re.match(r"require_object_collected\((\w+)\)", st)
@@ -152,6 +157,7 @@ def survey(s):
         a = args(st)
         o = {"kind": kind, "tag": tagof.get(i), "a": a, "line": st, "linked": i in links, "idx": i,
              "rename": renames.get(i)}
+        o["carried"] = (s, o["tag"]) in CARRIED or (o["tag"] in blue and "OBJFLAG_WEAPON_AICANNOTUSE" in st)
         o["objective"] = o["tag"] in objtags or (s, o["tag"]) in EXTRA_OBJECTIVE
         if kind in PICKUPS or o["objective"]:
             o["pickup"] = True
@@ -298,7 +304,8 @@ def classify(o):
             cat = "UNPLACED?"
         else:
             cat = "level"
-        if cat and o["kind"] in ("weapon",) and o["guard"] and not playergives and not guardgives and not o["objective"]:
+        if cat and o["kind"] in ("weapon",) and o["guard"] and not playergives \
+                and not guardgives and not o["objective"] and not o["carried"]:
             # ordinary guard guns: only count gadgets/keys carried by guards
             if not re.match(r"(KEYCARD|NECKLACE|DATAUPLINK|SUITCASE|DISGUISE|BACKUPDISK|RESEARCHTAPE|FLIGHTPLANS|"
                             r"BRIEFCASE|AUTOSURGEON|DOORDECODER|SKEDARBOMB|EXPLOSIVES|TRACERBUG|COMMSRIDER|"

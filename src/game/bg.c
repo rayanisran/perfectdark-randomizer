@@ -11,6 +11,7 @@
 #include "game/bondgun.h"
 #include "game/tex.h"
 #include "game/camera.h"
+#include "game/rando.h"
 #include "game/player.h"
 #include "game/sky.h"
 #include "game/stars.h"
@@ -5358,7 +5359,7 @@ void bgTickPortalsXray(void)
 	ymax = player->screenymaxf;
 
 	if (bgunGetWeaponNum(HAND_RIGHT) == WEAPON_FARSIGHT && player->gunsightoff == 0) {
-		player->eraserdepth = -500.0f / camGetLodScaleZ();
+		player->eraserdepth = -randoFarsightDist() / camGetLodScaleZ();
 	} else {
 		player->eraserdepth = -500.0f;
 	}

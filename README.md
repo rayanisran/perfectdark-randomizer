@@ -4,7 +4,7 @@ A randomizer for *Perfect Dark* (N64), running on the native
 [Perfect Dark PC port](https://github.com/fgsfdsfgs/perfect_dark)
 (built from the [decompilation](https://github.com/n64decomp/perfect_dark); no
 emulator), and on a real N64 as a ROM. Every seed shuffles the campaign's
-keycards, gadgets, objective items, guns and body armor between levels, and
+keycards, gadgets, objective items, guns and shields between levels, and
 hides a clearance for each level, so any check can open new levels. The goal is
 to find the six letters of **SKEDAR**, which unlock the door to the Skedar
 King. The generator checks every seed before you play it, so it can always be
@@ -43,8 +43,8 @@ No ROM and no game data are included. You need your own *Perfect Dark*
   then die or quit the level, so you can go in for one check and leave.
 - **You keep what you carry.** Health, shield, guns and ammo carry over from
   level to level. If you die, you come back with the health you entered the
-  level with. Body armor is the only way to get better, and Perfect Agent has
-  none in the original game: *Use JP BAs* (below) puts it back.
+  level with. Shields are the only way to get better, and Perfect Agent has
+  none in the original game: *Use JP shields* (below) puts them back.
 - **No resupply.** Ammo is yours to manage. The gadgets and mines a level's
   objectives use up are topped up when you enter that level, once you own them.
 - **Keys open their own level's doors.** A keycard from one level does nothing
@@ -61,13 +61,13 @@ code.
 |---|---|---|
 | **Difficulty** | Agent / Special Agent / Perfect Agent / LTK / DLTK | The game difficulty. Harder ones have more objectives and so need more items. **LTK** and **DLTK** are the game's Perfect Dark difficulty on Perfect Agent's levels, with fixed enemy settings so every racer plays the same: LTK has enemy health at the minimum and enemy damage, accuracy and reaction speed at the maximum; DLTK has all four at the maximum. |
 | **Logic** | Easy / Advanced | Which tricks a seed is allowed to *require*. **Easy:** none. **Advanced:** known tricks, such as getting into Cassandra's office without the keycard. |
-| **Item locations** | Anywhere / Original locations only (default) | **Original:** items go only where the original game has an item (about 106 places on Agent, 90 on Special Agent, 79 on Perfect Agent). **Anywhere:** hiding spots all over each level, and any armed guard. |
+| **Item locations** | Anywhere / Original locations only (default) | **Original:** items go only where the original game has an item (about 110 places on Agent, 94 on Special Agent, 83 on Perfect Agent). **Anywhere:** hiding spots all over each level, and any armed guard. |
 | **Shuffle ammo crates too** | on / off | Ammo crates join the shuffle. |
 | **Hide items inside crates and barrels (boxsanity)** | on / off | Crates and barrels can hold items too. Shoot them open. |
 | **Ammo in dropped guns** | Normal / 1-30 / Random | Rounds in a gun picked up from a guard. |
-| **Body armors respawn** | on / off | Armor you already picked up is there again each time you enter the level. |
+| **Shields respawn** | on / off | A shield you already picked up is there again each time you enter the level. |
 | **Restart a level with the ammo you entered with** | on / off | Die in a level or quit it, and you get back the ammo you used there. |
-| **Use JP BAs** | on / off | Every body armor is in the level on every difficulty, as in the Japanese release. |
+| **Use JP shields** | on / off | Every shield is in the level on every difficulty, as in the Japanese release. |
 | **Use JP auto-aim** | on / off | The Japanese release's more generous auto-aim on the harder difficulties. |
 | **Goal** | Find the SKEDAR letters / Beat every level | See above. |
 | **Include the special missions** | on / off | Adds the four special missions and their items to the run. |
@@ -116,7 +116,8 @@ The randomizer also builds as a real N64 ROM, for a flash cart or an emulator.
 It is the original game built from the decompilation with the randomizer
 compiled in, so it plays like the cartridge.
 
-> Tested in an emulator only (Mupen64Plus), not on a console yet.
+> Every level is checked in an emulator (Mupen64Plus); on a console it has been
+> played, but not tested level by level.
 
 - **Needs an Expansion Pak**, like the original's campaign.
 - **Save type: 16K EEPROM.** The ROM keeps Perfect Dark's own game ID, from
@@ -127,10 +128,10 @@ compiled in, so it plays like the cartridge.
   another seed's ROM on the same save replaces it. To make room for it, the
   cartridge holds 3 Combat Simulator characters and 2 setups instead of 4 of
   each. The 4 agents stay.
-- **Found-items list:** press **L** in any menu. **A**: next page, **B**:
-  previous page, **L**: close.
+- **Found-items list:** press **L** in any menu, or **R** in the main menu and the
+  pause menu. **A**: next page, **B**: previous page, **L**: close.
 - **N64 Controller Settings...** in the launcher sets the options every new
-  agent starts with.
+  agent starts with. Mission time and cutscene subtitles are always on.
 - Items don't glow and levels aren't mirrored on the N64. Everything else is
   the same, race codes included.
 

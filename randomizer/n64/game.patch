@@ -31,6 +31,48 @@ index 6dd4c86..8be5acf 100644
 -	build/ROMID/game/game_1a78b0.o (section);
 +	build/ROMID/game/game_1a78b0.o (section); \
 +	build/ROMID/game/rando.o (section);
+diff --git a/src/game/bg.c b/src/game/bg.c
+index 9822d9b..0d941c0 100644
+--- a/src/game/bg.c
++++ b/src/game/bg.c
+@@ -11,6 +11,7 @@
+ #include "game/bondgun.h"
+ #include "game/tex.h"
+ #include "game/camera.h"
++#include "game/rando.h"
+ #include "game/player.h"
+ #include "game/sky.h"
+ #include "game/stars.h"
+@@ -5230,7 +5231,7 @@ void bgTickPortalsXray(void)
+ 	ymax = player->screenymaxf;
+ 
+ 	if (bgunGetWeaponNum(HAND_RIGHT) == WEAPON_FARSIGHT && player->gunsightoff == 0) {
+-		player->eraserdepth = -500.0f / camGetLodScaleZ();
++		player->eraserdepth = -randoFarsightDist() / camGetLodScaleZ();
+ 	} else {
+ 		player->eraserdepth = -500.0f;
+ 	}
+diff --git a/src/game/bondmove.c b/src/game/bondmove.c
+index 2b88902..d2f65b0 100644
+--- a/src/game/bondmove.c
++++ b/src/game/bondmove.c
+@@ -17,6 +17,7 @@
+ #include "game/game_0b0fd0.h"
+ #include "game/tex.h"
+ #include "game/camera.h"
++#include "game/rando.h"
+ #include "game/player.h"
+ #include "game/bondcutscene.h"
+ #include "game/bondhead.h"
+@@ -1493,7 +1494,7 @@ void bmoveProcessInput(bool allowc1x, bool allowc1y, bool allowc1buttons, bool i
+ 				&& g_Vars.currentplayer->insightaimmode
+ 				&& (movedata.farsighttempautoseek || g_Vars.currentplayer->hands[HAND_RIGHT].gset.weaponfunc == FUNC_SECONDARY)
+ 				&& g_Vars.currentplayer->autoeraserdist > 0) {
+-			eraserfov = cam0f0b49b8(500.0f / g_Vars.currentplayer->autoeraserdist);
++			eraserfov = cam0f0b49b8(randoFarsightDist() / g_Vars.currentplayer->autoeraserdist);
+ 
+ 			if (eraserfov > 60) {
+ 				eraserfov = 60;
 diff --git a/src/game/chr.c b/src/game/chr.c
 index 1c49016..2e0856b 100644
 --- a/src/game/chr.c
@@ -57,6 +99,27 @@ index 1c49016..2e0856b 100644
  
  		// Render attached props (eg. held guns and attached mines/knives/bolts)
  		child = prop->child;
+diff --git a/src/game/chraicommands.c b/src/game/chraicommands.c
+index 49e55c0..6f5973b 100644
+--- a/src/game/chraicommands.c
++++ b/src/game/chraicommands.c
+@@ -11,6 +11,7 @@
+ #include "game/playerreset.h"
+ #include "game/title.h"
+ #include "game/chr.h"
++#include "game/rando.h"
+ #include "game/prop.h"
+ #include "game/setuputils.h"
+ #include "game/propsnd.h"
+@@ -5376,7 +5377,7 @@ bool aiIfChrAmmoQuantityLessThan(void)
+ 		u32 playernum = playermgrGetPlayerNumByProp(chr->prop);
+ 		setCurrentPlayerNum(playernum);
+ 
+-		if (bgunGetAmmoCount((s8)cmd[3]) < (s8)cmd[4]) {
++		if (randoScriptAmmo((s8)cmd[3], bgunGetAmmoCount((s8)cmd[3])) < (s8)cmd[4]) {
+ 			passes = true;
+ 		}
+ 
 diff --git a/src/game/endscreen.c b/src/game/endscreen.c
 index add6d49..ec57e3a 100644
 --- a/src/game/endscreen.c
@@ -288,7 +351,7 @@ index d4134f4..c6ef5d0 100644
  #if VERSION >= VERSION_NTSC_1_0
  	if (g_Vars.pakstocheck) {
 diff --git a/src/game/mainmenu.c b/src/game/mainmenu.c
-index 1595df7..421e3b0 100644
+index 1595df7..00c7806 100644
 --- a/src/game/mainmenu.c
 +++ b/src/game/mainmenu.c
 @@ -12,6 +12,7 @@
@@ -464,7 +527,18 @@ index 1595df7..421e3b0 100644
  		}
  
  		// Draw the thumbnail
-@@ -4684,6 +4755,9 @@ MenuItemHandlerResult menuhandlerMainMenuSoloMissions(s32 operation, struct menu
+@@ -2043,7 +2114,9 @@ MenuItemHandlerResult menuhandlerMissionList(s32 operation, struct menuitem *ite
+ #endif
+ 
+ 			for (k = 0; k < 3; k++) {
+-				if (g_GameFile.besttimes[stageindex][k] != 0) {
++				s32 best = randoBestTime(stageindex, k);   // randomizer: beaten in this seed
++
++				if (best > 0 || (best < 0 && g_GameFile.besttimes[stageindex][k] != 0)) {
+ 					incompleteindex = k + 1;
+ 				}
+ 			}
+@@ -4684,6 +4757,9 @@ MenuItemHandlerResult menuhandlerMainMenuSoloMissions(s32 operation, struct menu
  	}
  
  	if (operation == MENUOP_CHECKPREFOCUSED) {
@@ -475,7 +549,7 @@ index 1595df7..421e3b0 100644
  			return true;
  		}
 diff --git a/src/game/menu.c b/src/game/menu.c
-index 8989626..4bbba7d 100644
+index 8989626..d09885e 100644
 --- a/src/game/menu.c
 +++ b/src/game/menu.c
 @@ -15,6 +15,7 @@
@@ -486,7 +560,7 @@ index 8989626..4bbba7d 100644
  #include "game/filelist.h"
  #include "game/filemgr.h"
  #include "game/credits.h"
-@@ -4680,6 +4681,31 @@ void menuProcessInput(void)
+@@ -4680,6 +4681,33 @@ void menuProcessInput(void)
  			}
  		}
  
@@ -496,7 +570,9 @@ index 8989626..4bbba7d 100644
 +
 +#ifdef PLATFORM_N64
 +			for (i = 0; i < numcontpads; i++) {
-+				toggle |= joyGetButtonsPressedThisFrame(contpadnums[i], L_TRIG) != 0;
++				// (R is the keyboard's shift and turns the Combat Simulator's characters)
++				toggle |= joyGetButtonsPressedThisFrame(contpadnums[i],
++						g_MenuData.root == MENUROOT_MAINMENU ? L_TRIG | R_TRIG : L_TRIG) != 0;
 +			}
 +#else
 +			toggle = inputKeyJustPressed(VK_A + 8) && !inputIsTextInputActive();
@@ -688,7 +764,7 @@ index aed9245..e6df47e 100644
  		invGiveSingleWeapon(WEAPON_DY357LX);
  		bgunSetAmmoQuantity(AMMOTYPE_MAGNUM, 80);
 diff --git a/src/game/propobj.c b/src/game/propobj.c
-index e4e4974..bfd7b5e 100644
+index e4e4974..5f96008 100644
 --- a/src/game/propobj.c
 +++ b/src/game/propobj.c
 @@ -54,6 +54,7 @@
@@ -747,6 +823,15 @@ index e4e4974..bfd7b5e 100644
  	switch (obj->type) {
  	case OBJTYPE_KEY:
  		if (g_Vars.in_cutscene == false) {
+@@ -17495,7 +17510,7 @@ s32 objTestForPickup(struct prop *prop)
+ 				}
+ 			}
+ 
+-			if (maybe) {
++			if (maybe && !randoWants(obj)) {
+ 				if (weapon->dualweapon || weapon->dualweaponnum >= 0) {
+ 					if (weapon->dualweapon) {
+ 						leftweaponnum = rightweaponnum = weapon->dualweapon->weaponnum;
 diff --git a/src/lib/main.c b/src/lib/main.c
 index 91f2157..4737612 100644
 --- a/src/lib/main.c

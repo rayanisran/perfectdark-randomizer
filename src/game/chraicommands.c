@@ -11,6 +11,7 @@
 #include "game/playerreset.h"
 #include "game/title.h"
 #include "game/chr.h"
+#include "game/rando.h"
 #include "game/prop.h"
 #include "game/setuputils.h"
 #include "game/propsnd.h"
@@ -5381,7 +5382,7 @@ bool aiIfChrAmmoQuantityLessThan(void)
 		u32 playernum = playermgrGetPlayerNumByProp(chr->prop);
 		setCurrentPlayerNum(playernum);
 
-		if (bgunGetAmmoCount((s8)cmd[3]) < (s8)cmd[4]) {
+		if (randoScriptAmmo((s8)cmd[3], bgunGetAmmoCount((s8)cmd[3])) < (s8)cmd[4]) {
 			passes = true;
 		}
 

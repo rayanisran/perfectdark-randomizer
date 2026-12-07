@@ -25,6 +25,10 @@ from .version import RELEASE
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "rayanisran/perfectdark-randomizer"
+TEST_NOTE = """**This is a test version of {rel}, not the release.** It will be taken down when {rel} is out,
+and its race codes may not work in {rel}. The launcher offers {rel} once it's there.
+
+"""
 SUFFIX = {"win64": "win64.zip", "linux": "linux.tar.gz"}
 
 
@@ -39,6 +43,7 @@ def gh(*args, check=True):
 def changelog_notes(tag):
     """The CHANGELOG.md section for this release (without its heading)."""
     text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    tag = tag.split("-")[0]   # a test version (r3-alpha) has its release's notes
     m = re.search(rf"^## \[?{re.escape(tag)}\]?[ (].*?$\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     if not m:
         raise SystemExit(f"CHANGELOG.md has no section for {tag}: add one first")
@@ -78,9 +83,10 @@ def main():
         what = f"add {pkg.name} to the existing release {tag}"
     else:
         notes = Path(tempfile.mkstemp(suffix=".md")[1])
-        notes.write_text(changelog_notes(tag), encoding="utf-8")
+        test = "-" in tag
+        notes.write_text((TEST_NOTE.format(rel=tag.split("-")[0]) if test else "") + changelog_notes(tag), encoding="utf-8")
         cmd = ["release", "create", tag, *files, "--target", head, "--title", f"Perfect Dark Randomizer {tag}",
-               "--notes-file", str(notes)]
+               "--notes-file", str(notes), *(["--prerelease"] if test else [])]
         what = f"create release {tag} at {head[:8]} with {pkg.name} and the CHANGELOG notes"
     print(f"{'would ' if args.dry_run else ''}{what}\n  sha256 {digest}")
     if args.dry_run:

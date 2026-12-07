@@ -25,7 +25,7 @@ from . import levels, logic
 from .items import EXPLOSIVE, GOAL_WORD, POOL, PLAIN_START, Item, SPOT_CATS, DIFF_OF, WORLD
 from .rng import SeedRNG
 
-LOGIC_VERSION = 7             # bump whenever generation can change for the same code
+LOGIC_VERSION = 8             # bump whenever generation can change for the same code
 DIFFS = ("agent", "special", "perfect", "ltk", "dltk")
 DIFF_CHARS = "ASPLD"
 DIFF_LABELS = {"agent": "Agent", "special": "Special Agent", "perfect": "Perfect Agent", "ltk": "LTK", "dltk": "DLTK"}
@@ -194,7 +194,7 @@ FIXED_CATS = set()     # nothing pinned any more
 
 # Real guns. A script guard who fights with his item (Mr Blonde's DY357, G5's
 # crossbow, Defense's Devastator) gets a gun; one who just carries it (a
-# keycard, the stewardess uniform) gets anything but a gun, body armor or a crate.
+# keycard, the stewardess uniform) gets anything but a gun, a shield or a crate.
 GUNS = PLAIN_START | {"LASER"}
 
 
@@ -553,9 +553,9 @@ def generate(seed, settings):
         rest = [s for s in all_spots if s not in placement]
         rng.shuffle(filler)
         # ammo crates first (when they're on, they ARE the shuffle: the option
-        # must not just pull in more guns), then one of each gadget; body armor,
+        # must not just pull in more guns), then one of each gadget; shields,
         # guns and spare gadgets share what's left, as in the GoldenEye randomizer
-        # (health never comes back on its own, so a run needs some armor)
+        # (health never comes back on its own, so a run needs some shields)
         have, rank = {it.weapon for it in prog}, {}
         for it in filler:
             spare = it.weapon == "BODY ARMOR" or it.weapon in GUNS or it.weapon in have
@@ -642,9 +642,9 @@ def describe(settings):
             f"extra locks {s.new_locks}, glowing items {onoff(s.glow_items)}, announce carried items {onoff(s.show_handover)}, "
             f"guards carrying items: {CARRIER_LABELS[s.carriers].lower()}, "
             f"ammo in dropped guns: {'normal' if not s.drop_ammo else 'random' if s.drop_ammo == DROP_AMMO_RANDOM else s.drop_ammo}, "
-            + ("body armors respawn, " if s.armor_respawn else "")
+            + ("shields respawn, " if s.armor_respawn else "")
             + ("ammo comes back if a level isn't beaten, " if s.keep_ammo else "")
-            + ("JP body armors, " if s.jp_armor else "") + ("JP auto-aim, " if s.jp_autoaim else "") +
+            + ("JP shields, " if s.jp_armor else "") + ("JP auto-aim, " if s.jp_autoaim else "") +
             f"special missions {onoff(s.bonus)}, "
             f"goal: {GOAL_LABELS[s.goal][:1].lower()}{GOAL_LABELS[s.goal][1:]}")
 
@@ -686,8 +686,8 @@ def main(argv=None):
     ap.add_argument("--new-locks", type=int, default=0, help="extra locks on normally open doors (0-10)")
     ap.add_argument("--drop-ammo", default="normal", help="ammo in a gun a guard drops: normal, random or 1-30")
     ap.add_argument("--keep-ammo", action="store_true", help="a level you don't beat gives back the ammo you came in with")
-    ap.add_argument("--armor-respawn", action="store_true", help="body armors lie there again on every visit")
-    ap.add_argument("--jp-armor", action="store_true", help="every body armor on every difficulty (Japanese version)")
+    ap.add_argument("--armor-respawn", action="store_true", help="shields lie there again on every visit")
+    ap.add_argument("--jp-armor", action="store_true", help="every shield on every difficulty (Japanese version)")
     ap.add_argument("--jp-autoaim", action="store_true", help="the Japanese version's stronger auto-aim")
     ap.add_argument("--race")
     ap.add_argument("--out", default="build/rando")   # the game reads <its folder>/rando

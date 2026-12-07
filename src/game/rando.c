@@ -22,7 +22,11 @@
 #include "data.h"
 #include "types.h"
 #include "game/rando.h"
+#ifndef PLATFORM_N64
+#include "lib/ailist.h"   /* (a test) */
+#endif
 #include "game/setuputils.h"
+#include "game/camera.h"
 #include "game/inv.h"
 #include "game/lv.h"
 #include "game/objectives.h"
@@ -33,6 +37,13 @@
 #include "game/propobj.h"
 #include "lib/main.h"
 #include "lib/memp.h"
+#ifndef PLATFORM_N64
+#include "game/chraction.h"
+#include "game/playermgr.h"
+#include "lib/mtx.h"
+#include "game/bg.h"
+#include "lib/collision.h"
+#endif
 #include "lib/rng.h"
 #include "game/chr.h"
 #include "game/chrai.h"
@@ -40,6 +51,7 @@
 #include "game/pad.h"
 #include "game/mplayer/mplayer.h"
 #include "game/player.h"
+#include "game/options.h"
 #include "game/playerreset.h"
 #include "game/stagetable.h"
 #include "lib/vi.h"
@@ -55,7 +67,6 @@
 #else
 #include "lib/dma.h"
 #include "game/pak.h"
-#include "game/options.h"
 void *memset(void *str, s32 c, size_t n);
 #define memcmp(a, b, n) bcmp((a), (b), (n))
 #define rngRandom() random()
@@ -1008,9 +1019,12 @@ static void g5BackupTick(void)
 	}
 }
 
+static s32 s_scriptHad;
+
 /* ------------------------------------------------------------ item placement */
 
 #define POSFLAGS  (OBJFLAG_ASSIGNEDTOCHR | OBJFLAG_INSIDEANOTHEROBJ)
+#define LIEFLAGS  (OBJFLAG_FALL | OBJFLAG_00000002 | OBJFLAG_UPSIDEDOWN | OBJFLAG_00000008)   /* how it sits on its pad */
 #define EXCLFLAGS (OBJFLAG2_EXCLUDE_A | OBJFLAG2_EXCLUDE_SA | OBJFLAG2_EXCLUDE_PA | OBJFLAG2_EXCLUDE_PD)
 
 /* Anywhere-mode spots (placement spottype): the item is added as a new object
@@ -1105,7 +1119,22 @@ static u32 makeItem(u32 *dst, const struct randoitem *it, const struct defaultob
 
 	obj->pad = spot->pad;
 	obj->flags = (obj->flags & ~POSFLAGS) | (spot->flags & POSFLAGS);
+	if (!(spot->flags & POSFLAGS)) {
+		/* like the original: a gun on a table or in a rack is held in place,
+		 * what's put there instead would sink to the floor, inside the furniture */
+		obj->flags = (obj->flags & ~LIEFLAGS) | (spot->flags & LIEFLAGS);
+	}
 	obj->flags2 = (obj->flags2 & ~EXCLFLAGS) | (spot->flags2 & EXCLFLAGS);
+	if (spot->flags & POSFLAGS) {
+		/* dropped by a guard or out of a crate: sometimes it comes to rest with
+		 * its middle just inside the floor, and the game sees no line to it */
+		obj->flags2 |= OBJFLAG2_PICKUPWITHOUTLOS;
+		obj->flags &= ~OBJFLAG_AIUNDROPPABLE;   /* (two of Chicago's items: a guard would keep them) */
+	}
+
+	if (it->modelnum == MODEL_SKEDARBOMB) {
+		obj->extrascale = 0x0018;   /* modelled as the real thing, 9 m tall: its middle would be out of reach */
+	}
 
 	if (obj->type == OBJTYPE_WEAPON && (obj->flags & OBJFLAG_ASSIGNEDTOCHR)) {
 		obj->flags |= OBJFLAG_WEAPON_AICANNOTUSE;   /* carried, never fired */
@@ -1132,21 +1161,29 @@ static u32 makeItem(u32 *dst, const struct randoitem *it, const struct defaultob
  * Those places are shuffled like any other. When a
  * shuffled item took such a place it gets a fresh tag, and the script's
  * handover and visibility commands (give, set/unset object flags) move to it.
+ * So do places a script opens up: what's in Air Base's safe and Investigation's
+ * secret compartment can only be picked up once the script says so.
  * The original item keeps its tag wherever it went, so objectives that check
  * "has the player got it" still find it.
  */
 #define AICMD_GIVEOBJTOCHR   0x006a
+#define AICMD_IFOBJCOMPLETE  0x0073   /* if objective X is complete: 4 bytes */
 #define AICMD_SETOBJFLAG     0x00aa
 #define AICMD_UNSETOBJFLAG   0x00ab
 #define AICMD_SETOBJFLAG2    0x00ad
 #define AICMD_UNSETOBJFLAG2  0x00ae
 #define AICMD_DISABLEOBJ     0x0117
+#define AICMD_THROWNON       0x005f   /* if weapon X is on object Y: 5 bytes */
+#define AICMD_HUDMSG         0x00cb   /* 5 bytes */
+#define TEXT_RECEIVED_AR34   0x2615   /* L_LEE_021 */
 #define MAX_SCRIPT_SPOTS     16
 
 struct scriptspot {
 	s32 spot;     /* props index */
 	s32 tmpl;     /* a tag command to copy */
 	u8 oldtag, newtag;
+	u8 carried;       /* the script hands it to a character */
+	u8 hidden;        /* Villa: appears when the sniper is killed in time */
 };
 
 /* calls fn(cmd, type) for every command of every AI list of this stage */
@@ -1173,25 +1210,63 @@ static void forEachAiCommand(void (*fn)(u8 *cmd, s32 type, void *ctx), void *ctx
 	}
 }
 
+#define VILLA_GUN1 0x8e   /* tag; 0x8f is the other hand's */
+
+static u32 aiFlags(const u8 *cmd)   /* the flags of a set/unset object flag command */
+{
+	return ((u32)cmd[3] << 24) | (cmd[4] << 16) | (cmd[5] << 8) | cmd[6];
+}
+
 static void noteGives(u8 *cmd, s32 type, void *ctx)
 {
-	if (type == AICMD_GIVEOBJTOCHR) {
-		((u8 *)ctx)[cmd[2]] = 1;
+	if (type == AICMD_GIVEOBJTOCHR || (type == AICMD_SETOBJFLAG2 && (aiFlags(cmd) & OBJFLAG2_PICKUPWITHOUTLOS))) {
+		((u8 *)ctx)[cmd[2]] |= type == AICMD_GIVEOBJTOCHR ? 2 : 1;
 	}
 }
 
 struct retagctx {
 	struct scriptspot *s;
 	s32 n;
+	s32 stagenum;
 	s32 rescue;       /* Rescue's lab coats: the random disables are switched off */
 	u8 deadtag;
+	const u8 *moved;  /* by tag: own items that lie somewhere else in this level */
+	s32 shown;
 	s32 patched;
 };
+
+/* Villa: kill the first sniper within 38 seconds and his two CMP150s appear. The
+ * level has that pair twice with the same tags, so there are two places. The
+ * script shows gun 1 twice and never gun 2: here it's one place after the other. */
+static s32 villaReveal(struct retagctx *ctx, u8 *cmd, s32 type)
+{
+	s32 k, n = 0, want;
+
+	if (type == AICMD_UNSETOBJFLAG && (aiFlags(cmd) & OBJFLAG_UNCOLLECTABLE) && (cmd[2] == VILLA_GUN1 || cmd[2] == VILLA_GUN1 + 1)) {
+		want = cmd[2] - VILLA_GUN1;
+	} else if (type == AICMD_UNSETOBJFLAG2 && (aiFlags(cmd) & OBJFLAG2_INVISIBLE) && cmd[2] == VILLA_GUN1) {
+		want = ctx->shown++;
+	} else {
+		return 0;
+	}
+	for (k = 0; k < ctx->n; k++) {
+		if (ctx->s[k].hidden && n++ == want) {
+			cmd[2] = ctx->s[k].newtag;
+			ctx->patched++;
+			return 1;
+		}
+	}
+	return 1;
+}
 
 static void retagCommand(u8 *cmd, s32 type, void *vctx)
 {
 	struct retagctx *ctx = vctx;
 	s32 k;
+
+	if (ctx->stagenum == STAGE_VILLA && villaReveal(ctx, cmd, type)) {
+		return;
+	}
 
 	if (type == AICMD_GIVEOBJTOCHR || type == AICMD_SETOBJFLAG || type == AICMD_UNSETOBJFLAG
 			|| type == AICMD_SETOBJFLAG2 || type == AICMD_UNSETOBJFLAG2) {
@@ -1199,9 +1274,31 @@ static void retagCommand(u8 *cmd, s32 type, void *vctx)
 			if (cmd[2] == ctx->s[k].oldtag) {
 				cmd[2] = ctx->s[k].newtag;
 				ctx->patched++;
-				break;
+				return;
 			}
 		}
+	}
+	/* a start item that the shuffle put somewhere else in its own level isn't given to you as well;
+	 * Air Force One hides its mines until you have the equipment case: not where the shuffle put them */
+	if (ctx->moved[cmd[2]] && (type == AICMD_GIVEOBJTOCHR || (type == AICMD_SETOBJFLAG && (aiFlags(cmd) & OBJFLAG_UNCOLLECTABLE))
+			|| (type == AICMD_SETOBJFLAG2 && (aiFlags(cmd) & OBJFLAG2_INVISIBLE)))) {
+		cmd[2] = ctx->deadtag;
+		ctx->patched++;
+	}
+	/* Crash Site: Elvis only hands over his item before any objective is complete, and the first
+	 * one (the medical scanner) is from the start once you found it elsewhere: not counted */
+	if (ctx->stagenum == STAGE_CRASHSITE && type == AICMD_IFOBJCOMPLETE && cmd[2] == 0) {
+		cmd[2] = 0xff;   /* no such objective: never true */
+		ctx->patched++;
+	}
+	/* Attack Ship: Elvis hands over what took the AR34's place, its own message is enough */
+	if (ctx->stagenum == STAGE_ATTACKSHIP && ctx->n > 0 && type == AICMD_HUDMSG
+			&& ((cmd[3] << 8) | cmd[4]) == TEXT_RECEIVED_AR34) {
+		cmd[0] = AICMD_THROWNON >> 8;
+		cmd[1] = AICMD_THROWNON & 0xff;
+		cmd[2] = 0xff;
+		cmd[3] = ctx->deadtag;   /* never true: on to the next command */
+		ctx->patched++;
 	}
 	if (ctx->rescue && type == AICMD_DISABLEOBJ && (cmd[2] == 0x00 || (cmd[2] >= 0x3e && cmd[2] <= 0x41))) {
 		cmd[2] = ctx->deadtag;   /* "keep 1 lab coat of 5 at random": off, the shuffle placed what's here */
@@ -1239,7 +1336,8 @@ static void patchItems(s32 stagenum)
 	s32 placed = 0, excluded = 0, retargeted = 0;
 	s16 *tagOf = NULL, *tagCmd = NULL;
 	struct scriptspot scr[MAX_SCRIPT_SPOTS];
-	s32 nscript = 0, rescueCoats = 0, s;
+	s32 nscript = 0, rescueCoats = 0, nmoved = 0, s;
+	u8 movedTag[256];
 	u8 deadTag = 0xff;
 
 	if (!s_seedLoaded || !p) {
@@ -1375,8 +1473,12 @@ static void patchItems(s32 stagenum)
 			}
 		}
 		forEachAiCommand(noteGives, gives);
+		if (stageGetIndex(stagenum) == STAGEINDEX_VILLA) {
+			gives[VILLA_GUN1] |= 4;
+		}
 		for (i = 0; i < n && nscript < MAX_SCRIPT_SPOTS; i++) {
-			if (placeOf[i] < 0 || placeOf[i] == homeAt[i] || tagOf[i] < 0 || tagOf[i] > 255 || !gives[tagOf[i]]) {
+			if (placeOf[i] < 0 || tagOf[i] < 0 || tagOf[i] > 255 || !gives[tagOf[i]]
+					|| (placeOf[i] == homeAt[i] && !(gives[tagOf[i]] & 4))) {
 				continue;
 			}
 			while (nt > 0 && used[nt]) {
@@ -1390,6 +1492,8 @@ static void patchItems(s32 stagenum)
 			scr[nscript].tmpl = tagCmd[i];
 			scr[nscript].oldtag = (u8)tagOf[i];
 			scr[nscript].newtag = (u8)nt;
+			scr[nscript].carried = (gives[tagOf[i]] & 2) != 0;
+			scr[nscript].hidden = (gives[tagOf[i]] & 4) != 0;
 			nscript++;
 		}
 		/* Rescue: lab coat 1's place shuffled -> the other four go, the random disables are off */
@@ -1399,11 +1503,20 @@ static void patchItems(s32 stagenum)
 					rescueCoats = 1;
 				}
 			}
-			while (nt > 0 && used[nt]) {
-				nt--;
-			}
-			deadTag = (u8)(nt > 0 ? nt : 0xff);
 		}
+		/* own items that lie somewhere else in this level (their tags follow them) */
+		memset(movedTag, 0, sizeof(movedTag));
+		for (i = 0; i < n; i++) {
+			k = homeAt[i];
+			if (k >= 0 && homeNew[k] >= 0 && homeNew[k] != i && tagOf[i] >= 0 && tagOf[i] < 256) {
+				movedTag[tagOf[i]] = 1;
+				nmoved++;
+			}
+		}
+		while (nt > 0 && used[nt]) {
+			nt--;
+		}
+		deadTag = (u8)(nt > 0 ? nt : 0xff);
 	}
 
 	/* gun links whose guns changed: off */
@@ -1449,6 +1562,16 @@ static void patchItems(s32 stagenum)
 		if (placeOf[i] >= 0) {
 			k = placeOf[i];
 			makeItem(dst, &s_items[k], (struct defaultobj *)orig[i], i, orig, n, stagenum);
+			for (s = 0; s < nscript; s++) {
+				if (scr[s].spot == i && scr[s].carried) {
+					((struct defaultobj *)dst)->flags2 |= OBJFLAG2_PICKUPWITHOUTLOS;   /* dropped later, as in makeItem */
+					((struct defaultobj *)dst)->flags &= ~OBJFLAG_AIUNDROPPABLE;
+				}
+				if (scr[s].spot == i && scr[s].hidden) {
+					((struct defaultobj *)dst)->flags |= OBJFLAG_UNCOLLECTABLE;
+					((struct defaultobj *)dst)->flags2 |= OBJFLAG2_INVISIBLE;
+				}
+			}
 			if (gone(k)) {
 				if (s_items[k].homestage == stagenum && handedOver(k) && s_numgive < MAX_GIVE) {
 					s_giveIdx[s_numgive++] = i;   /* own item found elsewhere: handed over */
@@ -1600,14 +1723,17 @@ static void patchItems(s32 stagenum)
 	RLOG("stage 0x%02x: %d items placed (%d in new spots), %d own items moved out, %d hidden copies, %d tags/renames followed",
 		stagenum, placed, nnew, excluded, nappend, retargeted);
 
-	if (nscript > 0 || rescueCoats) {
+	if (nscript > 0 || rescueCoats || nmoved > 0 || stagenum == STAGE_CRASHSITE) {
 		struct retagctx ctx;
 
 		ctx.s = scr;
 		ctx.n = nscript;
+		ctx.stagenum = stagenum;
 		ctx.rescue = rescueCoats;
 		ctx.deadtag = deadTag;
+		ctx.moved = movedTag;
 		ctx.patched = 0;
+		ctx.shown = 0;
 		forEachAiCommand(retagCommand, &ctx);
 		for (s = 0; s < nscript; s++) {
 			RLOG("script spot %d: tag 0x%02x -> 0x%02x (a shuffled item is handed over)", scr[s].spot, scr[s].oldtag, scr[s].newtag);
@@ -1664,6 +1790,421 @@ static void propDump(s32 stagenum)
  *   D idx pad keyflags flags flags2 doorflags doortype r1 r2 ...   doors (rooms they touch)
  *   O idx type model pad flags flags2 flags3 maxdamage live r1 ... every other object
  *   C idx chrnum pad body head spawnflags flags flags2 team live armed r1 ...  characters */
+/* from how many places next to it can it be picked up? */
+static struct coord s_standPos;   /* one of them */
+static RoomNum s_standRooms[8];
+
+static void standCheck(struct prop *prop, f32 eye, s32 *stand, s32 *los, s32 *losbg)
+{
+	static const f32 radii[] = { 30, 55, 80, 97 };
+	s32 a;
+
+	for (a = 0; a < 32 * 7 * ARRAYCOUNT(radii); a++) {
+		struct coord pos;
+		RoomNum in[21], above[21], best;
+		f32 ang = (a % 32) * 2 * 3.14159265f / 32, ground;
+
+		pos.x = prop->pos.x + sinf(ang) * radii[a / 32 % ARRAYCOUNT(radii)];
+		pos.y = prop->pos.y + 150 - 45 * (a / (32 * ARRAYCOUNT(radii)));   /* a shelf's floor is below it */
+		pos.z = prop->pos.z + cosf(ang) * radii[a / 32 % ARRAYCOUNT(radii)];
+		bgFindRoomsByPos(&pos, in, above, 20, &best);
+		if (in[0] == -1) {
+			continue;
+		}
+		ground = cdFindGroundInfoAtCyl(&pos, 30, in, NULL, NULL, NULL, NULL, NULL, NULL);
+		if (ground < -30000 || ground + eye - prop->pos.y > 200 || ground + eye - prop->pos.y < -200) {
+			continue;
+		}
+		pos.y = ground + eye;
+		bgFindRoomsByPos(&pos, in, above, 20, &best);
+		if (in[0] == -1 || cdTestVolume(&pos, 30, in, CDTYPE_BG, true, 0, -eye + 30) != CDRESULT_NOCOLLISION) {
+			continue;
+		}
+		(*stand)++;
+		s_standPos = pos;
+		memcpy(s_standRooms, in, sizeof(s_standRooms));
+		s_standRooms[7] = -1;
+		*los += cdTestLos05(&pos, in, &prop->pos, prop->rooms, CDTYPE_DOORS | CDTYPE_BG,
+				GEOFLAG_WALL | GEOFLAG_BLOCK_SIGHT | GEOFLAG_BLOCK_SHOOT) != 0;
+		*losbg += cdTestLos05(&pos, in, &prop->pos, prop->rooms, CDTYPE_BG,
+				GEOFLAG_WALL | GEOFLAG_BLOCK_SIGHT | GEOFLAG_BLOCK_SHOOT) != 0;
+	}
+}
+
+/* test: PD_RANDO_PADCHECK=pad,pad...: can something lying at these pads be picked up? */
+static void padCheck(const char *opt)
+{
+	while (opt && *opt) {
+		s32 padnum = atoi(opt), stand = 0, los = 0, losbg = 0;
+		struct pad pad;
+		struct prop fake;
+		f32 ground;
+
+		memset(&fake, 0, sizeof(fake));
+		padUnpack(padnum, PADFIELD_POS | PADFIELD_ROOM, &pad);
+		fake.pos = pad.pos;
+		fake.rooms[0] = pad.room;
+		fake.rooms[1] = -1;
+		ground = cdFindGroundInfoAtCyl(&fake.pos, 5, fake.rooms, NULL, NULL, NULL, NULL, NULL, NULL);
+		if (ground > -30000) {
+			fake.pos.y = ground + 5;
+		}
+		standCheck(&fake, g_Vars.currentplayer->vv_eyeheight, &stand, &los, &losbg);
+		RLOG("PAD %02x %d | stand %d los %d | y %.0f ground %.0f room %d", g_Vars.stagenum, padnum, stand, los, pad.pos.y, ground, pad.room);
+		opt = strchr(opt, ',');
+		opt = opt ? opt + 1 : NULL;
+	}
+	RLOG("PAD done");
+	exit(0);
+}
+
+static void pickCheck(const char *opt)
+{
+	/* test: PD_RANDO_PICKCHECK=frames[,tag...]: uses the tagged objects (a switch,
+	 * a terminal; a second apart), waits, then logs for every placed item whether
+	 * it can be picked up from somewhere you can stand next to it */
+	static s32 frames;
+	struct player *pl = g_Vars.currentplayer;
+	const char *c = strchr(opt, ',');
+	s32 i, j, n = 0;
+
+	frames++;
+	for (; c; c = strchr(c + 1, ',')) {
+		n++;
+		if (frames == 60 + n * 90) {
+			struct defaultobj *o = objFindByTagId(strtol(c + 1, NULL, 16));
+			if (o) {
+				o->hidden |= OBJHFLAG_ACTIVATED_BY_BOND;
+			}
+			RLOG("PICK use tag %s: %s", c + 1, o ? "ok" : "no such object");
+		}
+	}
+	if (getenv("PD_RANDO_KILL") && g_InCutscene) {
+		g_CutsceneSkipRequested = true;
+	}
+	if (getenv("PD_RANDO_KILL") && frames % 300 == 0) {
+		struct chrdata *c = chrFindByLiteralId(strtol(getenv("PD_RANDO_KILL"), NULL, 16));
+		RLOG("PICK f%d t%d cutscene %d chr %d action %d enabled %d", frames, g_Vars.lvframe60, g_InCutscene, c != NULL, c ? c->actiontype : -1, c && c->prop ? (c->prop->flags & PROPFLAG_ENABLED) != 0 : -1);
+	}
+	if (frames == 600 && getenv("PD_RANDO_KILL")) {   /* this character (hex) dies first */
+		struct chrdata *chr = chrFindByLiteralId(strtol(getenv("PD_RANDO_KILL"), NULL, 16));
+		struct coord dir = { 0, 0, 1 };
+		if (chr && chr->prop) {
+			chr->chrflags &= ~(CHRCFLAG_INVINCIBLE | CHRCFLAG_HIDDEN);
+			propActivate(chr->prop);
+			propEnable(chr->prop);
+			chr->chrflags |= CHRCFLAG_NEVERSLEEP;
+			chrDamageByMisc(chr, 10000, &dir, NULL, NULL);
+		}
+	}
+	if (frames < atoi(opt)) {
+		return;
+	}
+	for (i = 0; i < s_numtrack; i++) {
+		struct defaultobj *obj = s_trackObj[i];
+		struct prop *prop = obj ? obj->prop : NULL;
+		s32 stand = 0, los = 0, losbg = 0, at = -1;
+		f32 eye = pl->vv_eyeheight;   /* (the intro has you elsewhere) */
+
+		for (j = 0; j < s_numplaces; j++) {
+			if (s_places[j].stage == g_Vars.stagenum && s_places[j].item == s_trackItem[i]) {
+				at = j;
+			}
+		}
+		if (prop && !prop->parent) {
+			standCheck(prop, eye, &stand, &los, &losbg);
+		}
+		if (prop) {
+			struct modelrodata_bbox *bb = objFindBboxRodata(obj);
+			f32 sc = obj->model ? obj->model->scale : 0;
+			RLOG("PICKPOS %d: %.0f %.0f %.0f flags %x room %d size %.0f %.0f %.0f", at >= 0 ? s_places[at].spot : -1, prop->pos.x, prop->pos.y,
+					prop->pos.z, obj->flags, prop->rooms[0], bb ? (bb->xmax - bb->xmin) * sc : 0, bb ? (bb->ymax - bb->ymin) * sc : 0,
+					bb ? (bb->zmax - bb->zmin) * sc : 0);
+		}
+		RLOG("PICK %02x %x %d | stand %d los %d losbg %d | %s%s%s%s| %s", g_Vars.stagenum, at >= 0 ? s_places[at].spottype : 0,
+				at >= 0 ? s_places[at].spot : -1, stand, los, losbg, prop ? "" : "GONE ",
+				prop && prop->parent ? "CARRIED " : "",
+				prop && (obj->flags & OBJFLAG_UNCOLLECTABLE) ? "LOCKED " : prop && (obj->flags2 & OBJFLAG2_INVISIBLE) ? "INVISIBLE " : "",
+				prop && (obj->flags2 & OBJFLAG2_PICKUPWITHOUTLOS) ? "NOLOS " : "", s_items[s_trackItem[i]].name);
+	}
+	RLOG("PICK done");
+	exit(0);
+}
+
+/* test: PD_RANDO_DROPCHECK=1 kills everyone who carries a placed item 2 s into
+ * play and logs 6 s later what became of the item */
+static s32 ammoTypeOf(s32 weaponnum, s32 func);
+
+static void dropCheck(void)
+{
+	static s32 frames;
+	static struct chrdata *carrier[MAX_TRACK];
+	s32 i;
+
+	frames++;
+	for (i = 0; i < s_numtrack; i++) {
+		struct defaultobj *obj = s_trackObj[i];
+		struct prop *prop = obj ? obj->prop : NULL;
+
+		if ((frames == 120 || frames == 400 || frames == 700) && prop && prop->parent && prop->parent->type == PROPTYPE_CHR && prop->parent->chr) {
+			struct coord dir = { 0, 0, 1 };
+			struct chrdata *chr = prop->parent->chr;
+
+			carrier[i] = chr;
+			if (chr->actiontype == ACT_DIE || chr->actiontype == ACT_DEAD) {
+				continue;
+			}
+			chr->chrflags &= ~(CHRCFLAG_INVINCIBLE | CHRCFLAG_HIDDEN);
+			chr->chrflags |= CHRCFLAG_NEVERSLEEP;   /* as if you stood near it */
+			propActivate(chr->prop);
+			propEnable(chr->prop);
+			chrSetShield(chr, 0);
+			chrDamageByMisc(chr, 10000, &dir, NULL, NULL);
+		}
+		if (frames == 1500 && carrier[i]) {
+			struct chrdata *chr = carrier[i];
+
+			RLOG("DROP %02x chr %02x action %d hidden %x | %s | flags %x hidden %x | %s", g_Vars.stagenum, chr->chrnum, chr->actiontype,
+					chr->chrflags, !prop ? "GONE" : prop->parent ? "STILL CARRIED" : "dropped", obj ? obj->flags : 0,
+					obj ? obj->hidden : 0, s_items[s_trackItem[i]].name);
+			if (prop && !prop->parent) {
+				s32 stand = 0, los = 0, losbg = 0;
+				standCheck(prop, g_Vars.currentplayer->vv_eyeheight, &stand, &los, &losbg);
+				RLOG("DROP   stand %d los %d losbg %d%s", stand, los, losbg, los ? "" : "  <-- OUT OF REACH");
+				{
+					/* the game's own pickup test, standing there, with another of the same already in the inventory */
+					struct player *pl = g_Vars.currentplayer;
+					struct coord was = pl->prop->pos;
+					RoomNum rooms[8];
+					f32 verta = pl->vv_verta;
+					s32 op, wpn = obj->type == OBJTYPE_WEAPON ? ((struct weaponobj *)obj)->weaponnum : -1;
+
+					if (wpn >= 0 && getenv("PD_RANDO_DROPCHECK")[0] == '2') {
+						invGiveSingleWeapon(wpn);
+						if (ammoTypeOf(wpn, 0)) {
+							bgunSetAmmoQuantity(ammoTypeOf(wpn, 0), 900);
+						}
+					}
+					pl->prop->pos = s_standPos;
+					memcpy(rooms, pl->prop->rooms, sizeof(rooms));
+					memcpy(pl->prop->rooms, s_standRooms, sizeof(rooms));
+					pl->vv_verta = 0;
+					op = objTestForPickup(prop);
+					propExecuteTickOperation(prop, op);
+					pl->prop->pos = was;
+					memcpy(pl->prop->rooms, rooms, sizeof(rooms));
+					pl->vv_verta = verta;
+					RLOG("DROP   the game's own pickup: op %d, %s%s", op, found(s_trackItem[i]) ? "found" : "NOT FOUND",
+							wpn >= 0 ? "" : " (not a weapon)");
+				}
+				if (prop) RLOG("DROPPOS %.0f %.0f %.0f enabled %d", prop->pos.x, prop->pos.y, prop->pos.z, (prop->flags & PROPFLAG_ENABLED) != 0);
+			}
+		}
+	}
+	if (frames >= 1500) {
+		RLOG("DROP done");
+		exit(0);
+	}
+}
+
+/* test: PD_RANDO_FACECHECK=chr,angle (hex, degrees): stand 2 m in front of the
+ * character, look at them, kill them and follow what they drop */
+extern bool g_CutsceneSkipRequested;
+
+static void faceCheck(const char *opt)
+{
+	static s32 frames;
+	s32 chrnum = 0, deg = 0, i;
+	struct chrdata *chr;
+	struct player *pl = g_Vars.currentplayer;
+
+	sscanf(opt, "%x,%d", &chrnum, &deg);
+	chr = chrFindByLiteralId(chrnum);
+	if (g_Vars.tickmode != TICKMODE_NORMAL || g_InCutscene) {
+		g_CutsceneSkipRequested = true;
+		return;   /* the intro */
+	}
+	frames++;
+	if (!chr || !chr->prop) {
+		RLOG("FACE no such character at frame %d", frames);
+		exit(0);
+	}
+	for (i = 0; i < s_numtrack; i++) {   /* who has it: every change */
+		static struct prop *was[MAX_TRACK];
+		static s32 seen[MAX_TRACK];
+		struct prop *now = s_trackObj[i] ? s_trackObj[i]->prop : NULL;
+		struct prop *par = now ? now->parent : NULL;
+
+		if (s_items[s_trackItem[i]].kind == RKIND_CLEARANCE && (!seen[i] || par != was[i])) {
+			seen[i] = 1;
+			was[i] = par;
+			RLOG("FACE f%d %s: prop %d, held by %x (type %d), chr %x action %d", frames, s_items[s_trackItem[i]].name, now != NULL,
+					par && par->type == PROPTYPE_CHR ? par->chr->chrnum : -1, par ? par->type : -1, chrnum, chr->actiontype);
+		}
+	}
+	if (frames == 120) {
+		f32 ang = deg * 3.14159265f / 180.0f;
+		struct coord pos = chr->prop->pos;
+		RoomNum in[21], above[21], best;
+		pos.x += sinf(ang) * 150;
+		pos.z += cosf(ang) * 150;
+		bgFindRoomsByPos(&pos, in, above, 20, &best);
+		in[7] = -1;
+		chr->chrflags |= CHRCFLAG_NEVERSLEEP;
+		{
+			f32 ground = cdFindGroundInfoAtCyl(&pos, 30, in, NULL, NULL, NULL, NULL, NULL, NULL);
+			propDeregisterRooms(pl->prop);
+			pl->prop->pos = pos;
+			roomsCopy(in, pl->prop->rooms);
+			propRegisterRooms(pl->prop);
+			pl->vv_manground = pl->vv_ground = ground;
+			pl->vv_theta = 360.0f - (deg + 180) % 360;
+			pl->vv_verta = -20;
+			pl->unk1c64 = 1;
+			RLOG("FACE moved to %.0f %.0f %.0f (ground %.0f), chr at %.0f %.0f %.0f", pos.x, pos.y, pos.z, ground, chr->prop->pos.x, chr->prop->pos.y, chr->prop->pos.z);
+		}
+	}
+	if (frames == 240) {
+		struct coord dir = { 0, 0, 1 };
+		RLOG("FACE you at %.0f %.0f %.0f, chr on screen %d", pl->prop->pos.x, pl->prop->pos.y, pl->prop->pos.z,
+				(chr->prop->flags & PROPFLAG_ONTHISSCREENTHISTICK) != 0);
+		chrDamageByMisc(chr, 10000, &dir, NULL, NULL);
+	}
+	for (i = 0; i < s_numtrack && (frames == 239 || frames >= 240); i++) {
+		struct defaultobj *obj = s_trackObj[i];
+		struct prop *prop = obj ? obj->prop : NULL;
+		static struct prop *it;
+
+		if (frames == 239 && prop && prop->parent == chr->prop) {
+			it = prop;
+			RLOG("FACE carries %s", s_items[s_trackItem[i]].name);
+		}
+		if (prop && prop == it && (frames % 240 == 0 || frames == 1500)) {
+			s32 stand = 0, los = 0, losbg = 0;
+			f32 ground = cdFindGroundInfoAtCyl(&prop->pos, 5, prop->rooms, NULL, NULL, NULL, NULL, NULL, NULL);
+			if (!prop->parent) {
+				standCheck(prop, pl->vv_eyeheight, &stand, &los, &losbg);
+			}
+			RLOG("FACE f%d %s pos %.0f %.0f %.0f ground %.1f (item %.1f above) room %d | stand %d los %d | from the body %.0f", frames, prop->parent ? "carried" : "dropped",
+					prop->pos.x, prop->pos.y, prop->pos.z, ground, prop->pos.y - ground, prop->rooms[0], stand, los,
+					sqrtf((prop->pos.x - chr->prop->pos.x) * (prop->pos.x - chr->prop->pos.x) + (prop->pos.z - chr->prop->pos.z) * (prop->pos.z - chr->prop->pos.z)));
+		}
+	}
+	if (frames >= 1500) {
+		RLOG("FACE done");
+		exit(0);
+	}
+}
+
+/* test: PD_RANDO_GIVECHECK=chr,ailist (hex): puts the character next to you and
+ * starts the script in which they hand something over; logs what you then have */
+static void giveCheck(const char *opt)
+{
+	static s32 frames;
+	s32 chrnum = 0, list = 0, i, n = 0;
+	struct chrdata *chr;
+
+	sscanf(opt, "%x,%x", &chrnum, &list);
+	chr = chrFindByLiteralId(chrnum);
+	frames++;
+	if (frames == 200 && chr && chr->prop) {
+		struct prop *pl = g_Vars.currentplayer->prop;
+
+		chr->chrflags &= ~CHRCFLAG_HIDDEN;
+		propActivate(chr->prop);
+		propEnable(chr->prop);
+		RLOG("GIVE chr moved next to you: %d", chrMoveToPos(chr, &pl->pos, pl->rooms, 0, true));
+		RLOG("GIVE objective 1 complete: %d", objectiveCheck(0) == OBJECTIVE_COMPLETE);
+		chr->chrpreset1 = pl->chr->chrnum;
+		chr->ailist = ailistFindById(list);
+		chr->aioffset = 0;
+	}
+	if (frames == 1200) {
+		for (i = 0; i < s_numtrack; i++) {
+			if (found(s_trackItem[i])) {
+				RLOG("GIVE found: %s", s_items[s_trackItem[i]].name);
+				n++;
+			}
+		}
+		RLOG("GIVE done: %d", n);
+		exit(0);
+	}
+}
+
+/* test: PD_RANDO_MINECHECK=1: holding 5 of them, put a mine or bug where the
+ * level wants it and log the level's script flags (=0: with the original count) */
+static s32 thrownOn(s32 weaponnum, s32 tagnum);
+
+static void mineCheck(void)
+{
+	static const struct { s32 stage, weapon, ammo, tags[3]; } want[] = {
+		{ STAGE_AIRFORCEONE, WEAPON_TIMEDMINE, AMMOTYPE_TIMED_MINE, { 0x02, -1, -1 } },
+		{ STAGE_CHICAGO, WEAPON_REMOTEMINE, AMMOTYPE_REMOTE_MINE, { 0x08, -1, -1 } },
+		{ STAGE_CHICAGO, WEAPON_TRACERBUG, AMMOTYPE_BUG, { 0x0c, -1, -1 } },
+		{ STAGE_INFILTRATION, WEAPON_COMMSRIDER, AMMOTYPE_BUG, { 0x07, -1, -1 } },
+		{ STAGE_SKEDARRUINS, WEAPON_TARGETAMPLIFIER, AMMOTYPE_BUG, { 0x01, 0x02, 0x03 } },
+	};
+	static s32 frames;
+	s32 i, k;
+
+	frames++;
+	for (i = 0; i < ARRAYCOUNT(want); i++) {
+		if (want[i].stage != g_Vars.stagenum) {
+			continue;
+		}
+		if (frames == 200) {
+			bgunSetAmmoQuantity(want[i].ammo, 5);
+			if (g_Vars.stagenum == STAGE_CHICAGO && i == 1) {
+				struct defaultobj *o = objFindByTagId(0x06);
+				if (o && o->prop) {
+					struct prop *prop = o->prop;
+					propExecuteTickOperation(prop, propPickupByPlayer(prop, false));
+				}
+			}
+		}
+		for (k = 0; k < 3; k++) {
+			struct defaultobj *o = want[i].tags[k] >= 0 ? objFindByTagId(want[i].tags[k]) : NULL;
+			if (frames == 400 + k * 240 && o && o->prop) {
+				struct gset gset = { 0 };
+				struct weaponobj *w;
+
+				gset.weaponnum = want[i].weapon;
+				if (g_Vars.stagenum == STAGE_AIRFORCEONE) {
+					g_StageFlags |= 0x00800000;
+				}
+				w = weaponCreateProjectileFromGset(playermgrGetModelOfWeapon(want[i].weapon), &gset, NULL);
+				if (w && w->base.prop) {
+					if (g_Vars.stagenum == STAGE_AIRFORCEONE) {
+						Mtxf mtx;
+						struct coord pos = o->prop->pos;
+						RoomNum rooms[2] = { o->prop->rooms[0], -1 };
+
+						mtx4LoadIdentity(&mtx);
+						pos.y += 40;
+						pos.x += 60;
+						w->base.flags &= ~OBJFLAG_FALL;
+						func0f06a730(&w->base, &pos, &mtx, rooms, &pos);
+						w->timer240 = 600;
+						propActivate(w->base.prop);
+						propEnable(w->base.prop);
+					} else {
+						propReparent(w->base.prop, o->prop);
+					}
+					bgunSetAmmoQuantity(want[i].ammo, bgunGetAmmoCount(want[i].ammo) - 1);
+					RLOG("MINE weapon %d put on tag %02x, %d left", want[i].weapon, want[i].tags[k], bgunGetAmmoCount(want[i].ammo));
+				}
+			}
+		}
+	}
+	if (frames % 120 == 0) {
+		RLOG("MINE %d: stage flags %08x difficulty %d tracer on limo %d landed %d script count %d", frames, g_StageFlags, lvGetDifficulty(), thrownOn(WEAPON_TRACERBUG, 0x0c), weaponFindLanded(WEAPON_TRACERBUG) != NULL, randoScriptAmmo(AMMOTYPE_BUG, bgunGetAmmoCount(AMMOTYPE_BUG)));
+	}
+	if (frames >= 1500) {
+		RLOG("MINE done");
+		exit(0);
+	}
+}
+
 static void spotDump(s32 stagenum)
 {
 	char path[64];
@@ -1754,6 +2295,18 @@ void randoPatchSetup(s32 stagenum)
 	if (dump && dump[0] >= '1' && dump[0] <= '3') {
 		lvSetDifficulty(dump[0] - '1');
 	}
+	if (randoActive() && (getenv("PD_RANDO_PICKCHECK") || getenv("PD_RANDO_DROPCHECK") || getenv("PD_RANDO_MINECHECK")
+			|| getenv("PD_RANDO_GIVECHECK") || getenv("PD_RANDO_FACECHECK"))) {
+		lvSetDifficulty(seedMenuDifficulty());   /* (--boot-stage starts on Agent) */
+		if (getenv("PD_RANDO_MINECHECK") || getenv("PD_RANDO_OWN")) {   /* this level's own items are yours */
+			s32 k;
+			for (k = 0; k < s_numitems; k++) {
+				if (s_items[k].homestage == stagenum && s_items[k].kind == RKIND_ITEM) {
+					s_found[k >> 5] |= 1u << (k & 31);
+				}
+			}
+		}
+	}
 	if (getenv("PD_RANDO_UNLOCKDUMP")) {
 		unlockDump();
 	}
@@ -1828,6 +2381,12 @@ void randoStageStarted(s32 stagenum)
 	extraLocksApply(stagenum);
 
 	s_givePending = s_numgive > 0;
+	s_scriptHad = 0;
+
+	if (s_seedLoaded) {   /* always on */
+		optionsSetShowMissionTime(4, true);   /* (player 1's) */
+		optionsSetCutsceneSubtitles(true);
+	}
 
 	if (s_seedLoaded) {
 		s32 j, live = 0, total = 0;
@@ -1867,9 +2426,29 @@ static void giveOwnItems(void)
 	for (i = 0; i < s_numgive; i++) {
 		struct defaultobj *obj = setupGetObjByCmdIndex(s_giveIdx[i]);
 		if (obj && obj->prop) {
-			/* "Announce carried items when a level starts" */
 			struct prop *prop = obj->prop;   /* the pickup of a used-up object clears obj->prop */
-			s32 op = propPickupByPlayer(prop, (s_seedflags & SETTING_SHOW_HANDOVER) != 0);
+			s32 cutscene = g_Vars.in_cutscene, op;
+
+			if (s_seedflags & SETTING_SHOW_HANDOVER) {   /* "Announce carried items when a level starts" */
+				char *text = invGetPickupTextByObj(obj);
+				if (!text && obj->type == OBJTYPE_WEAPON) {
+					currentPlayerQueuePickupWeaponHudmsg(((struct weaponobj *)obj)->weaponnum, false);
+				} else if (text) {
+					hudmsgCreateWithFlags(text, HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES);
+				}
+			}
+			g_Vars.in_cutscene = true;   /* no pickup sound: you already had it */
+			op = propPickupByPlayer(prop, false);
+			g_Vars.in_cutscene = cutscene;
+			if (obj->type == OBJTYPE_WEAPON && (obj->hidden & OBJHFLAG_HASTEXTOVERRIDE)
+					&& ((struct weaponobj *)obj)->weaponnum > WEAPON_PSYCHOSISGUN) {
+				/* this level's own gadget has an inventory entry of its own (the
+				 * alien medpack): not twice */
+				struct invitem *item = invFindSingleWeapon(((struct weaponobj *)obj)->weaponnum);
+				if (item) {
+					invRemoveItem(item);
+				}
+			}
 			propExecuteTickOperation(prop, op);
 		}
 	}
@@ -1900,11 +2479,96 @@ s32 randoSkipIntroLoadout(void)
 	return randoActive() && s_seedLoaded && !g_Vars.normmplayerisrunning && soloIndexOfStage(g_Vars.stagenum) >= 0;
 }
 
-/* These two levels set your health themselves (a hit kills you in The Duel,
- * Maian SOS starts at half): what you carry is left alone there. */
+/* The Duel sets your health itself (a hit kills you): what you carry is left
+ * alone there. (Maian SOS's half health isn't used: you keep your own.) */
 static s32 ownHealth(s32 soloindex)
 {
-	return g_SoloStages[soloindex].stagenum == STAGE_DUEL || g_SoloStages[soloindex].stagenum == STAGE_MAIANSOS;
+	return g_SoloStages[soloindex].stagenum == STAGE_DUEL;
+}
+
+/* ------------------------------------------------------------ mines and bugs */
+
+/* (s_scriptHad: this visit you had some of what the level's script counts) */
+
+/* is a thrown weaponnum stuck to this level's tagged object? (as the script command checks it) */
+static s32 thrownOn(s32 weaponnum, s32 tagnum)
+{
+	struct defaultobj *obj = objFindByTagId(tagnum);
+	struct prop *prop = obj && obj->prop ? obj->prop->child : NULL;
+
+	for (; prop; prop = prop->next) {
+		if (prop->type == PROPTYPE_WEAPON && prop->weapon->weaponnum == weaponnum) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* a timed mine lying or stuck close to the tagged object */
+static s32 mineNear(s32 tagnum)
+{
+	struct defaultobj *obj = objFindByTagId(tagnum);
+	struct prop *prop = g_Vars.activeprops;
+
+	if (!obj || !obj->prop) {
+		return 0;
+	}
+	for (; prop; prop = prop->next) {
+		if (prop->type == PROPTYPE_WEAPON && prop->weapon->weaponnum == WEAPON_TIMEDMINE && prop->weapon->timer240 >= 0) {
+			f32 x = prop->pos.x - obj->prop->pos.x;
+			f32 y = prop->pos.y - obj->prop->pos.y;
+			f32 z = prop->pos.z - obj->prop->pos.z;
+			if (x * x + y * y + z * z < 250 * 250) {
+				return 1;
+			}
+		}
+	}
+	return thrownOn(WEAPON_TIMEDMINE, tagnum);
+}
+
+/* Four levels wait until you're out of mines (or bugs) to see that you threw
+ * one: the original game gives you exactly as many as you need. You may carry
+ * more, and the bugs of three levels share one counter. So there the count is 0
+ * once one is where it belongs, and as long as you still have some it's plenty.
+ * Really out of them: 0, unless you haven't had any here yet. */
+s32 randoScriptAmmo(s32 ammotype, s32 have)
+{
+	static const u8 hubs[] = { 0x02, 0x27, 0x28, 0x29, 0x2a };   /* setuprit.c OBJ_COMMSHUB1-5 */
+	s32 placed = 0, i;
+
+	if (!randoCarries()) {
+		return have;
+	}
+#ifndef PLATFORM_N64
+	if (getenv("PD_RANDO_MINECHECK") && getenv("PD_RANDO_MINECHECK")[0] == '0') {
+		return have;
+	}
+#endif
+	if (g_Vars.stagenum == STAGE_CHICAGO && ammotype == AMMOTYPE_REMOTE_MINE) {
+		placed = thrownOn(WEAPON_REMOTEMINE, 0x08) || thrownOn(WEAPON_REMOTEMINE, 0x09);   /* the fire doors */
+	} else if (g_Vars.stagenum == STAGE_CHICAGO && ammotype == AMMOTYPE_BUG) {
+		placed = thrownOn(WEAPON_TRACERBUG, 0x0c);   /* the limo */
+	} else if (g_Vars.stagenum == STAGE_INFILTRATION && ammotype == AMMOTYPE_BUG) {
+		placed = thrownOn(WEAPON_COMMSRIDER, 0x07);   /* the antenna */
+	} else if (g_Vars.stagenum == STAGE_SKEDARRUINS && ammotype == AMMOTYPE_BUG) {
+		for (i = 0; i < 3; i++) {   /* a pillar that isn't marked yet */
+			placed |= !(g_StageFlags & (0x00000100 << i)) && thrownOn(WEAPON_TARGETAMPLIFIER, 0x01 + i);
+		}
+	} else if (g_Vars.stagenum == STAGE_AIRFORCEONE && ammotype == AMMOTYPE_TIMED_MINE) {
+		if (g_StageFlags & 0x00800000) {   /* the UFO is attached (a script flag) */
+			for (i = 0; i < ARRAYCOUNT(hubs); i++) {
+				placed |= mineNear(hubs[i]);
+			}
+		}
+	} else {
+		return have;
+	}
+
+	if (have > 0) {
+		s_scriptHad = 1;
+		return placed ? 0 : 100;
+	}
+	return s_scriptHad ? 0 : 100;
 }
 
 static s32 ammoTypeOf(s32 weaponnum, s32 func)
@@ -1955,7 +2619,7 @@ static void topUp(void)
 		}
 	}
 	if ((stagenum == STAGE_CHICAGO || stagenum == STAGE_G5BUILDING) && invHasSingleWeaponExcAllGuns(WEAPON_REMOTEMINE)) {
-		ammoAtLeast(AMMOTYPE_REMOTE_MINE, 1);
+		ammoAtLeast(AMMOTYPE_REMOTE_MINE, stagenum == STAGE_CHICAGO ? 2 : 1);   /* (Chicago's dumpster may take one) */
 	}
 	if (stagenum == STAGE_AIRFORCEONE && invHasSingleWeaponExcAllGuns(WEAPON_TIMEDMINE)) {
 		ammoAtLeast(AMMOTYPE_TIMED_MINE, 1);
@@ -2269,6 +2933,20 @@ s32 randoJpAutoAim(void)
 	return s_seedLoaded && (s_seedflags & SETTING_JP_AUTOAIM) && !g_Vars.normmplayerisrunning;
 }
 
+/* How far out the FarSight's x-ray view sits, unzoomed (500 in the original). It
+ * grows with the zoom and shrinks with the picture's height: from the platforms
+ * before Deep Sea's last portal, only the PAL version's full screen (266 lines)
+ * reaches the two canisters of the megaweapon. Here every screen size does. */
+f32 randoFarsightDist(void)
+{
+	f32 height = camGetScreenHeight();
+
+	if (s_seedLoaded && g_Vars.stagenum == STAGE_DEEPSEA && !g_Vars.normmplayerisrunning && height > 0 && height < 266) {
+		return 500.0f * 266.0f / height;
+	}
+	return 500.0f;
+}
+
 /* Best time of a level in this seed, in seconds (0: not beaten); -1: not a randomizer game. */
 s32 randoBestTime(s32 stageindex, s32 difficulty)
 {
@@ -2280,6 +2958,22 @@ s32 randoBestTime(s32 stageindex, s32 difficulty)
 
 /* propPickupByPlayer: one of the randomized pickups? Returns 1 when it showed
  * its own message (the game's is then skipped). */
+/* An item of the shuffle you haven't found yet: a gun you have with its ammo
+ * full is picked up all the same. */
+s32 randoWants(struct defaultobj *obj)
+{
+	s32 i;
+
+	if (s_seedLoaded && !g_Vars.normmplayerisrunning) {
+		for (i = 0; i < s_numtrack; i++) {
+			if (s_trackObj[i] == obj) {
+				return !found(s_trackItem[i]);
+			}
+		}
+	}
+	return 0;
+}
+
 s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 {
 	s32 i;
@@ -2390,6 +3084,24 @@ void randoTick(void)
 		if (dump && dump[0] >= '1' && dump[0] <= '3' && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop
 				&& g_Vars.stagenum < STAGE_TITLE) {
 			spotDump(g_Vars.stagenum);
+		}
+		if (getenv("PD_RANDO_PADCHECK") && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop) {
+			padCheck(getenv("PD_RANDO_PADCHECK"));
+		}
+		if (getenv("PD_RANDO_FACECHECK") && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop) {
+			faceCheck(getenv("PD_RANDO_FACECHECK"));
+		}
+		if (getenv("PD_RANDO_GIVECHECK") && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop) {
+			giveCheck(getenv("PD_RANDO_GIVECHECK"));
+		}
+		if (getenv("PD_RANDO_MINECHECK") && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop) {
+			mineCheck();
+		}
+		if (getenv("PD_RANDO_DROPCHECK") && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop) {
+			dropCheck();
+		}
+		if (getenv("PD_RANDO_PICKCHECK") && g_Vars.lvframenum > 60 && g_Vars.currentplayer && g_Vars.currentplayer->prop) {
+			pickCheck(getenv("PD_RANDO_PICKCHECK"));
 		}
 	}
 #endif

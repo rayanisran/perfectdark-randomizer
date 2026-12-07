@@ -1967,15 +1967,6 @@
  "eld": {
   "pads": [
    {
-    "pad": 194,
-    "room": 40,
-    "locks": {
-     "agent": [],
-     "special": [],
-     "perfect": []
-    }
-   },
-   {
     "pad": 161,
     "room": 76,
     "locks": {
@@ -3813,24 +3804,6 @@
     }
    },
    {
-    "pad": 1185,
-    "room": 198,
-    "locks": {
-     "agent": [
-      2,
-      8
-     ],
-     "special": [
-      2,
-      8
-     ],
-     "perfect": [
-      2,
-      8
-     ]
-    }
-   },
-   {
     "pad": 323,
     "room": 222,
     "locks": {
@@ -5064,28 +5037,6 @@
    {
     "pad": 263,
     "room": 197,
-    "locks": {
-     "agent": [
-      128,
-      4,
-      8,
-      "script"
-     ],
-     "special": [
-      4,
-      8,
-      "script"
-     ],
-     "perfect": [
-      4,
-      8,
-      "script"
-     ]
-    }
-   },
-   {
-    "pad": 1185,
-    "room": 198,
     "locks": {
      "agent": [
       128,
@@ -6637,21 +6588,6 @@
    {
     "pad": 263,
     "room": 197,
-    "locks": {
-     "agent": [
-      64
-     ],
-     "special": [
-      64
-     ],
-     "perfect": [
-      64
-     ]
-    }
-   },
-   {
-    "pad": 1185,
-    "room": 198,
     "locks": {
      "agent": [
       64
@@ -14220,15 +14156,6 @@
    {
     "pad": 263,
     "room": 197,
-    "locks": {
-     "agent": [],
-     "special": [],
-     "perfect": []
-    }
-   },
-   {
-    "pad": 1185,
-    "room": 198,
     "locks": {
      "agent": [],
      "special": [],

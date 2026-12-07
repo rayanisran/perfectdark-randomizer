@@ -4928,7 +4928,9 @@ void menuProcessInput(void)
 
 #ifdef PLATFORM_N64
 			for (i = 0; i < numcontpads; i++) {
-				toggle |= joyGetButtonsPressedThisFrame(contpadnums[i], L_TRIG) != 0;
+				// (R is the keyboard's shift and turns the Combat Simulator's characters)
+				toggle |= joyGetButtonsPressedThisFrame(contpadnums[i],
+						g_MenuData.root == MENUROOT_MAINMENU ? L_TRIG | R_TRIG : L_TRIG) != 0;
 			}
 #else
 			toggle = inputKeyJustPressed(VK_A + 8) && !inputIsTextInputActive();

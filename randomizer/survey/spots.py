@@ -48,6 +48,9 @@ TEAM_ALLY, TEAM_NONCOMBAT = 0x10, 0x80
 # nothing in The Duel; WAR! may hold items).
 NO_SPOTS = {"duel"}
 
+# Pads with no floor under them (rando.c PD_RANDO_PADCHECK): nothing there can be picked up.
+BAD_PADS = {("villa", 194), ("infiltration", 1185), ("rescue", 1185), ("escape", 1185), ("maiansos", 1185)}
+
 
 def parse(stage, diff):
     out = dict(start=None, pads={}, waypoints={}, doors=[], objects=[], chrs=[])
@@ -182,6 +185,8 @@ def find_on(lv_key, diff):
     for w, locks in best.items():
         nb = [n for n in wps[w]["nb"] if n in wps]
         pad = pads[wps[w]["pad"]]
+        if (lv_key, wps[w]["pad"]) in BAD_PADS:
+            continue
         if len(set(nb)) != 1 or pad["lift"] or math.dist(pad["pos"], start_pos) < MIN_START_DISTANCE:
             continue
         out["pads"].append(dict(pad=wps[w]["pad"], room=pad["room"], locks=sorted(locks, key=str)))

@@ -10,6 +10,63 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
+## [r3](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3) (not released yet)
+
+**Some items in r2 and r2.1 couldn't be picked up, and some objectives didn't
+register.** Both could end a run. Race codes from r2 don't work in r3. For an N64
+ROM, build the base ROM again.
+
+**Items out of reach**
+
+- **Air Base:** what's in the safe can be taken once the safe is open. The same
+  goes for Investigation's secret weapons compartment.
+- **Guns on tables and in racks** (Defection, Investigation, Mr. Blonde's
+  Revenge): what took their place sank into the furniture. It now lies where the
+  gun did. Guns no longer float where something else lay on the floor.
+- **Dropped items:** an item a guard drops could come to rest just inside the
+  floor, where the game won't let you take it.
+- **Two of Chicago's items**, the drop point remote mine and the taxi
+  reprogrammer, were never dropped by a guard who had one.
+- **Anywhere:** Villa and the Area 51 levels each had a hiding spot with no floor
+  under it.
+- **The Skedar bomb** was as big as the real thing when it lay in a level. It's
+  now the size of a briefcase.
+- **Guns you already have** with full ammo can be picked up when they're one of
+  the seed's items.
+- **Crash Site:** Elvis hands you his item even if you found the medical scanner
+  in another level. Go to him before you complete an objective, as in the original.
+- **Air Force One:** Trent can't be hurt, so he no longer carries an item. Timed
+  mines shuffled to another place there no longer stay hidden.
+
+**Objectives**
+
+- **Air Force One, Chicago, Infiltration and Skedar Ruins** only noticed a mine
+  or bug in the right place once you had none left, and you can carry more than
+  the original game gives you. They now notice it right away.
+
+**New in the shuffle**
+
+- Infiltration's rocket launcher in the minefield, and four more guns and mines
+  that characters in Escape, Air Base, Pelagic II and Deep Sea carry for you to find.
+
+**Other fixes**
+
+- Maian SOS keeps your own health instead of starting you at half.
+- The stars in the mission list light up for the levels you've beaten.
+- **Deep Sea:** the FarSight sees as far as it does in the PAL version on full
+  screen, on every screen size. Both canisters of the megaweapon can be shot from
+  before the last portal.
+- **Villa:** what took the place of the first sniper's CMP150s appears as they do
+  in the original, when you kill him within 38 seconds. Nothing you need is there.
+- No more pickup sounds when a level starts, and no second alien medpack.
+- Attack Ship no longer says you received an AR34 when Elvis hands you something
+  else.
+- Names match the game: shield, alien medpack. Long names are no longer cut off.
+- Mission time and cutscene subtitles are always on.
+- **N64:** R opens the item list too, not just L. New agents start with
+  widescreen and without head roll. The launcher no longer takes a base ROM built
+  with an older version.
+
 ## [r2.1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r2.1) (2026-12-06)
 
 Race codes and saves from r2 keep working.
