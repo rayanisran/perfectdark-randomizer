@@ -429,6 +429,8 @@ static void saveAtExit(void)
 #define EEP_WORDS  50
 #define EEP_MAGIC  0x50445231   /* "PDR1" */
 #define EEP_TIMER  2            /* the block with the run time */
+/* the blocks that change all the time in a fight: health and the gun in hand, ammo */
+#define EEP_FIGHT(b)  ((b) == 7 || ((b) >= 10 && (b) <= 18))
 
 static u32 s_eep[EEP_WORDS] __attribute__((aligned(16)));      /* what the EEPROM holds */
 static s32 s_eepOk = -1;
@@ -530,7 +532,7 @@ static void saveLoad(void)
 }
 
 /* Writes the changed blocks, at most `max` of them (each stalls about 15 ms). */
-static void eepWrite(s32 max, s32 withtimer)
+static void eepWrite(s32 max, s32 withtimer, s32 withfight)
 {
 	static u32 w[EEP_WORDS];
 	s32 i;
@@ -541,7 +543,8 @@ static void eepWrite(s32 max, s32 withtimer)
 	timerFold();
 	eepPack(w);
 	for (i = 0; i < EEP_WORDS / 2 && max > 0; i++) {
-		if ((w[i * 2] != s_eep[i * 2] || w[i * 2 + 1] != s_eep[i * 2 + 1]) && (withtimer || i != EEP_TIMER)) {
+		if ((w[i * 2] != s_eep[i * 2] || w[i * 2 + 1] != s_eep[i * 2 + 1]) && (withtimer || i != EEP_TIMER)
+				&& (withfight || !EEP_FIGHT(i))) {
 			s_eep[i * 2] = w[i * 2];
 			s_eep[i * 2 + 1] = w[i * 2 + 1];
 			pakWriteEeprom(EEP_BLOCK + i, (u8 *)&s_eep[i * 2], 8);
@@ -552,12 +555,13 @@ static void eepWrite(s32 max, s32 withtimer)
 
 static void saveWrite(void)
 {
-	eepWrite(EEP_WORDS, 1);
+	eepWrite(EEP_WORDS, 1, 1);
 }
 
-/* Every frame: what changed while playing (ammo, the gun in hand) is written a
- * block at a time, the run time twice a minute. There is no "closing the game"
- * here to save it all at. */
+/* Every frame: a new gun is written a block at a time, the run time twice a
+ * minute. Ammo and the gun in hand wait for the pause menu, the next find or
+ * the end of the level: a write stalls the game, and in a fight there would be
+ * one after another. There is no "closing the game" here to save it all at. */
 static void saveTick(void)
 {
 	static s32 frames;
@@ -566,7 +570,9 @@ static void saveTick(void)
 		timerFold();
 	}
 	if (++frames % 20 == 0) {
-		eepWrite(1, s_runms / 1000 >= s_eep[4] / 1000 + 30);
+		s32 calm = s_visit < 0 || lvIsPaused();
+
+		eepWrite(calm ? EEP_WORDS : 1, s_runms / 1000 >= s_eep[4] / 1000 + 30, calm);
 	}
 }
 

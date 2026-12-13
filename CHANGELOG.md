@@ -66,6 +66,9 @@ ROM, build the base ROM again.
 - **N64:** R opens the item list too, not just L. New agents start with
   widescreen and without head roll. The launcher no longer takes a base ROM built
   with an older version.
+- **N64:** no more short stalls while shooting. Ammo is now saved when you pause,
+  find an item or leave the level, not during the fight. Items and new guns are
+  still saved as soon as you have them.
 
 ## [r2.1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r2.1) (2026-12-06)
 
