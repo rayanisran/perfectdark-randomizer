@@ -10,6 +10,27 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
+## r3.1 (not released yet)
+
+Race codes and saves from r3 keep working. For an N64 ROM, build the base ROM
+again.
+
+- **Target amplifiers** vanished from the inventory as soon as you picked them
+  up, and Skedar Ruins gave you none of their 3 charges, so its pillars couldn't
+  be marked. Once found they now stay in your inventory in every level, with 3
+  charges at the start of each.
+- **Defense:** the hostage who hands you the Devastator in the original game kept
+  what took its place in her hand and ran off with it, when it was a gun. She now
+  drops it, whatever it is.
+- **Crash Site:** Elvis hands over his item even after you've completed an
+  objective. In the original he only does it before the first one.
+- **Guards keeping items after death:** when a level handed you one of its own
+  items that you'd already found elsewhere, and a guard carried it, he lost track
+  of everything else he carried and dropped nothing. Seen on Rescue's medlab
+  guard (the keycard found elsewhere, a letter in his pockets).
+- **Updates:** a test version like r3.1-alpha is offered r3.1 once it's out,
+  never r3.
+
 ## [r3](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3) (2026-12-12)
 
 **Some items in r2 and r2.1 couldn't be picked up, and some objectives didn't

@@ -24,7 +24,7 @@ MAX_ITEMS = 256            # rando.c N64_MAX_ITEMS
 MAX_PLACES = 256           # rando.c N64_MAX_PLACES
 FLAG_TIMER, FLAG_LOG, FLAG_BOOT, FLAG_FOUND, FLAG_LIST = 1, 2, 4, 8, 16
 BASE_NAME = "pd-rando-base.z64"
-BASE_VERSION = 4           # bump when rando.c or game.patch change: older base ROMs are refused
+BASE_VERSION = 5           # bump when rando.c or game.patch change: older base ROMs are refused
 STAMP_OFF = ROM_SIZE - 16  # build_base.sh's mark: "PDRB", u32 BASE_VERSION
 
 # A new agent starts with these (rando.c randoDefaultSettings has the same order).

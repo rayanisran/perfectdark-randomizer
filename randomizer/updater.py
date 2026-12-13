@@ -38,8 +38,10 @@ def release_number(tag):
     return (int(m.group(1)), int(m.group(2) or 0)) if m else None
 
 
-# a test version ("r3-alpha") comes before its release: the launcher offers r3 once it's out
-CURRENT = release_number(RELEASE) or (release_number(RELEASE.split("-")[0])[0] - 1, 999)
+# a test version comes before its release and after the one before it: "r3-alpha"
+# sits after every r2.x, "r3.1-alpha" after r3; the launcher offers r3 / r3.1 once out
+_BASE = release_number(RELEASE.split("-")[0])
+CURRENT = release_number(RELEASE) or ((_BASE[0], _BASE[1] - 1, 999) if _BASE[1] else (_BASE[0] - 1, 999))
 
 
 def package_suffix():

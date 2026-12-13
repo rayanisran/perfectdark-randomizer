@@ -1050,6 +1050,9 @@ static s32 gone(s32 k)
  * keys, gadgets and objective items. Shields and ammo are used up. */
 static s32 handedOver(s32 k)
 {
+	if (s_items[k].modelnum == MODEL_TARGETAMP) {
+		return 0;   /* found, they're in your inventory as a gadget (itemGadget): the object would be a second entry */
+	}
 	return s_items[k].objtype == OBJTYPE_WEAPON || s_items[k].objtype == OBJTYPE_KEY
 		|| s_items[k].objtype == OBJTYPE_BASIC;
 }
@@ -1182,6 +1185,7 @@ static u32 makeItem(u32 *dst, const struct randoitem *it, const struct defaultob
 #define AICMD_THROWNON       0x005f   /* if weapon X is on object Y: 5 bytes */
 #define AICMD_HUDMSG         0x00cb   /* 5 bytes */
 #define TEXT_RECEIVED_AR34   0x2615   /* L_LEE_021 */
+#define AILIST_CRASHSITE_ELVIS 0x0404   /* func0404_elvis: hands over the proximity mines */
 #define MAX_SCRIPT_SPOTS     16
 
 struct scriptspot {
@@ -1191,6 +1195,8 @@ struct scriptspot {
 	u8 carried;       /* the script hands it to a character */
 	u8 hidden;        /* Villa: appears when the sniper is killed in time */
 };
+
+static s32 s_aiListId;   /* the AI list forEachAiCommand is in */
 
 /* calls fn(cmd, type) for every command of every AI list of this stage */
 static void forEachAiCommand(void (*fn)(u8 *cmd, s32 type, void *ctx), void *ctx)
@@ -1203,6 +1209,8 @@ static void forEachAiCommand(void (*fn)(u8 *cmd, s32 type, void *ctx), void *ctx
 	for (i = 0; g_StageSetup.ailists[i].list != NULL; i++) {
 		u8 *cmd = g_StageSetup.ailists[i].list;
 		s32 guard = 0;
+
+		s_aiListId = g_StageSetup.ailists[i].id;
 
 		while (guard++ < 100000) {
 			s32 type = (cmd[0] << 8) | cmd[1];
@@ -1295,6 +1303,11 @@ static void retagCommand(u8 *cmd, s32 type, void *vctx)
 	 * one (the medical scanner) is from the start once you found it elsewhere: not counted */
 	if (ctx->stagenum == STAGE_CRASHSITE && type == AICMD_IFOBJCOMPLETE && cmd[2] == 0) {
 		cmd[2] = 0xff;   /* no such objective: never true */
+		ctx->patched++;
+	}
+	/* ...and in the randomizer what he has may be needed: he hands it over whatever you did first */
+	if (ctx->stagenum == STAGE_CRASHSITE && type == AICMD_IFOBJCOMPLETE && s_aiListId == AILIST_CRASHSITE_ELVIS) {
+		cmd[2] = 0xff;
 		ctx->patched++;
 	}
 	/* Attack Ship: Elvis hands over what took the AR34's place, its own message is enough */
@@ -1572,6 +1585,11 @@ static void patchItems(s32 stagenum)
 				if (scr[s].spot == i && scr[s].carried) {
 					((struct defaultobj *)dst)->flags2 |= OBJFLAG2_PICKUPWITHOUTLOS;   /* dropped later, as in makeItem */
 					((struct defaultobj *)dst)->flags &= ~OBJFLAG_AIUNDROPPABLE;
+					if (((struct defaultobj *)dst)->type == OBJTYPE_WEAPON) {
+						/* kept out of the hand: Defense's hostage drops what she carries hidden
+						 * (the Devastator's place), never what she holds */
+						((struct defaultobj *)dst)->flags |= OBJFLAG_WEAPON_AICANNOTUSE;
+					}
 				}
 				if (scr[s].spot == i && scr[s].hidden) {
 					((struct defaultobj *)dst)->flags |= OBJFLAG_UNCOLLECTABLE;
@@ -2121,15 +2139,49 @@ static void giveCheck(const char *opt)
 		propEnable(chr->prop);
 		RLOG("GIVE chr moved next to you: %d", chrMoveToPos(chr, &pl->pos, pl->rooms, 0, true));
 		RLOG("GIVE objective 1 complete: %d", objectiveCheck(0) == OBJECTIVE_COMPLETE);
+		if (g_Vars.stagenum == STAGE_CRASHSITE) {
+			u8 *cmd = ailistFindById(AILIST_CRASHSITE_ELVIS);
+			s32 left = 0, guard = 0, type;
+
+			while (cmd && guard++ < 10000 && (type = (cmd[0] << 8) | cmd[1]) != AICMD_END) {
+				left += type == AICMD_IFOBJCOMPLETE && cmd[2] != 0xff;
+				cmd += chraiGetCommandLength(cmd, 0);
+			}
+			RLOG("GIVE Elvis's objective checks left: %d", left);
+		}
 		chr->chrpreset1 = pl->chr->chrnum;
 		chr->ailist = ailistFindById(list);
 		chr->aioffset = 0;
 	}
 	if (frames == 1200) {
 		for (i = 0; i < s_numtrack; i++) {
+			struct defaultobj *obj = s_trackObj[i];
+			struct prop *prop = obj ? obj->prop : NULL;
+
 			if (found(s_trackItem[i])) {
 				RLOG("GIVE found: %s", s_items[s_trackItem[i]].name);
 				n++;
+			} else if (prop && prop->parent && prop->parent->type == PROPTYPE_CHR && prop->parent->chr) {
+				struct chrdata *c = prop->parent->chr;
+				RLOG("GIVE %s: %s chr %02x", s_items[s_trackItem[i]].name,
+						prop == c->weapons_held[0] || prop == c->weapons_held[1] ? "IN THE HAND of" : "hidden on", c->chrnum);
+			} else if (prop) {
+				struct coord d;
+				RLOG("GIVE %s: on the floor at %.0f %.0f %.0f", s_items[s_trackItem[i]].name, prop->pos.x, prop->pos.y, prop->pos.z);
+				d.x = prop->pos.x - g_Vars.currentplayer->prop->pos.x;
+				d.z = prop->pos.z - g_Vars.currentplayer->prop->pos.z;
+				if (d.x * d.x + d.z * d.z < 1000.0f * 1000.0f) {   /* dropped near you: walk up to it, the game's own pickup */
+					struct player *pl = g_Vars.currentplayer;
+					s32 stand = 0, los = 0, losbg = 0, op;
+
+					standCheck(prop, pl->vv_eyeheight, &stand, &los, &losbg);
+					pl->prop->pos = s_standPos;
+					memcpy(pl->prop->rooms, s_standRooms, sizeof(s_standRooms));
+					pl->vv_verta = 0;
+					op = objTestForPickup(prop);
+					propExecuteTickOperation(prop, op);
+					RLOG("GIVE   from %d cm, line of sight %d: op %d, %s", stand, los, op, found(s_trackItem[i]) ? "found" : "NOT FOUND");
+				}
 			}
 		}
 		RLOG("GIVE done: %d", n);
@@ -2443,6 +2495,15 @@ static void giveOwnItems(void)
 					hudmsgCreateWithFlags(text, HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES);
 				}
 			}
+			if (prop->parent) {
+				/* carried by a character (a hidden copy on Rescue's medlab guard): off him
+				 * first. The pickup below unlists it before detaching, which would
+				 * cut the character off from everything else he carries, never dropped.
+				 * The same steps as the game's own give_object_to_chr to a player */
+				objDetach(prop);
+				objFreeEmbedmentOrProjectile(prop);
+				propActivate(prop);
+			}
 			g_Vars.in_cutscene = true;   /* no pickup sound: you already had it */
 			op = propPickupByPlayer(prop, false);
 			g_Vars.in_cutscene = cutscene;
@@ -2456,6 +2517,12 @@ static void giveOwnItems(void)
 				}
 			}
 			propExecuteTickOperation(prop, op);
+#ifndef PLATFORM_N64
+			if (getenv("PD_RANDO_GIVELOG")) {   /* test: where each handed-over object ended up */
+				RLOG("GIVELOG cmd %d type %d tag-holder %s op %d", s_giveIdx[i], obj->type,
+						prop->parent == g_Vars.currentplayer->prop ? "player" : prop->parent ? "someone else" : "nobody", op);
+			}
+#endif
 		}
 	}
 
@@ -2610,6 +2677,21 @@ static const u8 s_explosives[][3] = {   /* weapon, function, rounds */
 	{ WEAPON_SUPERDRAGON, 1, 1 }, { WEAPON_PHOENIX, 0, 8 },
 };
 
+/* The gun an item puts in your inventory, or -1. Skedar Ruins' target amplifiers
+ * are an object: the original level hands it over by script and the 3 charges
+ * (bug ammo) come with its start loadout, which a run replaces. Found anywhere,
+ * they're a gadget like the ECM mines. */
+static s32 itemGadget(const struct randoitem *it)
+{
+	if (it->kind != RKIND_ITEM) {
+		return -1;
+	}
+	if (it->objtype == OBJTYPE_WEAPON) {
+		return it->weaponnum;
+	}
+	return it->modelnum == MODEL_TARGETAMP ? WEAPON_TARGETAMPLIFIER : -1;
+}
+
 /* What a level's objectives use up comes back when you enter it, however many
  * you spent elsewhere: otherwise a wasted mine would end the run. */
 static void topUp(void)
@@ -2618,10 +2700,9 @@ static void topUp(void)
 	s32 i, k;
 
 	for (k = 0; k < s_numitems; k++) {   /* gadgets: ECM mines, target amplifiers... */
-		const struct randoitem *it = &s_items[k];
-		if (found(k) && it->kind == RKIND_ITEM && it->objtype == OBJTYPE_WEAPON && it->weaponnum >= CARRY_GUNS
-				&& it->weaponnum != WEAPON_CLOAKINGDEVICE) {
-			starterAmmo(it->weaponnum);
+		s32 w = itemGadget(&s_items[k]);
+		if (found(k) && w >= CARRY_GUNS && w != WEAPON_CLOAKINGDEVICE) {
+			starterAmmo(w);
 		}
 	}
 	if ((stagenum == STAGE_CHICAGO || stagenum == STAGE_G5BUILDING) && invHasSingleWeaponExcAllGuns(WEAPON_REMOTEMINE)) {
@@ -2679,9 +2760,10 @@ s32 randoGiveLoadout(s32 *right, s32 *left)
 		invGiveSingleWeapon(s_loadout[k]);
 	}
 	for (k = 0; k < s_numitems; k++) {
-		if (found(k) && s_items[k].kind == RKIND_ITEM && s_items[k].objtype == OBJTYPE_WEAPON) {
-			modelmgrLoadProjectileModeldefs(s_items[k].weaponnum);
-			invGiveSingleWeapon(s_items[k].weaponnum);
+		s32 w = itemGadget(&s_items[k]);
+		if (found(k) && w > 0) {
+			modelmgrLoadProjectileModeldefs(w);
+			invGiveSingleWeapon(w);
 		}
 	}
 
@@ -2994,6 +3076,12 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 			s32 wasfound = found(k);
 			s_found[k >> 5] |= 1u << (k & 31);
 			s_trackObj[i] = NULL;
+			if (!wasfound && s_items[k].objtype != OBJTYPE_WEAPON && itemGadget(&s_items[k]) > 0) {
+				/* the target amplifiers: in your inventory from now on, with their charges */
+				modelmgrLoadProjectileModeldefs(itemGadget(&s_items[k]));
+				invGiveSingleWeapon(itemGadget(&s_items[k]));
+				starterAmmo(itemGadget(&s_items[k]));
+			}
 			if (!wasfound) {
 				findAmmoStart();
 				saveWrite();
@@ -3179,6 +3267,34 @@ void randoTick(void)
 				s32 op = propPickupByPlayer(prop, true);
 				propExecuteTickOperation(prop, op);
 				RLOG("test pickup %d done (op %d)", n, op);
+			}
+		}
+		if (t && (frames == 121 || frames == 300)) {
+			s32 i, nw = invGetCount();
+			char line[200];
+			s32 m = 0;
+			for (i = 0; i < nw && m < 180; i++) {
+				m += snprintf(line + m, sizeof(line) - m, " %d", invGetWeaponNumByIndex(i));
+			}
+			RLOG("test inventory f%d: %d entries:%s | bug ammo %d", frames, nw, line, bgunGetAmmoCount(AMMOTYPE_BUG));
+			{
+				struct invitem *item = g_Vars.currentplayer->weapons;
+				s32 guard = 0;
+				while (item && guard++ < 200) {
+					if (item->type == INVITEMTYPE_PROP && item->type_prop.prop && item->type_prop.prop->obj) {
+						struct defaultobj *o = item->type_prop.prop->obj;
+						RLOG("test   prop: proptype %d objtype %d model %d flags2 %x hidden %x", item->type_prop.prop->type, o->type,
+								o->modelnum, o->flags2, o->hidden);
+					} else if (item->type == INVITEMTYPE_WEAP) {
+						RLOG("test   weapon %d", item->type_weap.weapon1);
+					} else {
+						RLOG("test   type %d", item->type);
+					}
+					item = item->next;
+					if (item == g_Vars.currentplayer->weapons) {
+						break;
+					}
+				}
 			}
 		}
 		if (t && frames == 360) {   /* the game kept running 4 s after the pickup: quit so the log is flushed */
