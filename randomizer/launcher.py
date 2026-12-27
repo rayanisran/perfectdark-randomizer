@@ -513,7 +513,7 @@ class Launcher(tk.Tk):
 
         box = ttk.LabelFrame(right, text="Display")
         box.grid(row=2, column=0, **gap)
-        ttk.Checkbutton(box, text="Keys and gadgets glow gold until you pick them up", variable=self.glow_items).grid(
+        ttk.Checkbutton(box, text="Keys and gadgets glow gold until you pick them up (PC only)", variable=self.glow_items).grid(
             row=0, column=0, columnspan=3, sticky="w", padx=8)
         ttk.Checkbutton(box, text="Announce carried items when a level starts", variable=self.handover).grid(
             row=1, column=0, columnspan=3, sticky="w", padx=8)

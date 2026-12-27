@@ -10,7 +10,7 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
-## r3.1 (not released yet)
+## [r3.1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3.1) (2026-12-26)
 
 Race codes and saves from r3 keep working. For an N64 ROM, build the base ROM
 again.
@@ -30,6 +30,8 @@ again.
   guard (the keycard found elsewhere, a letter in his pockets).
 - **Updates:** a test version like r3.1-alpha is offered r3.1 once it's out,
   never r3.
+- **Launcher:** the option that makes keys and gadgets glow now says
+  *(PC only)*, like mirror mode: items don't glow on the N64.
 
 ## [r3](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3) (2026-12-12)
 
