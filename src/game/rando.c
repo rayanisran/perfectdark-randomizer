@@ -428,9 +428,7 @@ static void saveAtExit(void)
 #define EEP_BLOCK  224
 #define EEP_WORDS  50
 #define EEP_MAGIC  0x50445231   /* "PDR1" */
-#define EEP_TIMER  2            /* the block with the run time */
-/* the blocks that change all the time in a fight: health and the gun in hand, ammo */
-#define EEP_FIGHT(b)  ((b) == 7 || ((b) >= 10 && (b) <= 18))
+#define EEP_TIMER  4            /* the word with the run time */
 
 static u32 s_eep[EEP_WORDS] __attribute__((aligned(16)));      /* what the EEPROM holds */
 static s32 s_eepOk = -1;
@@ -531,49 +529,59 @@ static void saveLoad(void)
 	RLOG("save loaded (run %d s)", (s32)(s_runms / 1000));
 }
 
-/* Writes the changed blocks, at most `max` of them (each stalls about 15 ms). */
-static void eepWrite(s32 max, s32 withtimer, s32 withfight)
+static s32 s_saveFailed;   /* the last save didn't go through whole */
+
+/* Writes the changed blocks (each stalls about 15 ms), the last one first: ammo
+ * and guns are in the chip before the items they came with count as found.
+ * Switched off at any point, an item is at worst still there to be found
+ * again, never gone without its gun. */
+static void saveWrite(void)
 {
 	static u32 w[EEP_WORDS];
-	s32 i;
+	s32 i, tries;
 
 	if (!s_seedLoaded || !eepReady()) {
 		return;
 	}
 	timerFold();
 	eepPack(w);
-	for (i = 0; i < EEP_WORDS / 2 && max > 0; i++) {
-		if ((w[i * 2] != s_eep[i * 2] || w[i * 2 + 1] != s_eep[i * 2 + 1]) && (withtimer || i != EEP_TIMER)
-				&& (withfight || !EEP_FIGHT(i))) {
+	s_saveFailed = 0;
+	for (i = EEP_WORDS / 2 - 1; i >= 0; i--) {
+		if (w[i * 2] != s_eep[i * 2] || w[i * 2 + 1] != s_eep[i * 2 + 1]) {
+			for (tries = 0; tries < 3; tries++) {
+				if (pakWriteEeprom(EEP_BLOCK + i, (u8 *)&w[i * 2], 8) == PAK_ERR1_OK) {
+					break;
+				}
+			}
+			if (tries == 3) {
+				s_saveFailed = 1;   /* the order matters: the next save goes on from here */
+				return;
+			}
 			s_eep[i * 2] = w[i * 2];
 			s_eep[i * 2 + 1] = w[i * 2 + 1];
-			pakWriteEeprom(EEP_BLOCK + i, (u8 *)&s_eep[i * 2], 8);
-			max--;
 		}
 	}
 }
 
-static void saveWrite(void)
-{
-	eepWrite(EEP_WORDS, 1, 1);
-}
-
-/* Every frame: a new gun is written a block at a time, the run time twice a
- * minute. Ammo and the gun in hand wait for the pause menu, the next find or
- * the end of the level: a write stalls the game, and in a fight there would be
- * one after another. There is no "closing the game" here to save it all at. */
+/* Every frame. A write stops the game (fights and pickups lagged), so nothing is
+ * written in play: only here, once, when the game is paused, and when the level
+ * is left. Switched off before that, the finds are undone along with the guns
+ * and ammo that came with them. */
 static void saveTick(void)
 {
-	static s32 frames;
+	static s32 waspaused, frames;
+	s32 paused = s_visit >= 0 && s_playerReady && lvIsPaused();
 
 	if (s_runflags & RUN_STARTED) {
 		timerFold();
 	}
-	if (++frames % 20 == 0) {
-		s32 calm = s_visit < 0 || lvIsPaused();
-
-		eepWrite(calm ? EEP_WORDS : 1, s_runms / 1000 >= s_eep[4] / 1000 + 30, calm);
+	if (paused && !waspaused) {
+		saveWrite();
+	} else if ((paused || s_visit < 0) && ++frames % 20 == 0
+			&& (s_saveFailed || s_runms / 1000 >= s_eep[EEP_TIMER] / 1000 + 30)) {
+		saveWrite();   /* again, or the time that ran on in the menus */
 	}
+	waspaused = paused;
 }
 
 /* ROM bytes `off`.. of the randomizer's part */
@@ -2990,10 +2998,12 @@ static void findAmmoTick(void)
 
 static void carryTick(void)
 {
-	static s32 frames;
+	static s32 frames, waspaused;
 	struct carry before;
+	s32 pausing = lvIsPaused() && !waspaused;   /* saved or left from the pause menu: nothing may be missing */
 
-	if (s_visit < 0 || !s_playerReady || g_Vars.lvupdate240 <= 0 || !g_Vars.currentplayer
+	waspaused = lvIsPaused();
+	if (s_visit < 0 || !s_playerReady || (g_Vars.lvupdate240 <= 0 && !pausing) || !g_Vars.currentplayer
 			|| !g_Vars.currentplayer->prop || !g_Vars.currentplayer->prop->chr) {
 		return;
 	}
@@ -3002,7 +3012,7 @@ static void carryTick(void)
 		runLog("    DIED on %s", s_stagenames[s_visit]);
 	}
 	findAmmoTick();
-	if (s_completed || s_givePending || ++frames % 15 != 0) {
+	if (s_completed || s_givePending || (++frames % 15 != 0 && !pausing)) {
 		return;
 	}
 	s_visitsecs = playerGetMissionTime() / 60;
@@ -3013,7 +3023,7 @@ static void carryTick(void)
 	if (memcmp(&before, &s_carry, sizeof(before)) != 0) {
 		saveWrite();
 	}
-#endif   /* (N64: saveTick, a little at a time) */
+#endif   /* (N64: saveTick) */
 }
 
 s32 randoJpAutoAim(void)
@@ -3084,7 +3094,9 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 			}
 			if (!wasfound) {
 				findAmmoStart();
-				saveWrite();
+#ifndef PLATFORM_N64
+				saveWrite();   /* (N64: on pause, or when the level is left: saveTick) */
+#endif
 				runLog("    FOUND item #%d on %s: %s [run %d s]", k, s_visit >= 0 ? s_stagenames[s_visit] : "?",
 						s_items[k].name, runSeconds());
 			} else if (s_items[k].objtype == OBJTYPE_SHIELD) {
@@ -3321,7 +3333,9 @@ void randoTick(void)
 		s_runflags |= RUN_STARTED;
 		s_runms = 0;
 		timerStart();
+#ifndef PLATFORM_N64
 		saveWrite();
+#endif
 		RLOG("run timer started (level frame %d)", g_Vars.lvframenum);
 	}
 	}

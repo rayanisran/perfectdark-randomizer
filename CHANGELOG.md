@@ -10,6 +10,20 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
+## r3.2 (not released yet)
+
+Race codes and saves from r3.1 keep working. For an N64 ROM, build the base ROM
+again.
+
+- **Picking up an item no longer freezes the game (N64).** Every find was
+  written to the save chip at once, which stopped the game for 0.1 to 0.2
+  seconds (measured in an emulator). Nothing is written during play anymore:
+  the game saves when you pause and when you leave a level (completed, died or
+  aborted).
+- If the console is switched off in the middle of a level, the items found since
+  the last save are back in their spots. An item never counts as found
+  without its gun, even if the power goes out while saving.
+
 ## [r3.1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3.1) (2026-12-26)
 
 Race codes and saves from r3 keep working. For an N64 ROM, build the base ROM
