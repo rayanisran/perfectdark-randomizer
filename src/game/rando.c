@@ -2578,7 +2578,7 @@ static s32 thrownOn(s32 weaponnum, s32 tagnum)
 	struct prop *prop = obj && obj->prop ? obj->prop->child : NULL;
 
 	for (; prop; prop = prop->next) {
-		if (prop->type == PROPTYPE_WEAPON && prop->weapon->weaponnum == weaponnum) {
+		if (prop->type == PROPTYPE_WEAPON && prop->weapon->weaponnum == weaponnum && !randoWants(&prop->weapon->base)) {
 			return 1;
 		}
 	}
@@ -3057,7 +3057,8 @@ s32 randoBestTime(s32 stageindex, s32 difficulty)
 /* propPickupByPlayer: one of the randomized pickups? Returns 1 when it showed
  * its own message (the game's is then skipped). */
 /* An item of the shuffle you haven't found yet: a gun you have with its ammo
- * full is picked up all the same. */
+ * full is picked up all the same, and a mine or bug hidden in the level isn't
+ * one you threw (the level scripts look for any copy). */
 s32 randoWants(struct defaultobj *obj)
 {
 	s32 i;
@@ -3070,6 +3071,17 @@ s32 randoWants(struct defaultobj *obj)
 		}
 	}
 	return 0;
+}
+
+/* The level scripts look for a thrown mine or bug by finding any copy of it: not
+ * one still hidden, nor one you carry (some pickups stay attached to you). */
+s32 randoNotThrown(struct defaultobj *obj)
+{
+	if (randoWants(obj)) {
+		return 1;
+	}
+	return s_seedLoaded && !g_Vars.normmplayerisrunning && obj->prop && obj->prop->parent
+		&& obj->prop->parent->type == PROPTYPE_PLAYER;
 }
 
 s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
@@ -3091,6 +3103,9 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 				modelmgrLoadProjectileModeldefs(itemGadget(&s_items[k]));
 				invGiveSingleWeapon(itemGadget(&s_items[k]));
 				starterAmmo(itemGadget(&s_items[k]));
+			}
+			if (!wasfound && itemGadget(&s_items[k]) == WEAPON_ECMMINE) {
+				ammoAtLeast(AMMOTYPE_ECM_MINE, 2);   /* (+ the one picked up) Defection needs two, else it says you wasted them */
 			}
 			if (!wasfound) {
 				findAmmoStart();

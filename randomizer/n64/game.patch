@@ -100,7 +100,7 @@ index 1c49016..2e0856b 100644
  		// Render attached props (eg. held guns and attached mines/knives/bolts)
  		child = prop->child;
 diff --git a/src/game/chraicommands.c b/src/game/chraicommands.c
-index 49e55c0..6f5973b 100644
+index 49e55c0..5b69e72 100644
 --- a/src/game/chraicommands.c
 +++ b/src/game/chraicommands.c
 @@ -11,6 +11,7 @@
@@ -111,6 +111,15 @@ index 49e55c0..6f5973b 100644
  #include "game/prop.h"
  #include "game/setuputils.h"
  #include "game/propsnd.h"
+@@ -2050,7 +2051,7 @@ bool aiIfWeaponThrownOnObject(void)
+ 			if (prop->type == PROPTYPE_WEAPON) {
+ 				struct weaponobj *weapon = prop->weapon;
+ 
+-				if (weapon->weaponnum == cmd->b2) {
++				if (weapon->weaponnum == cmd->b2 && !randoWants(&weapon->base)) {
+ 					pass = true;
+ 				}
+ 			}
 @@ -5376,7 +5377,7 @@ bool aiIfChrAmmoQuantityLessThan(void)
  		u32 playernum = playermgrGetPlayerNumByProp(chr->prop);
  		setCurrentPlayerNum(playernum);
@@ -764,7 +773,7 @@ index aed9245..e6df47e 100644
  		invGiveSingleWeapon(WEAPON_DY357LX);
  		bgunSetAmmoQuantity(AMMOTYPE_MAGNUM, 80);
 diff --git a/src/game/propobj.c b/src/game/propobj.c
-index e4e4974..5f96008 100644
+index e4e4974..e8e1ff2 100644
 --- a/src/game/propobj.c
 +++ b/src/game/propobj.c
 @@ -54,6 +54,7 @@
@@ -775,6 +784,15 @@ index e4e4974..5f96008 100644
  #include "game/propobj.h"
  #include "game/wallhit.h"
  #include "game/shards.h"
+@@ -4433,7 +4434,7 @@ void weaponTick(struct prop *prop)
+ 		}
+ 	} else if (weapon->weaponnum == WEAPON_REMOTEMINE) {
+ 		// Handle remote mines
+-		if (g_PlayersDetonatingMines != 0) {
++		if (g_PlayersDetonatingMines != 0 && !randoWants(obj)) {   /* one still hidden isn't yours to set off */
+ 			s32 ownerplayernum = (obj->hidden & 0xf0000000) >> 28;
+ 			struct chrdata *parentchr = prop->parent ? prop->parent->chr : NULL;
+ 
 @@ -13421,9 +13422,14 @@ void objRenderProp(struct prop *prop, struct modelrenderdata *renderdata, bool x
  			gSPMatrix(gdl++, camGetOrthogonalMtxL(), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
  		}
@@ -832,6 +850,16 @@ index e4e4974..5f96008 100644
  				if (weapon->dualweapon || weapon->dualweaponnum >= 0) {
  					if (weapon->dualweapon) {
  						leftweaponnum = rightweaponnum = weapon->dualweapon->weaponnum;
+@@ -18124,7 +18139,8 @@ struct weaponobj *weaponFindChildByWeaponNum(s32 weaponnum, struct prop *prop)
+ 	struct weaponobj *weapon;
+ 	struct prop *child;
+ 
+-	if (prop->type == PROPTYPE_WEAPON && weaponnum == prop->weapon->weaponnum) {
++	if (prop->type == PROPTYPE_WEAPON && weaponnum == prop->weapon->weaponnum
++			&& !randoNotThrown(&prop->weapon->base)) {   /* hidden by the shuffle, or in your pockets */
+ 		return prop->weapon;
+ 	}
+ 
 diff --git a/src/lib/main.c b/src/lib/main.c
 index 91f2157..4737612 100644
 --- a/src/lib/main.c

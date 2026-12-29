@@ -2051,7 +2051,7 @@ bool aiIfWeaponThrownOnObject(void)
 			if (prop->type == PROPTYPE_WEAPON) {
 				struct weaponobj *weapon = prop->weapon;
 
-				if (weapon->weaponnum == cmd->b2) {
+				if (weapon->weaponnum == cmd->b2 && !randoWants(&weapon->base)) {
 					pass = true;
 				}
 			}

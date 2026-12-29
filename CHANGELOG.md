@@ -23,6 +23,13 @@ again.
 - If the console is switched off in the middle of a level, the items found since
   the last save are back in their spots. An item never counts as found
   without its gun, even if the power goes out while saving.
+- **A hidden mine or bug no longer counts as one you threw (PC and N64).**
+  Defection said "Badly placed ECM Mine" and failed the objective when the mines
+  were hidden there or had just been picked up there. Infiltration could fail the
+  same way with the comms rider still hidden.
+- ECM mines found on Defection come with enough charges for both hubs.
+- **Detonating remote mines no longer blows up the ones still hidden nearby**
+  (PC and N64).
 
 ## [r3.1](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3.1) (2026-12-26)
 

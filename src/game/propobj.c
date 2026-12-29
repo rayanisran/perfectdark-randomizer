@@ -4447,7 +4447,7 @@ void weaponTick(struct prop *prop)
 		}
 	} else if (weapon->weaponnum == WEAPON_REMOTEMINE) {
 		// Handle remote mines
-		if (g_PlayersDetonatingMines != 0) {
+		if (g_PlayersDetonatingMines != 0 && !randoWants(obj)) {   /* one still hidden isn't yours to set off */
 			s32 ownerplayernum = (obj->hidden & 0xf0000000) >> 28;
 			struct chrdata *parentchr = prop->parent ? prop->parent->chr : NULL;
 
@@ -18228,7 +18228,8 @@ struct weaponobj *weaponFindChildByWeaponNum(s32 weaponnum, struct prop *prop)
 	struct weaponobj *weapon;
 	struct prop *child;
 
-	if (prop->type == PROPTYPE_WEAPON && weaponnum == prop->weapon->weaponnum) {
+	if (prop->type == PROPTYPE_WEAPON && weaponnum == prop->weapon->weaponnum
+			&& !randoNotThrown(&prop->weapon->base)) {   /* hidden by the shuffle, or in your pockets */
 		return prop->weapon;
 	}
 

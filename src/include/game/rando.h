@@ -25,6 +25,7 @@ s32 randoBestTime(s32 stageindex, s32 difficulty);
 struct defaultobj;
 s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg);
 s32 randoWants(struct defaultobj *obj);
+s32 randoNotThrown(struct defaultobj *obj);
 s32 randoScriptAmmo(s32 ammotype, s32 have);
 f32 randoFarsightDist(void);
 s32 randoStageUnlocked(s32 stageindex, s32 difficulty);
