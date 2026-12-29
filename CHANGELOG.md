@@ -10,7 +10,7 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 - **r1.1, r1.2, …** Hotfixes. They keep every race code and save working, so
   r1.1 can race r1.
 
-## r3.2 (not released yet)
+## [r3.2](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3.2) (2026-12-29)
 
 Race codes and saves from r3.1 keep working. For an N64 ROM, build the base ROM
 again.
