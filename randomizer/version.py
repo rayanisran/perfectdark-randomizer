@@ -13,7 +13,7 @@ compares it with the newest release that has a package for its platform.
 import sys
 from pathlib import Path
 
-RELEASE = "r3.2"
+RELEASE = "r3.3"
 
 
 def build_commit():
