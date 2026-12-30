@@ -577,7 +577,7 @@ class Launcher(tk.Tk):
         except (OSError, struct.error):   # no seed, or a damaged one
             pass
         try:
-            path = bugreport.write(self.rando, APP_TITLE, self.status.get(), log, self.root / "pd.crash.log")
+            path = bugreport.write(self.root / bugreport.FOLDER, APP_TITLE, self.status.get(), log, self.root / "pd.crash.log")
         except OSError as e:
             messagebox.showerror(APP_TITLE, f"The bug report couldn't be saved: {e}")
             return
@@ -587,8 +587,7 @@ class Launcher(tk.Tk):
             self.clipboard_clear()
             self.clipboard_append(path.read_text(encoding="utf-8"))
             copied = True
-        self.report_text.set("Bug report copied" if copied else "Bug report saved")
-        bugreport.show(path)
+        self.report_text.set(f'{"Copied and saved" if copied else "Saved"} in "{bugreport.FOLDER}"')
 
     def version_text(self):
         return f"Version {RELEASE}" + (" (test updates)" if updater.test_updates(self.rando) else "")

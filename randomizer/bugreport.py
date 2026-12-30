@@ -1,16 +1,14 @@
 """The launcher's "Report a bug": one text file with what a report needs, and
 that file on the clipboard, ready to paste into a chat or an e-mail."""
 
-import os
 import platform
-import subprocess
-import sys
 import time
 from pathlib import Path
 
 from .version import RELEASE, build_commit
 
 LOG_LINES = 300
+FOLDER = "bug reports"   # next to the launcher
 
 
 def _tail(path, lines=LOG_LINES):
@@ -71,17 +69,3 @@ def copy_file(path):
         return False
     finally:
         u.CloseClipboard()
-
-
-def show(path):
-    """Open the file's folder, with the file selected where that's possible."""
-    try:
-        if os.name == "nt":
-            subprocess.Popen(f'explorer /select,"{path}"')
-        else:
-            env = dict(os.environ)
-            if getattr(sys, "frozen", False):   # PyInstaller's own libraries aren't for other programs
-                env["LD_LIBRARY_PATH"] = env.get("LD_LIBRARY_PATH_ORIG", "")
-            subprocess.Popen(["xdg-open", str(path.parent)], env=env)
-    except OSError:
-        pass
