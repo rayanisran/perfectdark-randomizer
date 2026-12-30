@@ -31,7 +31,6 @@ import re
 import subprocess
 import sys
 import tarfile
-import tempfile
 import zipfile
 from pathlib import Path
 
@@ -114,15 +113,13 @@ def upload(tag, platform, replace, dry):
         if not dry:
             gh("release", "upload", tag, *files, "--clobber")
     else:
-        notes = Path(tempfile.mkstemp(suffix=".md")[1])
-        notes.write_text(changelog_notes(tag), encoding="utf-8")
+        notes = changelog_notes(tag)
         print(f"{'replacing' if other else 'creating'} the test version {tag} at {head[:8]} with {pkg.name}")
         if not dry:
             if other:
                 gh("release", "delete", tag, "--yes", "--cleanup-tag")
             gh("release", "create", tag, *files, "--target", head, "--title", f"{NAME} {tag}",
-               "--notes-file", str(notes), "--prerelease")
-        notes.unlink(missing_ok=True)
+               "--notes", notes, "--prerelease")
     print(f"  sha256 {digest}\nPlayers don't get it until --publish, once the owner has tried it and says it's good.")
 
 
