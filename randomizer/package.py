@@ -143,6 +143,9 @@ def main():
     shutil.copy2(launcher, out / launcher.name)
     (out / "data" / "PUT YOUR ROM HERE.txt").write_text(
         "Copy your Perfect Dark US V1.1 ROM into this folder as pd.ntsc-final.z64\n", encoding="utf-8")
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True, text=True).stdout
+    (out / "build.txt").write_text(commit + ("-changed" if dirty.strip() else "") + "\n", encoding="ascii")   # release.py, updater.py
     (out / "START HERE.txt").write_text(START_HERE.format(launcher=launcher.name, release=RELEASE), encoding="utf-8")
 
     for f in out.rglob("*"):

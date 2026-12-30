@@ -547,9 +547,10 @@ class Launcher(tk.Tk):
         check runs once at start; a newer release turns both red."""
         row = ttk.Frame(self)
         row.grid(row=5, column=0, sticky="e", padx=8, pady=(0, 6))
-        self.update_text = tk.StringVar(value=f"Version {RELEASE}")
+        self.update_text = tk.StringVar(value=self.version_text())
         self.update_label = ttk.Label(row, textvariable=self.update_text, foreground=NOTE)
         self.update_label.grid(row=0, column=0, padx=(0, 6))
+        self.update_label.bind("<Control-Button-1>", self.toggle_test_updates)
         style = ttk.Style(self)
         style.configure("Update.TButton", foreground=ALERT)
         style.map("Update.TButton", foreground=[("!disabled", ALERT)])
@@ -559,6 +560,19 @@ class Launcher(tk.Tk):
         self.update_busy = False
         self.check_updates(quiet=True)
         self.watch_game()
+
+    def version_text(self):
+        return f"Version {RELEASE}" + (" (test updates)" if updater.test_updates(self.rando) else "")
+
+    def toggle_test_updates(self, _event=None):
+        """Hidden: Ctrl+click on the version offers this copy pre-releases too."""
+        if self.update_busy:
+            return
+        updater.test_updates(self.rando, not updater.test_updates(self.rando))
+        self.update_release = None
+        self.update_label.configure(foreground=NOTE)
+        self.update_button.configure(text="Check for updates", style="TButton")
+        self.check_updates()
 
     def game_running(self):
         return self.game is not None and self.game.poll() is None
@@ -626,7 +640,8 @@ class Launcher(tk.Tk):
         self.after(200, poll)
 
     def check_updates(self, quiet=False):
-        if updater.is_newer(self.update_release):
+        test = updater.test_updates(self.rando)
+        if updater.is_newer(self.update_release, test):
             self.get_update()
             return
         if self.update_busy:
@@ -638,19 +653,19 @@ class Launcher(tk.Tk):
         def done(rel, err):
             self.update_busy = False
             if err is not None:
-                self.update_text.set(f"Version {RELEASE}" if quiet else
-                                     f"Version {RELEASE}: couldn't reach GitHub to check")
-            elif updater.is_newer(rel):
+                self.update_text.set(self.version_text() if quiet else
+                                     f"{self.version_text()}: couldn't reach GitHub to check")
+            elif updater.is_newer(rel, test):
                 self.update_release = rel
-                self.update_text.set(f"New update available: {rel.tag}")
+                self.update_text.set(f"New {'test version' if rel.test else 'update'} available: {rel.tag}")
                 self.update_label.configure(foreground=ALERT)
                 self.update_button.configure(text=f"Get {rel.tag}", style="Update.TButton")
                 if os.environ.get("PD_RANDO_UPDATE_AUTOCLICK"):   # testing: updater.py PD_RANDO_UPDATE_FEED
                     self.get_update()
             else:
-                self.update_text.set(f"Version {RELEASE}" if quiet else f"Version {RELEASE}: up to date")
+                self.update_text.set(self.version_text() if quiet else f"{self.version_text()}: up to date")
 
-        self.run_in_background(updater.latest, done)
+        self.run_in_background(lambda: updater.latest(test=test), done)
 
     def get_update(self):
         """One click: download with a progress bar, then the new version

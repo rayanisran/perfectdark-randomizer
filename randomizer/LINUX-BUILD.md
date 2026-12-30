@@ -23,3 +23,14 @@ release's own tag. `python -m randomizer.release --platform linux` (or
 `win64`) creates the release with the notes from `CHANGELOG.md`, or adds to the
 one that exists. `--dry-run` shows what it would do. It needs the GitHub CLI,
 logged in to the repo's account.
+
+It goes up as a **pre-release**, which players' launchers skip. A launcher with
+test updates on (Ctrl+click on its version) offers it, so it can be tried
+through the real update. Once it's good:
+
+```sh
+python -m randomizer.release --publish      # same files, now for everyone
+```
+
+If it isn't, fix it, build again and add `--replace`: the test launchers offer
+the new build of the same version. `--withdraw` stops offering a public one.

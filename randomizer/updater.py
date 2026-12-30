@@ -8,6 +8,11 @@ it, keeping the player's data/ (ROM) and rando/ (seeds, saves, settings), then r
 
 PD_RANDO_UPDATE_FEED=<url> (a file:// JSON in the releases-API shape works)
 replaces the GitHub address, for testing an update without publishing one.
+
+Every release starts as a GitHub pre-release (release.py), which this check
+skips. Test updates (Ctrl+click on the version in the launcher, kept as a file
+in the player's data) offers those too, so a version can be tried through the
+real update before everyone gets it.
 """
 
 import hashlib
@@ -24,7 +29,7 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from .version import RELEASE
+from .version import RELEASE, build_commit
 
 REPO = "rayanisran/perfectdark-randomizer"
 API = os.environ.get("PD_RANDO_UPDATE_FEED") or f"https://api.github.com/repos/{REPO}/releases?per_page=30"
@@ -57,6 +62,8 @@ class Release:
     size: int
     sha_url: str      # the .sha256 next to it, or ""
     page: str         # the release's web page
+    commit: str = ""  # what it was built from
+    test: bool = False   # still a pre-release
 
 
 def _contexts():
@@ -152,12 +159,27 @@ def download(url, dest, size=0, progress=None, timeout=30):
     return digest.hexdigest()
 
 
-def latest(timeout=8):
-    """Newest published release with a package for this platform, or None."""
+TEST_FILE = "test-updates"   # in the seeds folder: this copy is offered pre-releases too
+
+
+def test_updates(rando, on=None):
+    """Whether this copy gets test versions; on=True/False changes it."""
+    f = Path(rando) / TEST_FILE
+    if on:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.touch()
+    elif on is not None:
+        f.unlink(missing_ok=True)
+    return f.exists()
+
+
+def latest(timeout=8, test=False):
+    """Newest release with a package for this platform, or None. Pre-releases
+    only count with test."""
     releases = json.loads(fetch(API, timeout))
     best = None
     for rel in releases:
-        if rel.get("draft") or rel.get("prerelease"):
+        if rel.get("draft") or rel.get("prerelease") and not test:
             continue
         num = release_number(rel.get("tag_name"))
         assets = {a["name"]: a for a in rel.get("assets", [])}
@@ -166,12 +188,21 @@ def latest(timeout=8):
             continue
         sha = assets.get(pkg["name"] + ".sha256")
         best = Release(rel["tag_name"], num, pkg["name"], pkg["browser_download_url"], pkg.get("size", 0),
-                       sha["browser_download_url"] if sha else "", rel.get("html_url") or PAGE)
+                       sha["browser_download_url"] if sha else "", rel.get("html_url") or PAGE,
+                       rel.get("target_commitish") or "", bool(rel.get("prerelease")))
     return best
 
 
-def is_newer(rel):
-    return rel is not None and rel.number > CURRENT
+def is_newer(rel, test=False):
+    """With test, another build of this same version counts too (a test version
+    that was fixed and put up again under its number)."""
+    if rel is None:
+        return False
+    if rel.number > CURRENT:
+        return True
+    mine = build_commit()
+    return bool(test and rel.number == CURRENT and mine and re.fullmatch(r"[0-9a-f]{40}", rel.commit)
+                and rel.commit != mine)
 
 
 def _safe_members(tar, dest):
