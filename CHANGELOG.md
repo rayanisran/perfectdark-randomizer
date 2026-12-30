@@ -12,8 +12,8 @@ Downloads are on the [releases page](https://github.com/rayanisran/perfectdark-r
 
 ## [r3.3](https://github.com/rayanisran/perfectdark-randomizer/releases/tag/r3.3) (2026-12-30)
 
-Race codes, saves and N64 base ROMs from r3.2 keep working. On the N64, the
-fixes below need the base ROM built again.
+Race codes and saves from r3.2 keep working. For an N64 ROM, build the base ROM
+again.
 
 - **"Picked up ..." could be missing (PC and N64).** The game drops messages when
   too many are waiting, for example after picking up a lot of guns, so an item
