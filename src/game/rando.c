@@ -158,6 +158,9 @@ static s32 s_numgive;
 static struct defaultobj *s_trackObj[MAX_TRACK];   /* this level's randomized pickups */
 static s16 s_trackItem[MAX_TRACK];
 static s32 s_numtrack;
+#define MAX_SAY 16
+static s16 s_say[MAX_SAY];   /* items found, their messages still to come (foundMessage) */
+static s32 s_numsay;
 
 static void droppedReset(void);
 /* seed difficulty byte: 0-2 Agent/SA/PA, 3 LTK, 4 DLTK (Perfect Dark mode on PA objects) */
@@ -2136,6 +2139,10 @@ static void giveCheck(const char *opt)
 	s32 chrnum = 0, list = 0, i, n = 0;
 	struct chrdata *chr;
 
+	if (g_Vars.tickmode == TICKMODE_CUTSCENE && (!getenv("PD_RANDO_GIVECUT") || s_numsay > 0)) {   /* messages are off in the intro: skip it */
+		g_CutsceneSkipRequested = true;
+		return;
+	}
 	sscanf(opt, "%x,%x", &chrnum, &list);
 	chr = chrFindByLiteralId(chrnum);
 	frames++;
@@ -2160,6 +2167,11 @@ static void giveCheck(const char *opt)
 		chr->chrpreset1 = pl->chr->chrnum;
 		chr->ailist = ailistFindById(list);
 		chr->aioffset = 0;
+	}
+	if (getenv("PD_RANDO_GIVEBUSY") && frames >= 60 && frames < 700 && frames % 15 == 0) {   /* as after picking up a pile of guns */
+		char busy[32];
+		snprintf(busy, sizeof(busy), "Other message %d.\n", frames);
+		hudmsgCreateWithFlags(busy, HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES);
 	}
 	if (frames == 1200) {
 		for (i = 0; i < s_numtrack; i++) {
@@ -2384,6 +2396,7 @@ void randoPatchSetup(s32 stagenum)
 	s_objchecks = 0;
 	droppedReset();
 	s_numtrack = 0;
+	s_numsay = 0;
 	s_kingLocked = 0;
 	s_kingdoor[0] = s_kingdoor[1] = NULL;
 	s_g5Backup = 0;
@@ -3084,6 +3097,68 @@ s32 randoNotThrown(struct defaultobj *obj)
 		&& obj->prop->parent->type == PROPTYPE_PLAYER;
 }
 
+/* "Picked up ...": the game drops a message when its list of 8 is full (a pile of
+ * guns and ammo fills it), and shows none in a cutscene. The one for an item you
+ * found waits until it can be shown, goes before the game's own waiting ones and
+ * stays a little longer. */
+#define HUDMSGFLAG_FOUND 0x40   /* (not one of the game's flags) */
+#define FOUND_SHOWN      180    /* 60ths of a second; the game's pickups: 80 */
+
+extern struct hudmessage *g_HudMessages;
+extern s32 g_NumHudMessages;
+extern u32 g_NextHudMessageId;
+
+static void foundMessage(s32 k)
+{
+	char text[64];
+	s32 i, id = g_NextHudMessageId;
+	struct hudmessage *mine = NULL, *first = NULL, *last = NULL;
+
+	for (i = 0; i < g_NumHudMessages; i++) {
+		struct hudmessage *msg = &g_HudMessages[i];
+
+		if (msg->state == HUDMSGSTATE_FREE) {
+			break;
+		}
+		if (msg->state == HUDMSGSTATE_QUEUED && msg->type == HUDMSGTYPE_DEFAULT && !(msg->flags & HUDMSGFLAG_FOUND)
+				&& (last == NULL || msg->id > last->id)) {
+			last = msg;
+		}
+	}
+	if (i == g_NumHudMessages) {
+		if (last == NULL) {
+			return;   /* full of others: try again next time */
+		}
+		last->state = HUDMSGSTATE_FREE;
+	}
+
+	snprintf(text, sizeof(text), "Picked up %s.\n", s_items[k].name);
+	hudmsgCreateWithFlags(text, HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES | HUDMSGFLAG_FOUND);
+
+	for (i = 0; i < g_NumHudMessages; i++) {
+		struct hudmessage *msg = &g_HudMessages[i];
+
+		if (msg->state == HUDMSGSTATE_QUEUED && msg->type == HUDMSGTYPE_DEFAULT) {
+			if (msg->id == id) {
+				mine = msg;
+			} else if (!(msg->flags & HUDMSGFLAG_FOUND) && (first == NULL || msg->id < first->id)) {
+				first = msg;
+			}
+		}
+	}
+	if (mine) {
+		mine->showduration = TICKS(FOUND_SHOWN);
+		if (first) {   /* they're shown in the order of their ids */
+			mine->id = first->id;
+			first->id = id;
+		}
+		s_numsay--;
+		for (i = 0; i < s_numsay; i++) {
+			s_say[i] = s_say[i + 1];
+		}
+	}
+}
+
 s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 {
 	s32 i;
@@ -3116,6 +3191,10 @@ s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg)
 						s_items[k].name, runSeconds());
 			} else if (s_items[k].objtype == OBJTYPE_SHIELD) {
 				runLog("    picked up #%d on %s again (respawned armor)", k, s_visit >= 0 ? s_stagenames[s_visit] : "?");
+			}
+			if (!wasfound && s_numsay < MAX_SAY) {
+				s_say[s_numsay++] = k;   /* shown by randoTick */
+				return 1;
 			}
 			if (showhudmsg) {
 				static char text[64];
@@ -3226,6 +3305,10 @@ void randoTick(void)
 		}
 	}
 #endif
+	if (s_numsay > 0 && g_Vars.lvupdate240 > 0 && g_Vars.tickmode != TICKMODE_CUTSCENE && g_Vars.currentplayer
+			&& !g_Vars.currentplayer->isdead) {
+		foundMessage(s_say[0]);
+	}
 	if (s_givePending && g_Vars.lvupdate240 > 0 && g_Vars.currentplayer && !g_Vars.normmplayerisrunning) {
 		giveOwnItems();
 	}
@@ -3284,12 +3367,19 @@ void randoTick(void)
 		}
 	}
 	{
-		/* test: PD_RANDO_TESTPICKUP=n collects tracked pickup n ~2 s into play */
+		/* test: PD_RANDO_TESTPICKUP=n collects tracked pickup n ~2 s into play; n+4: and the next 3 with it */
 		static s32 frames;
 		const char *t = getenv("PD_RANDO_TESTPICKUP");
+		if (t && strchr(t, '+') && g_Vars.tickmode == TICKMODE_CUTSCENE) {
+			g_CutsceneSkipRequested = true;
+			t = NULL;
+		}
 		if (t && s_numtrack > 0 && g_Vars.lvupdate240 > 0 && ++frames == 120) {
-			s32 n = atoi(t) % s_numtrack;
-			if (s_trackObj[n] && s_trackObj[n]->prop) {
+			s32 n = atoi(t) % s_numtrack, more = strchr(t, '+') ? atoi(strchr(t, '+') + 1) : 1;
+			for (; more > 0; more--, n = (n + 1) % s_numtrack) {
+				if (!s_trackObj[n] || !s_trackObj[n]->prop) {
+					continue;
+				}
 				struct prop *prop = s_trackObj[n]->prop;   /* a crate clears obj->prop when collected */
 				s32 op = propPickupByPlayer(prop, true);
 				propExecuteTickOperation(prop, op);
@@ -3324,7 +3414,7 @@ void randoTick(void)
 				}
 			}
 		}
-		if (t && frames == 360) {   /* the game kept running 4 s after the pickup: quit so the log is flushed */
+		if (t && frames == (strchr(t, '+') ? 1300 : 360)) {   /* the game kept running 4 s after the pickup: quit so the log is flushed */
 			RLOG("test pickup: still running, quitting");
 			exit(0);
 		}
