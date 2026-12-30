@@ -100,7 +100,7 @@ index 1c49016..2e0856b 100644
  		// Render attached props (eg. held guns and attached mines/knives/bolts)
  		child = prop->child;
 diff --git a/src/game/chraicommands.c b/src/game/chraicommands.c
-index 49e55c0..5b69e72 100644
+index 49e55c0..ecadd54 100644
 --- a/src/game/chraicommands.c
 +++ b/src/game/chraicommands.c
 @@ -11,6 +11,7 @@
@@ -120,7 +120,16 @@ index 49e55c0..5b69e72 100644
  					pass = true;
  				}
  			}
-@@ -5376,7 +5377,7 @@ bool aiIfChrAmmoQuantityLessThan(void)
+@@ -2344,6 +2345,8 @@ bool aiGiveObjectToChr(void)
+ 				propReparent(obj->prop, chr->prop);
+ 			}
+ 		}
++	} else if (chr && chr->prop && chr->prop->type == PROPTYPE_PLAYER) {
++		randoGivesNothing(cmd[2]);   /* the randomizer item that was here is found already */
+ 	}
+ 
+ 	g_Vars.aioffset += 4;
+@@ -5376,7 +5379,7 @@ bool aiIfChrAmmoQuantityLessThan(void)
  		u32 playernum = playermgrGetPlayerNumByProp(chr->prop);
  		setCurrentPlayerNum(playernum);
  

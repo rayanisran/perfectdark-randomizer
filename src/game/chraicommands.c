@@ -2349,6 +2349,8 @@ bool aiGiveObjectToChr(void)
 				propReparent(obj->prop, chr->prop);
 			}
 		}
+	} else if (chr && chr->prop && chr->prop->type == PROPTYPE_PLAYER) {
+		randoGivesNothing(cmd[2]);   /* the randomizer item that was here is found already */
 	}
 
 	g_Vars.aioffset += 4;

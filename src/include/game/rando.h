@@ -24,6 +24,7 @@ s32 randoJpAutoAim(void);
 s32 randoBestTime(s32 stageindex, s32 difficulty);
 struct defaultobj;
 s32 randoOnPickup(struct defaultobj *obj, s32 showhudmsg);
+void randoGivesNothing(s32 tagnum);
 s32 randoWants(struct defaultobj *obj);
 s32 randoNotThrown(struct defaultobj *obj);
 s32 randoScriptAmmo(s32 ammotype, s32 have);

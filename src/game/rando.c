@@ -161,6 +161,12 @@ static s32 s_numtrack;
 #define MAX_SAY 16
 static s16 s_say[MAX_SAY];   /* items found, their messages still to come (foundMessage) */
 static s32 s_numsay;
+#define SAY_NOTHING 0x2000   /* instead of an item: this character never had one here */
+#define SAY_AGAIN 0x4000   /* with the item: found before, the character who had it hands over nothing */
+#define MAX_GIVETAG 16
+static s16 s_giveTag[MAX_GIVETAG];   /* the scripts' tags for shuffled items they hand over, */
+static s16 s_giveTagItem[MAX_GIVETAG];   /* and which items */
+static s32 s_numgivetag;
 
 static void droppedReset(void);
 /* seed difficulty byte: 0-2 Agent/SA/PA, 3 LTK, 4 DLTK (Perfect Dark mode on PA objects) */
@@ -1196,6 +1202,7 @@ static u32 makeItem(u32 *dst, const struct randoitem *it, const struct defaultob
 #define AICMD_THROWNON       0x005f   /* if weapon X is on object Y: 5 bytes */
 #define AICMD_HUDMSG         0x00cb   /* 5 bytes */
 #define TEXT_RECEIVED_AR34   0x2615   /* L_LEE_021 */
+#define CHRNUM_ELVIS 0x00   /* on Attack Ship, Crash Site and Deep Sea */
 #define AILIST_CRASHSITE_ELVIS 0x0404   /* func0404_elvis: hands over the proximity mines */
 #define MAX_SCRIPT_SPOTS     16
 
@@ -1322,7 +1329,7 @@ static void retagCommand(u8 *cmd, s32 type, void *vctx)
 		ctx->patched++;
 	}
 	/* Attack Ship: Elvis hands over what took the AR34's place, its own message is enough */
-	if (ctx->stagenum == STAGE_ATTACKSHIP && ctx->n > 0 && type == AICMD_HUDMSG
+	if (ctx->stagenum == STAGE_ATTACKSHIP && type == AICMD_HUDMSG
 			&& ((cmd[3] << 8) | cmd[4]) == TEXT_RECEIVED_AR34) {
 		cmd[0] = AICMD_THROWNON >> 8;
 		cmd[1] = AICMD_THROWNON & 0xff;
@@ -1524,6 +1531,10 @@ static void patchItems(s32 stagenum)
 			scr[nscript].newtag = (u8)nt;
 			scr[nscript].carried = (gives[tagOf[i]] & 2) != 0;
 			scr[nscript].hidden = (gives[tagOf[i]] & 4) != 0;
+			if (scr[nscript].carried && s_numgivetag < MAX_GIVETAG) {
+				s_giveTag[s_numgivetag] = nt;
+				s_giveTagItem[s_numgivetag++] = placeOf[i];
+			}
 			nscript++;
 		}
 		/* Rescue: lab coat 1's place shuffled -> the other four go, the random disables are off */
@@ -1758,7 +1769,7 @@ static void patchItems(s32 stagenum)
 	RLOG("stage 0x%02x: %d items placed (%d in new spots), %d own items moved out, %d hidden copies, %d tags/renames followed",
 		stagenum, placed, nnew, excluded, nappend, retargeted);
 
-	if (nscript > 0 || rescueCoats || nmoved > 0 || stagenum == STAGE_CRASHSITE) {
+	if (nscript > 0 || rescueCoats || nmoved > 0 || stagenum == STAGE_CRASHSITE || stagenum == STAGE_ATTACKSHIP) {
 		struct retagctx ctx;
 
 		ctx.s = scr;
@@ -2397,6 +2408,7 @@ void randoPatchSetup(s32 stagenum)
 	droppedReset();
 	s_numtrack = 0;
 	s_numsay = 0;
+	s_numgivetag = 0;
 	s_kingLocked = 0;
 	s_kingdoor[0] = s_kingdoor[1] = NULL;
 	s_g5Backup = 0;
@@ -3132,7 +3144,11 @@ static void foundMessage(s32 k)
 		last->state = HUDMSGSTATE_FREE;
 	}
 
-	snprintf(text, sizeof(text), "Picked up %s.\n", s_items[k].name);
+	if (k == SAY_NOTHING) {
+		snprintf(text, sizeof(text), "Elvis has nothing for you.\n");
+	} else {
+		snprintf(text, sizeof(text), k & SAY_AGAIN ? "Already found: %s.\n" : "Picked up %s.\n", s_items[k & ~SAY_AGAIN].name);
+	}
 	hudmsgCreateWithFlags(text, HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES | HUDMSGFLAG_FOUND);
 
 	for (i = 0; i < g_NumHudMessages; i++) {
@@ -3156,6 +3172,28 @@ static void foundMessage(s32 k)
 		for (i = 0; i < s_numsay; i++) {
 			s_say[i] = s_say[i + 1];
 		}
+	}
+}
+
+/* aiGiveObjectToChr, to the player: there's no such object. You found what this
+ * character had on an earlier visit: say so, the script talks as if you got it. */
+void randoGivesNothing(s32 tagnum)
+{
+	s32 i;
+
+	if (!s_seedLoaded || g_Vars.normmplayerisrunning) {
+		return;
+	}
+	for (i = 0; i < s_numgivetag; i++) {
+		if (s_giveTag[i] == tagnum && found(s_giveTagItem[i]) && s_numsay < MAX_SAY) {
+			s_say[s_numsay++] = s_giveTagItem[i] | SAY_AGAIN;
+			return;
+		}
+	}
+	/* the shuffle left his place empty ("anywhere") */
+	if ((g_Vars.stagenum == STAGE_ATTACKSHIP || g_Vars.stagenum == STAGE_CRASHSITE || g_Vars.stagenum == STAGE_DEEPSEA)
+			&& g_Vars.chrdata && g_Vars.chrdata->chrnum == CHRNUM_ELVIS && s_numsay < MAX_SAY) {
+		s_say[s_numsay++] = SAY_NOTHING;
 	}
 }
 
