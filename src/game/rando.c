@@ -1514,6 +1514,11 @@ static void patchItems(s32 stagenum)
 			gives[VILLA_GUN1] |= 4;
 		}
 		for (i = 0; i < n && nscript < MAX_SCRIPT_SPOTS; i++) {
+			if (placeOf[i] >= 0 && placeOf[i] == homeAt[i] && tagOf[i] >= 0 && tagOf[i] <= 255 && (gives[tagOf[i]] & 2)
+					&& s_numgivetag < MAX_GIVETAG) {   /* his own item, still in its place */
+				s_giveTag[s_numgivetag] = tagOf[i];
+				s_giveTagItem[s_numgivetag++] = placeOf[i];
+			}
 			if (placeOf[i] < 0 || tagOf[i] < 0 || tagOf[i] > 255 || !gives[tagOf[i]]
 					|| (placeOf[i] == homeAt[i] && !(gives[tagOf[i]] & 4))) {
 				continue;
