@@ -18,7 +18,9 @@ the same commit. Each package goes up with its .sha256, which the launcher's
 update check needs.
 
 --withdraw makes a public version a pre-release again: nobody else is offered
-it. Players who already have it keep it until a higher version comes out.
+it, and launchers that already have it go back to the version before by
+themselves the next time they open (from the first version that knows this:
+updater.py). --publish puts it back.
 
 Needs the GitHub CLI logged in to the repo's account (`gh auth login`, or
 GH_TOKEN set), and the package built first (randomizer/package.py).
@@ -34,6 +36,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 
+from .updater import WITHDRAWN
 from .version import RELEASE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,7 +58,7 @@ def gh(*args):
 
 def release(tag):
     """The release on GitHub, or None."""
-    r = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", "isPrerelease,targetCommitish,assets"],
+    r = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", "name,isPrerelease,targetCommitish,assets"],
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     if r.returncode == 0:
         return json.loads(r.stdout)
@@ -104,6 +107,8 @@ def upload(tag, platform, replace, dry):
     rel = release(tag)
     if rel and not rel["isPrerelease"]:
         raise SystemExit(f"{tag} is already public and its files don't change: raise RELEASE in version.py")
+    if rel and rel["name"].endswith(WITHDRAWN):   # players still on it have to be able to go back
+        raise SystemExit(f"{tag} was withdrawn: fix it as the next version (RELEASE in version.py)")
     other = rel and rel["targetCommitish"] != head
     if other and not replace:
         raise SystemExit(f"the test version {tag} on GitHub is {rel['targetCommitish'][:8]}, this checkout is {head[:8]}: "
@@ -138,16 +143,16 @@ def publish(tag, dry):
         raise SystemExit(f"nobody has downloaded {tag} yet, so nobody has tried it")
     print(f"{tag} ({rel['targetCommitish'][:8]}) goes to everyone")
     if not dry:
-        gh("release", "edit", tag, "--prerelease=false", "--latest")
+        gh("release", "edit", tag, "--prerelease=false", "--latest", "--title", f"{NAME} {tag}")
 
 
 def withdraw(tag, dry):
     rel = release(tag)
     if rel is None or rel["isPrerelease"]:
         raise SystemExit(f"{tag} isn't public")
-    print(f"{tag} is no longer offered to anyone without test updates")
+    print(f"{tag} is no longer offered, and launchers that have it go back to the version before")
     if not dry:
-        gh("release", "edit", tag, "--prerelease")
+        gh("release", "edit", tag, "--prerelease", "--title", f"{NAME} {tag} {WITHDRAWN}")
 
 
 def main():
@@ -155,7 +160,7 @@ def main():
     what = ap.add_mutually_exclusive_group(required=True)
     what.add_argument("--platform", choices=sorted(SUFFIX), help="upload this package as a test version")
     what.add_argument("--publish", action="store_true", help="make the tested version public")
-    what.add_argument("--withdraw", action="store_true", help="stop offering a public version")
+    what.add_argument("--withdraw", action="store_true", help="pull a public version: players go back to the one before")
     ap.add_argument("--replace", action="store_true", help="with --platform: take down an older build of this test version")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()

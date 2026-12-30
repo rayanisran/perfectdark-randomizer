@@ -13,6 +13,10 @@ Every release starts as a GitHub pre-release (release.py), which this check
 skips. Test updates (Ctrl+click on the version in the launcher, kept as a file
 in the player's data) offers those too, so a version can be tried through the
 real update before everyone gets it.
+
+A release pulled with release.py --withdraw has WITHDRAWN in its title. A
+launcher of that version replaces itself with the newest one still up, which
+usually is the one before.
 """
 
 import hashlib
@@ -64,6 +68,7 @@ class Release:
     page: str         # the release's web page
     commit: str = ""  # what it was built from
     test: bool = False   # still a pre-release
+    forced: bool = False   # this copy's own version was withdrawn: go to this one
 
 
 def _contexts():
@@ -159,6 +164,7 @@ def download(url, dest, size=0, progress=None, timeout=30):
     return digest.hexdigest()
 
 
+WITHDRAWN = "(withdrawn)"    # ends a pulled release's title
 TEST_FILE = "test-updates"   # in the seeds folder: this copy is offered pre-releases too
 
 
@@ -175,21 +181,24 @@ def test_updates(rando, on=None):
 
 def latest(timeout=8, test=False):
     """Newest release with a package for this platform, or None. Pre-releases
-    only count with test."""
+    only count with test, withdrawn ones never."""
     releases = json.loads(fetch(API, timeout))
     best = None
+    pulled = [release_number(r.get("tag_name")) for r in releases if (r.get("name") or "").endswith(WITHDRAWN)]
     for rel in releases:
         if rel.get("draft") or rel.get("prerelease") and not test:
             continue
         num = release_number(rel.get("tag_name"))
         assets = {a["name"]: a for a in rel.get("assets", [])}
         pkg = next((a for name, a in assets.items() if name.endswith(package_suffix())), None)
-        if num is None or pkg is None or (best and best.number >= num):
+        if num is None or num in pulled or pkg is None or (best and best.number >= num):
             continue
         sha = assets.get(pkg["name"] + ".sha256")
         best = Release(rel["tag_name"], num, pkg["name"], pkg["browser_download_url"], pkg.get("size", 0),
                        sha["browser_download_url"] if sha else "", rel.get("html_url") or PAGE,
                        rel.get("target_commitish") or "", bool(rel.get("prerelease")))
+    if best and CURRENT in pulled:
+        best.forced = True
     return best
 
 

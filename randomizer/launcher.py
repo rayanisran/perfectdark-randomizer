@@ -21,7 +21,7 @@ from tkinter import font as tkfont
 from tkinter import filedialog, messagebox, ttk
 
 from . import generate as gen
-from . import n64rom
+from . import bugreport, n64rom
 from . import stats as runstats
 from . import updater
 from .version import RELEASE
@@ -556,10 +556,39 @@ class Launcher(tk.Tk):
         style.map("Update.TButton", foreground=[("!disabled", ALERT)])
         self.update_button = ttk.Button(row, text="Check for updates", command=self.check_updates)
         self.update_button.grid(row=0, column=1)
+        report = ttk.Frame(self)
+        report.grid(row=5, column=0, sticky="w", padx=8, pady=(0, 6))
+        ttk.Button(report, text="Report a bug", command=self.report_bug).grid(row=0, column=0, padx=(0, 6))
+        self.report_text = tk.StringVar()
+        ttk.Label(report, textvariable=self.report_text, foreground=NOTE).grid(row=0, column=1)
         self.update_release = None
         self.update_busy = False
         self.check_updates(quiet=True)
         self.watch_game()
+
+    def report_bug(self):
+        """One file with the version, seed, settings, run log and any crash,
+        copied to the clipboard."""
+        log = None
+        seed_path = self.rando / "seed.bin"
+        try:
+            flags, lo, hi = struct.unpack_from("<III", seed_path.read_bytes(), 8)
+            log = self.rando / f"log-{hi:08x}{lo:08x}-{flags:x}.txt"
+        except (OSError, struct.error):   # no seed, or a damaged one
+            pass
+        try:
+            path = bugreport.write(self.rando, APP_TITLE, self.status.get(), log, self.root / "pd.crash.log")
+        except OSError as e:
+            messagebox.showerror(APP_TITLE, f"The bug report couldn't be saved: {e}")
+            return
+        if os.name == "nt":
+            copied = bugreport.copy_file(path)
+        else:
+            self.clipboard_clear()
+            self.clipboard_append(path.read_text(encoding="utf-8"))
+            copied = True
+        self.report_text.set("Bug report copied" if copied else "Bug report saved")
+        bugreport.show(path)
 
     def version_text(self):
         return f"Version {RELEASE}" + (" (test updates)" if updater.test_updates(self.rando) else "")
@@ -655,6 +684,9 @@ class Launcher(tk.Tk):
             if err is not None:
                 self.update_text.set(self.version_text() if quiet else
                                      f"{self.version_text()}: couldn't reach GitHub to check")
+            elif rel is not None and rel.forced and getattr(sys, "frozen", False) and not self.game_running():
+                self.update_release = rel   # this version was withdrawn: no click needed
+                self.get_update()
             elif updater.is_newer(rel, test):
                 self.update_release = rel
                 self.update_text.set(f"New {'test version' if rel.test else 'update'} available: {rel.tag}")
@@ -676,7 +708,8 @@ class Launcher(tk.Tk):
             return
         if self.game_running():
             return   # the button is greyed out while the game runs (watch_game)
-        bar = ProgressWindow(self, f"Updating to {rel.tag}")
+        back = rel.number < updater.CURRENT
+        bar = ProgressWindow(self, f"{'Going back' if back else 'Updating'} to {rel.tag}")
         progress = [0.0]
 
         def done(staged, err):

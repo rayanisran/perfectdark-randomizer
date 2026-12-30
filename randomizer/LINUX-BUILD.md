@@ -33,4 +33,5 @@ python -m randomizer.release --publish      # same files, now for everyone
 ```
 
 If it isn't, fix it, build again and add `--replace`: the test launchers offer
-the new build of the same version. `--withdraw` stops offering a public one.
+the new build of the same version. `--withdraw` pulls a public
+version: launchers that have it go back to the one before by themselves.
