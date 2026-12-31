@@ -849,6 +849,7 @@ s32 inputReadController(s32 idx, OSContPad *npad)
 	}
 
 	if (!pads[idx]) {
+		inputMirror(idx, npad);   // no controller: the keyboard's left and right
 		return 0;
 	}
 
