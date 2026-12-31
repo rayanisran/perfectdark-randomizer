@@ -161,6 +161,17 @@ static s32 s_numtrack;
 #define MAX_SAY 16
 static s16 s_say[MAX_SAY];   /* items found, their messages still to come (foundMessage) */
 static s32 s_numsay;
+extern struct hudmessage *g_HudMessages;
+extern s32 g_NumHudMessages;
+extern u32 g_NextHudMessageId;
+static s32 s_sayId = -1, s_sayItem;   /* the last one sent, until it's on screen */
+
+/* "Announce carried items when a level starts": shown one at a time once play
+ * starts. All at once they fill the game's message list, and the intro's
+ * subtitles and the last announcements are dropped. */
+#define MAX_ANNOUNCE 24
+static char s_announce[MAX_ANNOUNCE][56];
+static s32 s_numannounce, s_nextannounce;
 #define SAY_NOTHING 0x2000   /* instead of an item: this character never had one here */
 #define SAY_AGAIN 0x4000   /* with the item: found before, the character who had it hands over nothing */
 #define MAX_GIVETAG 16
@@ -2413,6 +2424,8 @@ void randoPatchSetup(s32 stagenum)
 	droppedReset();
 	s_numtrack = 0;
 	s_numsay = 0;
+	s_sayId = -1;
+	s_numannounce = s_nextannounce = 0;
 	s_numgivetag = 0;
 	s_kingLocked = 0;
 	s_kingdoor[0] = s_kingdoor[1] = NULL;
@@ -2507,6 +2520,42 @@ void randoStageStarted(s32 stagenum)
 	}
 }
 
+static void announce(const char *text)
+{
+	s32 i, j;
+
+	for (i = 0; i < s_numannounce; i++) {   /* two of the same gun: once */
+		for (j = 0; j < (s32)sizeof(s_announce[0]) - 1 && text[j] && s_announce[i][j] == text[j]; j++);
+		if (j == sizeof(s_announce[0]) - 1 || s_announce[i][j] == text[j]) {
+			return;
+		}
+	}
+	if (s_numannounce < MAX_ANNOUNCE) {
+		for (j = 0; j < (s32)sizeof(s_announce[0]) - 1 && text[j]; j++) {
+			s_announce[s_numannounce][j] = text[j];
+		}
+		s_announce[s_numannounce++][j] = '\0';
+	}
+}
+
+static void announceTick(void)
+{
+	s32 i;
+
+	for (i = 0; i < g_NumHudMessages; i++) {
+		if (g_HudMessages[i].state != HUDMSGSTATE_FREE && g_HudMessages[i].type == HUDMSGTYPE_DEFAULT) {
+			return;   /* the one before */
+		}
+	}
+	hudmsgCreateWithFlags(s_announce[s_nextannounce], HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES);
+	for (i = 0; i < g_NumHudMessages; i++) {
+		if (g_HudMessages[i].state != HUDMSGSTATE_FREE && g_HudMessages[i].type == HUDMSGTYPE_DEFAULT) {
+			s_nextannounce++;   /* (else the list is full: again next time) */
+			return;
+		}
+	}
+}
+
 /* Your own level's items you found elsewhere: their real objects (tags and
  * all, so objectives count them) are handed over once play runs. */
 static void giveOwnItems(void)
@@ -2526,11 +2575,13 @@ static void giveOwnItems(void)
 			s32 cutscene = g_Vars.in_cutscene, op;
 
 			if (s_seedflags & SETTING_SHOW_HANDOVER) {   /* "Announce carried items when a level starts" */
-				char *text = invGetPickupTextByObj(obj);
+				char *text = invGetPickupTextByObj(obj), buffer[100] = "";
 				if (!text && obj->type == OBJTYPE_WEAPON) {
-					currentPlayerQueuePickupWeaponHudmsg(((struct weaponobj *)obj)->weaponnum, false);
-				} else if (text) {
-					hudmsgCreateWithFlags(text, HUDMSGTYPE_DEFAULT, HUDMSGFLAG_ONLYIFALIVE | HUDMSGFLAG_ALLOWDUPES);
+					weaponGetPickupText(buffer, ((struct weaponobj *)obj)->weaponnum, false);
+					text = buffer;
+				}
+				if (text) {
+					announce(text);
 				}
 			}
 			if (prop->parent) {
@@ -2566,6 +2617,14 @@ static void giveOwnItems(void)
 
 	for (i = 0; i < ARRAYCOUNT(ammo); i++) {
 		g_Vars.currentplayer->ammoheldarr[i] = ammo[i];
+	}
+
+	for (i = 0; i < s_numitems && (s_seedflags & SETTING_SHOW_HANDOVER); i++) {   /* (a gadget, not handed over: itemGadget) */
+		if (s_items[i].homestage == g_Vars.stagenum && s_items[i].modelnum == MODEL_TARGETAMP && found(i)) {
+			char text[64];
+			snprintf(text, sizeof(text), "Picked up %s.\n", s_items[i].name);
+			announce(text);
+		}
 	}
 
 	RLOG("handed over %d of this level's own items found elsewhere", s_numgive);
@@ -3114,16 +3173,35 @@ s32 randoNotThrown(struct defaultobj *obj)
 		&& obj->prop->parent->type == PROPTYPE_PLAYER;
 }
 
+/* An "Objective completed" takes the place of a waiting message when the list is
+ * full: if that was the one for an item you found, it's sent again. */
+static void sayTick(void)
+{
+	s32 i;
+
+	for (i = 0; i < g_NumHudMessages; i++) {
+		if (g_HudMessages[i].state != HUDMSGSTATE_FREE && g_HudMessages[i].id == s_sayId) {
+			if (g_HudMessages[i].state != HUDMSGSTATE_QUEUED) {
+				s_sayId = -1;   /* on screen */
+			}
+			return;
+		}
+	}
+	s_sayId = -1;
+	if (s_numsay < MAX_SAY) {
+		for (i = s_numsay++; i > 0; i--) {
+			s_say[i] = s_say[i - 1];
+		}
+		s_say[0] = s_sayItem;
+	}
+}
+
 /* "Picked up ...": the game drops a message when its list of 8 is full (a pile of
  * guns and ammo fills it), and shows none in a cutscene. The one for an item you
  * found waits until it can be shown, goes before the game's own waiting ones and
  * stays a little longer. */
 #define HUDMSGFLAG_FOUND 0x40   /* (not one of the game's flags) */
 #define FOUND_SHOWN      180    /* 60ths of a second; the game's pickups: 80 */
-
-extern struct hudmessage *g_HudMessages;
-extern s32 g_NumHudMessages;
-extern u32 g_NextHudMessageId;
 
 static void foundMessage(s32 k)
 {
@@ -3169,10 +3247,12 @@ static void foundMessage(s32 k)
 	}
 	if (mine) {
 		mine->showduration = TICKS(FOUND_SHOWN);
+		s_sayItem = k;
 		if (first) {   /* they're shown in the order of their ids */
 			mine->id = first->id;
 			first->id = id;
 		}
+		s_sayId = mine->id;
 		s_numsay--;
 		for (i = 0; i < s_numsay; i++) {
 			s_say[i] = s_say[i + 1];
@@ -3348,7 +3428,14 @@ void randoTick(void)
 		}
 	}
 #endif
-	if (s_numsay > 0 && g_Vars.lvupdate240 > 0 && g_Vars.tickmode != TICKMODE_CUTSCENE && g_Vars.currentplayer
+	if (s_sayId >= 0 && g_Vars.lvupdate240 > 0) {
+		sayTick();
+	}
+	if (s_nextannounce < s_numannounce && s_numsay == 0 && s_sayId < 0 && g_Vars.lvupdate240 > 0
+			&& g_Vars.tickmode != TICKMODE_CUTSCENE && g_Vars.currentplayer && !g_Vars.currentplayer->isdead) {
+		announceTick();
+	}
+	if (s_numsay > 0 && s_sayId < 0 && g_Vars.lvupdate240 > 0 && g_Vars.tickmode != TICKMODE_CUTSCENE && g_Vars.currentplayer
 			&& !g_Vars.currentplayer->isdead) {
 		foundMessage(s_say[0]);
 	}
