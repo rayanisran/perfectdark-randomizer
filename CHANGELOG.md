@@ -24,6 +24,13 @@ again.
   he says "take this" even when you found his item on an earlier visit, or when
   the seed gave him none (often with items anywhere). The game now says which of
   the two it is. On Attack Ship it used to say you received an AR34.
+- **Mirror mode (PC):** without a controller plugged in, the keyboard's left and
+  right went the wrong way on screen.
+- **Announce carried items (PC and N64)** shows them one at a time, once the intro
+  is over. Before, one could be missing in Chicago, and so could a line of the
+  intro's subtitles.
+- **Guards carrying an item** look the same on the N64: the option now says
+  *(PC only)*.
 - *Report a bug* saves the version, seed, settings and logs in one file, in the
   *bug reports* folder, and copies it, ready to paste.
 - If a version turns out to be broken and is withdrawn, the launcher goes back

@@ -517,7 +517,7 @@ class Launcher(tk.Tk):
             row=0, column=0, columnspan=3, sticky="w", padx=8)
         ttk.Checkbutton(box, text="Announce carried items when a level starts", variable=self.handover).grid(
             row=1, column=0, columnspan=3, sticky="w", padx=8)
-        ttk.Label(box, text="Guards carrying an item").grid(row=2, column=0, sticky="w", padx=8, pady=(0, 4))
+        ttk.Label(box, text="Guards carrying an item (PC only)").grid(row=2, column=0, sticky="w", padx=8, pady=(0, 4))
         for i, key in enumerate(gen.CARRIERS):
             ttk.Radiobutton(box, text=gen.CARRIER_LABELS[key], value=key, variable=self.carriers).grid(
                 row=2, column=1 + i, sticky="w", padx=(0, 8))
@@ -895,8 +895,8 @@ class Launcher(tk.Tk):
             self.config(cursor="")
         self.save_prefs(n64_base=str(base))
         messagebox.showinfo(APP_TITLE, f"Saved {out}\n\nIt needs an "
-                                       "Expansion Pak, and the save type set to EEPROM 16K. Items don't glow and "
-                                       "levels aren't mirrored on the N64.")
+                                       "Expansion Pak, and the save type set to EEPROM 16K. Items don't glow, "
+                                       "guards aren't greyer and levels aren't mirrored on the N64.")
 
     def open_n64_settings(self):
         """The options a new agent starts with on the N64 (rando.c randoDefaultSettings)."""

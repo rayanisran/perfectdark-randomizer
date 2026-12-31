@@ -75,7 +75,7 @@ code.
 | **Mirror mode** (PC only) | Off / 50% of levels / Every level | Flips the world left to right. |
 | **Keys and gadgets glow gold** (PC only) | on / off | Items still to find glow until you pick them up. |
 | **Announce carried items** | on / off | When a level starts, tells you which items it hands you. |
-| **Guards carrying an item** | Slightly greyer / Look the same | Whether a guard holding an item looks a little different. |
+| **Guards carrying an item** (PC only) | Slightly greyer / Look the same | Whether a guard holding an item looks a little different. |
 | **Display seed timer in game** | on / off | A run timer in the corner. Stops and turns green when the run is won. |
 
 **Stats** (Current seed): run time, deaths, items found, levels beaten, the
@@ -132,8 +132,8 @@ compiled in, so it plays like the cartridge.
   pause menu. **A**: next page, **B**: previous page, **L**: close.
 - **N64 Controller Settings...** in the launcher sets the options every new
   agent starts with. Mission time and cutscene subtitles are always on.
-- Items don't glow and levels aren't mirrored on the N64. Everything else is
-  the same, race codes included.
+- Items don't glow, guards carrying an item aren't greyer and levels aren't
+  mirrored on the N64. Everything else is the same, race codes included.
 
 Building it needs Linux or WSL. Once, the base ROM from your own ROM (about
 1.5 GB of disk space):
