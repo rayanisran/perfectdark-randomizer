@@ -558,15 +558,15 @@ class Launcher(tk.Tk):
         self.update_button.grid(row=0, column=1)
         report = ttk.Frame(self)
         report.grid(row=5, column=0, sticky="w", padx=8, pady=(0, 6))
-        ttk.Button(report, text="Report a bug", command=self.report_bug).grid(row=0, column=0, padx=(0, 6))
+        ttk.Button(report, text="Dump log", command=self.dump_log).grid(row=0, column=0, padx=(0, 6))
         self.report_text = tk.StringVar()
-        ttk.Label(report, textvariable=self.report_text, foreground=NOTE).grid(row=0, column=1)
+        ttk.Label(report, textvariable=self.report_text, foreground=NOTE, wraplength=WRAP - 90, justify="left").grid(row=0, column=1)
         self.update_release = None
         self.update_busy = False
         self.check_updates(quiet=True)
         self.watch_game()
 
-    def report_bug(self):
+    def dump_log(self):
         """One file with the version, seed, settings, run log and any crash,
         copied to the clipboard."""
         log = None
@@ -579,15 +579,14 @@ class Launcher(tk.Tk):
         try:
             path = bugreport.write(self.root / bugreport.FOLDER, APP_TITLE, self.status.get(), log, self.root / "pd.crash.log")
         except OSError as e:
-            messagebox.showerror(APP_TITLE, f"The bug report couldn't be saved: {e}")
+            messagebox.showerror(APP_TITLE, f"The log couldn't be saved: {e}")
             return
         if os.name == "nt":
-            copied = bugreport.copy_file(path)
+            bugreport.copy_file(path)
         else:
             self.clipboard_clear()
             self.clipboard_append(path.read_text(encoding="utf-8"))
-            copied = True
-        self.report_text.set(f'{"Copied and saved" if copied else "Saved"} in "{bugreport.FOLDER}"')
+        self.report_text.set(f"Saved to {path.resolve()}")
 
     def version_text(self):
         return f"Version {RELEASE}" + (" (test updates)" if updater.test_updates(self.rando) else "")

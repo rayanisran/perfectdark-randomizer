@@ -1,4 +1,4 @@
-"""The launcher's "Report a bug": one text file with what a report needs, and
+"""The launcher's "Dump log": one text file with what a report needs, and
 that file on the clipboard, ready to paste into a chat or an e-mail."""
 
 import platform
