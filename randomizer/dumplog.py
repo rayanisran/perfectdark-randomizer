@@ -1,4 +1,4 @@
-"""The launcher's "Dump log": one text file with what a report needs, and
+"""The launcher's "Dump log": one text file with what helps to find a problem, and
 that file on the clipboard, ready to paste into a chat or an e-mail."""
 
 import platform
@@ -8,7 +8,7 @@ from pathlib import Path
 from .version import RELEASE, build_commit
 
 LOG_LINES = 300
-FOLDER = "bug reports"   # next to the launcher
+FOLDER = "logs"   # next to the launcher
 
 
 def _tail(path, lines=LOG_LINES):
@@ -19,9 +19,9 @@ def _tail(path, lines=LOG_LINES):
 
 
 def write(folder, title, status, log=None, crash=None):
-    """Make the report and return its path. No account name in it: the home
+    """Make the file and return its path. No account name in it: the home
     folder is written as ~."""
-    parts = [f"{title} bug report", time.strftime("%Y-%m-%d %H:%M"),
+    parts = [f"{title} log", time.strftime("%Y-%m-%d %H:%M"),
              f"Version {RELEASE} ({build_commit()[:8] or 'from source'}), {platform.system()} {platform.release()} ({platform.version()})",
              "", status]
     for name, path in (("Run log", log), ("Crash log", crash)):
@@ -35,7 +35,7 @@ def write(folder, title, status, log=None, crash=None):
         text = text.replace(h, "~")
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    out = folder / f"bug-report-{RELEASE}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
+    out = folder / f"log-{RELEASE}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
     out.write_text(text, encoding="utf-8")
     return out
 

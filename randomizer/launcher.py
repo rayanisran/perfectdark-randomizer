@@ -21,7 +21,7 @@ from tkinter import font as tkfont
 from tkinter import filedialog, messagebox, ttk
 
 from . import generate as gen
-from . import bugreport, n64rom
+from . import dumplog, n64rom
 from . import stats as runstats
 from . import updater
 from .version import RELEASE
@@ -577,12 +577,12 @@ class Launcher(tk.Tk):
         except (OSError, struct.error):   # no seed, or a damaged one
             pass
         try:
-            path = bugreport.write(self.root / bugreport.FOLDER, APP_TITLE, self.status.get(), log, self.root / "pd.crash.log")
+            path = dumplog.write(self.root / dumplog.FOLDER, APP_TITLE, self.status.get(), log, self.root / "pd.crash.log")
         except OSError as e:
             messagebox.showerror(APP_TITLE, f"The log couldn't be saved: {e}")
             return
         if os.name == "nt":
-            bugreport.copy_file(path)
+            dumplog.copy_file(path)
         else:
             self.clipboard_clear()
             self.clipboard_append(path.read_text(encoding="utf-8"))

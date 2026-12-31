@@ -32,7 +32,7 @@ again.
 - **Guards carrying an item** look the same on the N64: the option now says
   *(PC only)*.
 - *Dump log* saves the version, seed, settings and logs in one file, in the
-  *bug reports* folder, and copies it, ready to paste.
+  *logs* folder, and copies it, ready to paste.
 - If a version turns out to be broken and is withdrawn, the launcher goes back
   to the one before by itself.
 
